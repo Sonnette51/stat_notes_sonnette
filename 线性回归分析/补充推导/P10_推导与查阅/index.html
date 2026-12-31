@@ -1,0 +1,4018 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="清华大学统计与数据科学系综合学习网站：初等概率论、数据科学编程、统计推断、线性回归分析">
+      
+      
+      
+        <link rel="canonical" href="https://Sonnette51.github.io/stat_notes_sonnette/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P10_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">
+      
+      
+        <link rel="prev" href="../P09_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">
+      
+      
+        <link rel="next" href="../P11_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>第10讲 推导与查阅 - THU STAT 综合学习站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="THU STAT 综合学习站" class="md-header__button md-logo" aria-label="THU STAT 综合学习站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            THU STAT 综合学习站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第10讲 推导与查阅
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Sonnette51/stat_notes_sonnette" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Sonnette51/stat_notes_sonnette
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  初等概率论
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数据科学编程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  统计推断
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  线性回归分析
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="THU STAT 综合学习站" class="md-nav__button md-logo" aria-label="THU STAT 综合学习站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    THU STAT 综合学习站
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Sonnette51/stat_notes_sonnette" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Sonnette51/stat_notes_sonnette
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初等概率论
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初等概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课堂讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课堂讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture01%20%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%80%A7%E8%B4%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 01 概率模型与性质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture02%20%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4%E3%80%81%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 02 概率空间、条件概率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture03%20%E7%8B%AC%E7%AB%8B%E6%80%A7%E3%80%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 03 独立性、随机变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture04%20%E5%B8%B8%E8%A7%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 04 常见随机变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture05%20%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E5%87%BD%E6%95%B0%E3%80%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83%E3%80%81%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E5%B8%83%28I%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 05 分布函数与随机向量(I)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture06%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E5%B8%83%28II%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 06 随机向量的分布(II)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture07%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83%E3%80%81%E6%AC%A1%E5%BA%8F%E7%BB%9F%E8%AE%A1%E9%87%8F%E3%80%81p%E5%88%86%E4%BD%8D%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 07 随机向量函数、次序统计量与分位数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture08%20%E6%9C%9F%E6%9C%9B%E3%80%81%E6%96%B9%E5%B7%AE%E3%80%81%E7%9B%B8%E5%85%B3%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 08 期望、方差、相关不等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture09%20%E6%9D%A1%E4%BB%B6%E6%9C%9F%E6%9C%9B%E3%80%81%E6%9D%A1%E4%BB%B6%E6%96%B9%E5%B7%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 09 条件期望、条件方差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture10%20%E5%8D%8F%E6%96%B9%E5%B7%AE%E3%80%81%E7%9B%B8%E5%85%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 10 协方差与相关
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture11%20%E6%A6%82%E7%8E%87%E6%AF%8D%E5%87%BD%E6%95%B0%E3%80%81%E7%9F%A9%E6%AF%8D%E5%87%BD%E6%95%B0%E3%80%81%E7%89%B9%E5%BE%81%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 11 概率母函数、矩母函数与特征函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture12%20%E5%A4%A7%E6%95%B0%E5%AE%9A%E5%BE%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 12 大数定律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture13%20%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86%E3%80%81%E6%94%B6%E6%95%9B%E6%80%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 13 中心极限定理与收敛性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture14%20%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 14 多元正态分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末专题复习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末专题复习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%971%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 1 随机向量的函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%972%20%E6%AC%A1%E5%BA%8F%E7%BB%9F%E8%AE%A1%E9%87%8F%E4%B8%8Ep-%E5%88%86%E4%BD%8D%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 2 次序统计量与 p-分位数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%973%20%E6%9C%9F%E6%9C%9B%E4%B8%8E%E6%96%B9%E5%B7%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 3 期望与方差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%974%20%E6%9D%A1%E4%BB%B6%E6%9C%9F%E6%9C%9B%E3%80%81%E5%8D%8F%E6%96%B9%E5%B7%AE%E4%B8%8E%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 4 条件期望、协方差与不等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%975%20%E7%94%9F%E6%88%90%E5%87%BD%E6%95%B0%E4%B8%8E%E7%89%B9%E5%BE%81%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 5 生成函数与特征函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%976%20%E6%94%B6%E6%95%9B%E6%80%A7%E3%80%81%E5%A4%A7%E6%95%B0%E5%BE%8B%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 6 收敛性、大数律与中心极限定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%977%20%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 7 多元正态分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据科学编程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据科学编程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/NumPy%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 NumPy 与线性代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Pandas%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 Pandas 数据处理与分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Database%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Database 数据库与 SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/MiningWebData%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 Mining Web Data 网页数据采集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/TextProcessing%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 Text Processing 文本处理与正则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/DataVisualization%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Data Visualization 数据可视化基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Advanced%20Visualization%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Advanced Visualization 进阶可视化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/LLM%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 LLM 大语言模型与数据科学工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统计推断
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    统计推断
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic1-%E7%BB%9F%E8%AE%A1%E5%AD%A6%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 1 统计学基本概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic2-%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 2 数理统计基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic3-%E7%82%B9%E4%BC%B0%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 3 点估计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic4-%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%9F%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 4 置信区间与置信域
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic5-%E5%8F%82%E6%95%B0%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 5 参数假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic6-%E9%9D%9E%E5%8F%82%E6%95%B0%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 6 非参数假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic7-%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%8E%A8%E6%96%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 贝叶斯推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E8%A1%A5%E5%85%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    补充 线性回归与方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E9%80%89%E8%AF%BB-%E9%AB%98%E7%BB%B4%E6%95%B0%E6%8D%AE%E4%B8%8ELasso%E7%A8%80%E7%96%8F%E5%9B%9E%E5%BD%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选读 高维数据与 Lasso 稀疏回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    做题版与实战
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    做题版与实战
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic1-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 1 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic2-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 2 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic3-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 3 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic4-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 4 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic5-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 5 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic6-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 6 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic7-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性回归分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P01_%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P01 线性回归分析导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P02_%E7%AE%80%E5%8D%95%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 简单线性回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P03_%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD%E4%B8%8E%E6%A3%80%E9%AA%8C%E5%8A%9F%E6%95%88_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P03 统计推断与检验功效
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P04_%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P04 预测与方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P05_%E6%A8%A1%E5%9E%8B%E5%81%87%E8%AE%BE%E5%8F%8A%E5%85%B6%E8%AF%8A%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P05 模型假设及其诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P06_%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%A1%A5%E6%95%91%E4%B8%8E%E8%A1%A5%E5%85%85%E8%AE%AE%E9%A2%98_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P06 模型的补救与补充议题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P07_%E7%9F%A9%E9%98%B5%E6%96%B9%E6%B3%95%E4%B8%8E%E5%A4%9A%E9%87%8D%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P07 矩阵方法与多重回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P08_%E5%A4%9A%E9%87%8D%E5%9B%9E%E5%BD%92%E4%B8%BE%E4%BE%8B%E4%B8%8E%E6%8E%A8%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P08 多重回归举例与推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P09_%E9%A2%9D%E5%A4%96%E5%B9%B3%E6%96%B9%E5%92%8C%E4%B8%8E%E4%B8%80%E8%88%AC%E7%BA%BF%E6%80%A7%E6%A3%80%E9%AA%8C_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P09 额外平方和与一般线性检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P10_%E5%A4%9A%E9%87%8D%E5%85%B1%E7%BA%BF%E6%80%A7%E3%80%81%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%9B%9E%E5%BD%92%E4%B8%8E%E4%BA%A4%E4%BA%92%E6%95%88%E5%BA%94_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 多重共线性、多项式回归与交互效应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P11_%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%80%89%E6%8B%A9%E4%B8%8E%E8%AF%8A%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P11 模型的选择与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P12_%E8%A1%A5%E6%95%91%E6%8E%AA%E6%96%BD%E4%B8%8E%E5%8D%95%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P12 补救措施与单因子方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P13_%E5%8D%95%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E6%8E%A8%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P13 单因子方差分析推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P14_%E5%8F%8C%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E4%B8%8EANOVA%E8%AF%8A%E6%96%AD%E8%A1%A5%E6%95%91_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P14 双因子方差分析与 ANOVA 诊断补救
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    补充推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    补充推导与查阅
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P01 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P02_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P03_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P03 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P04_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P04 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P05_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P05 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P06_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P06 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P07_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P07 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P08_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P08 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P09_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P09 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-p624" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 共线性究竟放大了哪个方差？（p6–24）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-msep2630" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 删去重要变量后，偏误、方差与两种 MSE（p26–30）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-p3143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 多项式的中心化、层级与可估次数（p31–43）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-p4755" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 交互作用的零假设与比较点（p47–55）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 用本地数据复算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 用本地数据复算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-vif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 体脂：两两相关、复相关、VIF 与遗漏项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 CS：从精确线性依赖到近似线性依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 电池：中心化、顺序表以及联合曲率检验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 公司：同线、平行、指定规模处的组差
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P11_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P11 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P12_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P12 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P13_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P13 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P14_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P14 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-p624" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 共线性究竟放大了哪个方差？（p6–24）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-msep2630" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 删去重要变量后，偏误、方差与两种 MSE（p26–30）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-p3143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 多项式的中心化、层级与可估次数（p31–43）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-p4755" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 交互作用的零假设与比较点（p47–55）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 用本地数据复算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 用本地数据复算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-vif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 体脂：两两相关、复相关、VIF 与遗漏项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 CS：从精确线性依赖到近似线性依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 电池：中心化、顺序表以及联合曲率检验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 公司：同线、平行、指定规模处的组差
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    线性回归分析
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    补充推导与查阅
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="10">第10讲 推导与查阅<a class="headerlink" href="#10" title="Permanent link">&para;</a></h1>
+<p>返回<a href="../../P10_%E5%A4%9A%E9%87%8D%E5%85%B1%E7%BA%BF%E6%80%A7%E3%80%81%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%9B%9E%E5%BD%92%E4%B8%8E%E4%BA%A4%E4%BA%92%E6%95%88%E5%BA%94_%E6%96%B0%E7%89%88/">本讲正文</a>。下文的页码指第10讲课件。额外平方和、部分 <span class="arithmatex">\(F\)</span> 检验与残差化的背景见<a href="../P09_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">第9讲附录</a>。</p>
+<h2 id="1-p624">1. 共线性究竟放大了哪个方差？（p6–24）<a class="headerlink" href="#1-p624" title="Permanent link">&para;</a></h2>
+<p>固定设计矩阵 <span class="arithmatex">\(X=[Z,x_j]\)</span>，<span class="arithmatex">\(Z\)</span> 含截距和其余解释变量。先设 <span class="arithmatex">\(X\)</span> 列满秩，<span class="arithmatex">\(Y=X\beta+\varepsilon\)</span>，<span class="arithmatex">\(E(\varepsilon\mid X)=0\)</span>，<span class="arithmatex">\(\operatorname{Var}(\varepsilon\mid X)=\sigma^2I\)</span>。记 <span class="arithmatex">\(H_Z\)</span> 为到 <span class="arithmatex">\(Z\)</span> 列空间的正交投影，<span class="arithmatex">\(M_Z=I-H_Z\)</span>。把 <span class="arithmatex">\(x_j\)</span> 对 <span class="arithmatex">\(Z\)</span> 回归，所得残差 <span class="arithmatex">\(v=M_Zx_j\)</span> 就是控制其他变量后，还能用来区分 <span class="arithmatex">\(\beta_j\)</span> 的设计方向。</p>
+<p>由 FWL 定理及 <span class="arithmatex">\(v^TZ=0\)</span>、<span class="arithmatex">\(v^Tx_j=v^Tv\)</span>，</p>
+<div class="arithmatex">\[
+ b_j=\frac{v^TY}{v^Tv}=\beta_j+\frac{v^T\varepsilon}{v^Tv},\qquad
+ E(b_j\mid X)=\beta_j,\quad \operatorname{Var}(b_j\mid X)=\frac{\sigma^2}{v^Tv}.
+\]</div>
+<p>令 <span class="arithmatex">\(S_{jj}=\sum_i(x_{ij}-\bar x_j)^2\)</span>，<span class="arithmatex">\(R_j^2\)</span> 为刚才<strong>以 <span class="arithmatex">\(x_j\)</span> 为响应</strong>的辅助回归决定系数。由其定义，<span class="arithmatex">\(v^Tv=S_{jj}(1-R_j^2)\)</span>，于是</p>
+<div class="arithmatex">\[
+ \operatorname{Var}(b_j\mid X)=\frac{\sigma^2}{S_{jj}}\underbrace{\frac1{1-R_j^2}}_{\mathrm{VIF}_j}.
+\]</div>
+<p>固定 <span class="arithmatex">\(\sigma^2\)</span> 与 <span class="arithmatex">\(S_{jj}\)</span> 时，方差按 VIF 放大，标准差按 <span class="arithmatex">\(\sqrt{\mathrm{VIF}_j}\)</span> 放大。软件报告的标准误还要用当前模型的残差均方估计 <span class="arithmatex">\(\sigma^2\)</span>。这也给文氏图一个精确定义：p7–8 的蓝色对应 <span class="arithmatex">\(x_j\)</span> 单独贡献的额外平方和 <span class="arithmatex">\((v^TY)^2/(v^Tv)\)</span>。这是响应在方向 <span class="arithmatex">\(v\)</span> 上的投影长度平方，设计提供的信息量则由 <span class="arithmatex">\(v^Tv\)</span> 决定。抑制变量可使两份边际回归平方和之和小于联合平方和，此时图中“共享面积”按代数计算会为负。</p>
+<table>
+<thead>
+<tr>
+<th>设计情形</th>
+<th>从公式读出的结论</th>
+<th>对课件输出的解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中心化后各解释列正交</td>
+<td><span class="arithmatex">\(R_j^2=0\)</span>。加入或删去与 <span class="arithmatex">\(x_j\)</span> 正交的其他列时，其斜率就是单回归斜率 <span class="arithmatex">\(\sum_i(x_{ij}-\bar x_j)(y_i-\bar y)/S_{jj}\)</span>（其余列也按此正交设计取子集）。</td>
+<td>对这种加性设计，同一列的顺序平方和与调整平方和相同。p12 的点估计相同，<span class="arithmatex">\(p\)</span> 值可能改变，因为残差均方和残差自由度取决于纳入哪些列。</td>
+</tr>
+<tr>
+<td>完全线性依赖</td>
+<td>某列可由其余列（含截距）精确表示，<span class="arithmatex">\(v=0\)</span>。存在 <span class="arithmatex">\(a\ne0\)</span> 使 <span class="arithmatex">\(Xa=0\)</span>，故 <span class="arithmatex">\(X(\beta+ta)=X\beta\)</span> 对任意 <span class="arithmatex">\(t\)</span> 成立。</td>
+<td>原系数不唯一，拟合向量 <span class="arithmatex">\(H_XY\)</span> 仍唯一。线性组合 <span class="arithmatex">\(c^T\beta\)</span> 可估，当且仅当 <span class="arithmatex">\(c\)</span> 与 <span class="arithmatex">\(X\)</span> 的零空间正交。CS 例中 <code>hs=(hsm+hss+hse)/3</code>，如 <code>hsm</code> 的可辨认组合为 <span class="arithmatex">\(\beta_{hsm}+\beta_{hs}/3\)</span>。<code>lm</code> 对冗余系数报 <code>NA</code>。p18 删除任一相关列均不损失秩，故相应调整检验增加 0 个自由度。</td>
+</tr>
+<tr>
+<td>有共线性但列满秩</td>
+<td><span class="arithmatex">\(0&lt;R_j^2&lt;1\)</span>。控制其他变量后剩余的变化越少，该系数方差越大。零条件均值保证其仍无偏。</td>
+<td>p9 的总体 <span class="arithmatex">\(F\)</span> 检验所有斜率同时为零，各 <span class="arithmatex">\(t\)</span> 检验只约束一项，完全可以给出不同结论。p23 的 Type I 比较顺序加入所增加的平方和，无交互模型的调整检验控制全部其他项。对同一单参数约束，部分 <span class="arithmatex">\(F=t^2\)</span>。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>体脂例（p9–10、25）</strong>。<code>skinfold</code> 与 <code>thigh</code> 的相关为 0.9238，<code>midarm</code> 与二者的两两相关分别只有 0.4578、0.0847。但用前两项线性预测 <code>midarm</code>，<span class="arithmatex">\(\operatorname{cor}(\text{midarm},\widehat{\text{midarm}})=\sqrt{R_{midarm}^2}=0.9952\)</span>。若把 p10 的 <code>skinfold+thigh</code> 按等权算术和计算，相关为 0.2726。三项 VIF 依次约为 708.84、564.34、104.61。p25 的模型 A（<code>skinfold + midarm</code>）两个部分斜率都有证据，在三个两变量模型中调整 <span class="arithmatex">\(R^2\)</span> 也最高（0.761）；删去 <code>thigh</code> 后这两个斜率的解释都只控制彼此。</p>
+<p><strong>系数和预测为何可以表现不同？</strong> 设 <span class="arithmatex">\(X=UDV^T\)</span> 为薄奇异值分解，<span class="arithmatex">\(d_k&gt;0\)</span>，<span class="arithmatex">\(v_k\)</span> 为 <span class="arithmatex">\(V\)</span> 的第 <span class="arithmatex">\(k\)</span> 列。新设计行 <span class="arithmatex">\(x_0^T\)</span>（含截距）的拟合均值方差为 <span class="arithmatex">\(\sigma^2\sum_k(x_0^Tv_k)^2/d_k^2\)</span>。小 <span class="arithmatex">\(d_k\)</span> 对应样本几乎没有独立变化的方向。样本覆盖范围内的组合在该方向的分量可能也很小，而打破原有关联的外推点会放大误差。预测独立新观测还须加上新误差方差 <span class="arithmatex">\(\sigma^2\)</span>。增加在薄弱方向有变化的观测能改善区分效应的能力。仅重复原有点无法解除完全共线。</p>
+<details class="note">
+<summary>p22：为什么新增变量后调整 <span class="arithmatex">\(R^2\)</span> 有时反而上升？</summary>
+<p>在同样本、带截距的嵌套模型中，普通 <span class="arithmatex">\(R^2\)</span> 不降，新增列对响应残差有非零投影时严格上升。若新增 <span class="arithmatex">\(q&gt;0\)</span> 个独立方向，调整 <span class="arithmatex">\(R^2=1-[SSE/df_E]/[SST/(n-1)]\)</span> 上升等价于 <span class="arithmatex">\(SSE_R/df_R&gt;SSE_F/df_F\)</span>，整理得部分 <span class="arithmatex">\(F=[(SSE_R-SSE_F)/q]/[SSE_F/df_F]&gt;1\)</span>。课件本次模拟 <span class="arithmatex">\(F=2.2993\)</span>，故两者都上升。</p>
+</details>
+<h2 id="2-msep2630">2. 删去重要变量后，偏误、方差与两种 MSE（p26–30）<a class="headerlink" href="#2-msep2630" title="Permanent link">&para;</a></h2>
+<p>固定同一组观测，设真模型为 <span class="arithmatex">\(Y=Z\alpha+x\beta+w\gamma+\varepsilon\)</span>，保留第1节的误差假设及满秩条件。简化模型只含 <span class="arithmatex">\(A=[Z,x]\)</span>。用 <span class="arithmatex">\(u=M_Zx\)</span>、<span class="arithmatex">\(v=M_Zw\)</span> 表示扣掉共同控制变量后的两列，令 <span class="arithmatex">\(S_{xx}=u^Tu\)</span>、<span class="arithmatex">\(S_{ww}=v^Tv\)</span>、<span class="arithmatex">\(S_{xw}=u^Tv\)</span>、<span class="arithmatex">\(r=S_{xw}/\sqrt{S_{xx}S_{ww}}\)</span>。若 <span class="arithmatex">\(Z\)</span> 只有截距，这些量就是通常的中心化平方和、交叉乘积和样本相关。</p>
+<p><strong>所保留斜率的偏误。</strong> 简化模型的斜率是</p>
+<div class="arithmatex">\[
+ b_{x,R}=\frac{u^TY}{S_{xx}}=\beta+\gamma\frac{S_{xw}}{S_{xx}}+\frac{u^T\varepsilon}{S_{xx}}.
+\]</div>
+<p>偏误等于遗漏效应 <span class="arithmatex">\(\gamma\)</span> 乘以辅助回归 <code>w ~ Z + x</code> 中 <span class="arithmatex">\(x\)</span> 的斜率。两因子任一为零，针对全模型目标 <span class="arithmatex">\(\beta\)</span> 的条件偏误即为零。偏误与 <span class="arithmatex">\(\beta\)</span> 异号且绝对值更大时，简化斜率的期望可与调整后斜率反号。p28 的 Simpson 现象提示应区分分层关联与合并关联，因果解释还需要对分层变量角色和数据产生过程作出假设。</p>
+<p><strong>以真系数 <span class="arithmatex">\(\beta\)</span> 为目标的均方误差。</strong> 使用相同的真 <span class="arithmatex">\(\sigma^2\)</span>，有</p>
+<div class="arithmatex">\[
+ \operatorname{Var}(b_{x,R}\mid X)=\frac{\sigma^2}{S_{xx}},\qquad
+ \operatorname{Var}(b_{x,F}\mid X)=\frac{\sigma^2}{S_{xx}(1-r^2)}.
+\]</div>
+<p>全模型无偏，系数 MSE 等于其方差。简化模型的系数 MSE 等于 <span class="arithmatex">\(\sigma^2/S_{xx}+(\gamma S_{xw}/S_{xx})^2\)</span>。当 <span class="arithmatex">\(r\ne0\)</span> 时，比较两式可得</p>
+<div class="arithmatex">\[
+ \operatorname{MSE}(b_{x,R})&lt;\operatorname{MSE}(b_{x,F})
+ \quad\Longleftrightarrow\quad \gamma^2 S_{ww}(1-r^2)&lt;\sigma^2.
+\]</div>
+<p>判据中的 <span class="arithmatex">\(S_{ww}(1-r^2)=\|M_Aw\|^2\)</span> 是 <span class="arithmatex">\(w\)</span> 在简化模型之外的独立变化量。偏误平方足够小时，减少的方差可抵消它。<span class="arithmatex">\(r=0\)</span> 时两个模型的 <span class="arithmatex">\(x\)</span> 斜率连样本值都相同。这个判据比较的是特定系数的估计风险，针对预测的风险还取决于新观测的设计位置。</p>
+<p><strong>ANOVA 表中的残差均方。</strong> 简化模型自由度 <span class="arithmatex">\(d_R=n-\operatorname{rank}(A)\)</span>，残差向量 <span class="arithmatex">\(M_AY=\gamma M_Aw+M_A\varepsilon\)</span>。展开其平方范数，交叉项期望为零，<span class="arithmatex">\(E(\varepsilon^TM_A\varepsilon\mid X)=\sigma^2\operatorname{tr}(M_A)=\sigma^2 d_R\)</span>，故</p>
+<div class="arithmatex">\[
+ E\!\left(\frac{SSE_R}{d_R}\,\middle|\,X\right)
+ =\sigma^2+\frac{\gamma^2\|M_Aw\|^2}{d_R}.
+\]</div>
+<p>p29 在遗漏项有非零效应且有独立变化时选“偏大”。p30 若 <span class="arithmatex">\(x,w\)</span> 在扣除控制变量后正交，则依次为“无偏、方差不变、残差均方在期望上变大”。单次样本中 <span class="arithmatex">\(SSE_R\ge SSE_F\)</span>，但两模型的分母自由度不同，残差均方的实际差可以取任一符号。</p>
+<h2 id="3-p3143">3. 多项式的中心化、层级与可估次数（p31–43）<a class="headerlink" href="#3-p3143" title="Permanent link">&para;</a></h2>
+<p>电池寿命实验有 3 个充电速率、3 个温度，构成 9 个不同组合。中心点 <span class="arithmatex">\((1,20)\)</span> 有 3 次观测，总计 <span class="arithmatex">\(n=11\)</span>。完整二次响应曲面为</p>
+<div class="arithmatex">\[
+ m(x,t)=a_0+a_1x+a_2t+a_{11}x^2+a_{22}t^2+a_{12}xt.
+\]</div>
+<p>令 <span class="arithmatex">\(u=x-c,\ v=t-d\)</span>，在同样的 6 项上写 <span class="arithmatex">\(m=b_0+b_1u+b_2v+b_{11}u^2+b_{22}v^2+b_{12}uv\)</span>。代入 <span class="arithmatex">\(x=u+c,t=v+d\)</span> 并合并同类项：</p>
+<div class="arithmatex">\[
+ \begin{aligned}
+ b_0&amp;=m(c,d), &amp; b_1&amp;=a_1+2ca_{11}+da_{12}, &amp; b_2&amp;=a_2+2da_{22}+ca_{12},\\
+ b_{11}&amp;=a_{11}, &amp; b_{22}&amp;=a_{22}, &amp; b_{12}&amp;=a_{12}.
+ \end{aligned}
+\]</div>
+<p>所以新一次项是曲面在 <span class="arithmatex">\((c,d)\)</span> 的两个局部斜率。<code>scale(x, scale=FALSE)</code> 只做中心化。p38–39 表中的 <code>scale(x)</code> 还除以样本标准差，例如充电速率的三个水平变为 <span class="arithmatex">\(-1.291,0,1.291\)</span>，一次项系数以“每一个样本标准差”为单位。两种做法都要<strong>先变换原变量，再计算平方和乘积</strong>。</p>
+<ul>
+<li><strong>为何整张 p41 顺序表相同？</strong> 对次序 <span class="arithmatex">\(1,x,t,x^2,t^2,xt\)</span>，每个新项都是对应旧项的非零倍数加上前面已纳入的列。例如 <span class="arithmatex">\(uv=xt-dx-ct+cd\)</span>。逆变换同理，故每一步的列空间都相同，各步 <span class="arithmatex">\(SSE\)</span>、相邻步的 Type I 平方和以及最终拟合值均相同。这个结论依赖前缀列空间相同。p36 和 p39 的一次项 <span class="arithmatex">\(t\)</span> 检验却分别检验原点和设计中心处的局部斜率。</li>
+<li><strong>中心化何时减少相关？</strong> 若 <span class="arithmatex">\(u=x-\bar x\)</span>，则 <span class="arithmatex">\(\sum_i u_i(u_i^2-\overline{u^2})=\sum_i u_i^3\)</span>。对称设计使其为零。偏斜样本可能仍有明显相关。本例原始 <span class="arithmatex">\(\operatorname{cor}(x,x^2)=0.9910\)</span>、<span class="arithmatex">\(\operatorname{cor}(t,t^2)=0.9861\)</span>，中心化后两者均为零。</li>
+<li><strong>层级原则对应哪项约束？</strong> 保留 <span class="arithmatex">\(x^2\)</span> 通常也保留 <span class="arithmatex">\(x\)</span> 和截距，保留 <span class="arithmatex">\(xt\)</span> 通常也保留两项主效应和截距。这使平移后仍能描述同一族响应曲面。在单变量二次式中删去一次项会强制 <span class="arithmatex">\(m'(0)=0\)</span>，若二次系数非零，顶点的横坐标固定为零。只有科学问题支持这种约束时，才宜主动施加。电池例应直接联合检验 <span class="arithmatex">\(H_0:a_{11}=a_{22}=a_{12}=0\)</span>。平面和曲面 RSS 为 7700.3、5240.4，<span class="arithmatex">\(F(3,5)=0.7823\)</span>，<span class="arithmatex">\(p=0.5527\)</span>。数据对超出平面的三项提供的证据有限。</li>
+<li><strong>为何三次正交多项式也加不进去？</strong> 三个对称水平 <span class="arithmatex">\(u\in\{-h,0,h\}\)</span> 恒有 <span class="arithmatex">\(u^3=h^2u\)</span>。一般地，含截距时 <span class="arithmatex">\(m\)</span> 个不同水平最多提供 <span class="arithmatex">\(m-1\)</span> 个独立的非常数单变量多项式方向。<code>poly(x, 2)</code> 生成相对于样本内积的单变量正交基，<code>polym(x,t,degree=2)</code> 组合两变量的多项式基，可拟合同一个二次曲面。多变量组合列在任意设计上未必两两正交。中心点的重复贡献纯误差自由度，却不会增加单个因子的不同水平数。</li>
+</ul>
+<h2 id="4-p4755">4. 交互作用的零假设与比较点（p47–55）<a class="headerlink" href="#4-p4755" title="Permanent link">&para;</a></h2>
+<p>以公司数据的顺序记 <span class="arithmatex">\(x=\text{size}\)</span>，<span class="arithmatex">\(D=\text{stock}\in\{0,1\}\)</span>，0 为 mutual 组，1 为 stock 组。课件 p48 用 <span class="arithmatex">\(X_1\)</span> 表示二元变量，p49 起用 <span class="arithmatex">\(X_1\)</span> 表示规模。以下始终把<strong>规模系数记作 <span class="arithmatex">\(\beta_1\)</span>，组别系数记作 <span class="arithmatex">\(\beta_2\)</span></strong>。因变量是采用创新所需的月数。</p>
+<div class="arithmatex">\[
+ m(x,D)=\beta_0+\beta_1x+\beta_2D+\beta_3xD,\qquad
+ \begin{cases}
+ m(x,0)=\beta_0+\beta_1x,\\
+ m(x,1)=(\beta_0+\beta_2)+(\beta_1+\beta_3)x.
+ \end{cases}
+\]</div>
+<p>记 <span class="arithmatex">\(\Delta(c)=m(c,1)-m(c,0)=\beta_2+c\beta_3\)</span>。在组间均有数据覆盖的规模处比较，两组样本范围为 <span class="arithmatex">\([31,290]\)</span>、<span class="arithmatex">\([68,305]\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>要回答的问题</th>
+<th><span class="arithmatex">\(H_0\)</span></th>
+<th>完整模型 <code>months ~ size * stock</code> 下怎么检验？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两条均值直线处处重合？</td>
+<td><span class="arithmatex">\(\beta_2=\beta_3=0\)</span></td>
+<td>与 <code>months ~ size</code> 比较，<span class="arithmatex">\(q=2\)</span>。拒绝说明至少一个约束不成立。</td>
+</tr>
+<tr>
+<td>两组的规模斜率相同（平行，允许重合）？</td>
+<td><span class="arithmatex">\(\beta_3=0\)</span></td>
+<td>与 <code>months ~ size + stock</code> 比较，<span class="arithmatex">\(q=1\)</span>，等价于交互系数的双侧 <span class="arithmatex">\(t\)</span> 检验。</td>
+</tr>
+<tr>
+<td>原始截距相同？</td>
+<td><span class="arithmatex">\(\beta_2=0\)</span></td>
+<td>在允许斜率不同的模型中检验组别系数。这是 <span class="arithmatex">\(c=0\)</span> 处的组差，落在本数据范围之外。</td>
+</tr>
+<tr>
+<td>给定规模 <span class="arithmatex">\(c\)</span> 时平均月数相同？</td>
+<td><span class="arithmatex">\(\beta_2+c\beta_3=0\)</span></td>
+<td>在完整模型中检验该对比，或以 <span class="arithmatex">\(x-c\)</span> 代替 <span class="arithmatex">\(x\)</span> 并重算交互项，检验新组别系数。</td>
+</tr>
+</tbody>
+</table>
+<p>p51–53 的同线检验给 <span class="arithmatex">\(F(2,16)=14.344\)</span>、<span class="arithmatex">\(p=0.00027\)</span>，平行性检验给 <span class="arithmatex">\(p=0.9821\)</span>。两项结果可以同时出现，因为模型允许有相同斜率和不同高度。采用平行线简化模型时，共同斜率约 <span class="arithmatex">\(-0.10174\)</span>，同一规模下 stock 组比 mutual 组平均多用约 8.06 个月。</p>
+<p>在完整模型中，点差 <span class="arithmatex">\(\widehat\Delta(c)=b_2+cb_3\)</span> 的标准误为</p>
+<div class="arithmatex">\[
+ SE\{\widehat\Delta(c)\}=\sqrt{V_{22}+2cV_{23}+c^2V_{33}},\qquad V=\widehat{\operatorname{Cov}}(b),
+\]</div>
+<p>其中下标对应 <span class="arithmatex">\(b_2,b_3\)</span>。由此可得点差的双侧 <span class="arithmatex">\(t\)</span> 检验与置信区间 <span class="arithmatex">\(\widehat\Delta(c)\pm t_{1-\alpha/2,df_E}SE\)</span>。p52 从 <span class="arithmatex">\(c=0\)</span> 移至样本平均规模 <span class="arithmatex">\(181.85\)</span>，组差从 8.1313（SE 3.6541）变成 8.0554（SE 1.5040）。比较点进入两组都有观测的范围。对同一个指定 <span class="arithmatex">\(c\)</span>，直接用原系数作对比与用中心化模型检验得到完全相同的精度。上述有限样本 <span class="arithmatex">\(F,t\)</span> 参考分布要求模型设定正确，并在给定设计下具有独立同方差的正态误差。</p>
+<p><strong>两个连续变量（p55）。</strong> 对 <span class="arithmatex">\(m(x,z)=\beta_0+\beta_1x+\beta_2z+\beta_3xz\)</span>，沿 <span class="arithmatex">\(x\)</span> 的条件斜率为 <span class="arithmatex">\(\beta_1+\beta_3z\)</span>，沿 <span class="arithmatex">\(z\)</span> 的条件斜率为 <span class="arithmatex">\(\beta_2+\beta_3x\)</span>。当 <span class="arithmatex">\(z\)</span> 增加一个单位，前一斜率改变 <span class="arithmatex">\(\beta_3\)</span>。等价地，两处 <span class="arithmatex">\(z\)</span> 的 <span class="arithmatex">\(x\)</span> 方向增量之差为 <span class="arithmatex">\(\beta_3(x_1-x_0)(z_1-z_0)\)</span>。检验 <span class="arithmatex">\(H_0:\beta_3=0\)</span> 比较完整模型和保留两项主效应的加性模型。</p>
+<h2 id="5">5. 用本地数据复算<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>从课程根目录或本附录所在目录打开 R，按顺序运行以下四段。仅需基础 R，数据取自<code>课程数据目录</code>。</p>
+<h3 id="51-vif">5.1 体脂：两两相关、复相关、VIF 与遗漏项<a class="headerlink" href="#51-vif" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">data_dir</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">dir.exists</span><span class="p">(</span><span class="s">"homework/data"</span><span class="p">))</span><span class="w"> </span><span class="s">"homework/data"</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">"../homework/data"</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">read_case</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span><span class="w"> </span><span class="nf">read.table</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">),</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">fat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_case</span><span class="p">(</span><span class="s">"CH07TA01.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">col.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"skinfold"</span><span class="p">,</span><span class="w"> </span><span class="s">"thigh"</span><span class="p">,</span><span class="w"> </span><span class="s">"midarm"</span><span class="p">,</span><span class="w"> </span><span class="s">"fat"</span><span class="p">))</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">full</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">fat</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">skinfold</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">thigh</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">midarm</span><span class="p">,</span><span class="w"> </span><span class="n">fat</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">aux</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">midarm</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">skinfold</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">thigh</span><span class="p">,</span><span class="w"> </span><span class="n">fat</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nf">print</span><span class="p">(</span><span class="nf">with</span><span class="p">(</span><span class="n">fat</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">pair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">skinfold</span><span class="p">,</span><span class="w"> </span><span class="n">thigh</span><span class="p">),</span><span class="w"> </span><span class="n">arithmetic_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">midarm</span><span class="p">,</span><span class="w"> </span><span class="n">skinfold</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">thigh</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">                  </span><span class="n">multiple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">midarm</span><span class="p">,</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">aux</span><span class="p">)))))</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nf">print</span><span class="p">(</span><span class="nf">diag</span><span class="p">(</span><span class="nf">solve</span><span class="p">(</span><span class="nf">cor</span><span class="p">(</span><span class="n">fat</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"skinfold"</span><span class="p">,</span><span class="w"> </span><span class="s">"thigh"</span><span class="p">,</span><span class="w"> </span><span class="s">"midarm"</span><span class="p">)]))))</span><span class="w">  </span><span class="c1"># VIF</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">v</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">resid</span><span class="p">(</span><span class="n">aux</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">isTRUE</span><span class="p">(</span><span class="nf">all.equal</span><span class="p">(</span><span class="nf">unname</span><span class="p">(</span><span class="nf">vcov</span><span class="p">(</span><span class="n">full</span><span class="p">)[</span><span class="s">"midarm"</span><span class="p">,</span><span class="w"> </span><span class="s">"midarm"</span><span class="p">]),</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">                           </span><span class="nf">sigma</span><span class="p">(</span><span class="n">full</span><span class="p">)</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">v</span><span class="o">^</span><span class="m">2</span><span class="p">))))</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># 留下 skinfold 和 midarm，删去 thigh。样本上的系数变化也满足分解恒等式。</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">reduced</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">fat</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">skinfold</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">midarm</span><span class="p">,</span><span class="w"> </span><span class="n">fat</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">omitted</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">thigh</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">skinfold</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">midarm</span><span class="p">,</span><span class="w"> </span><span class="n">fat</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">shift</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">reduced</span><span class="p">)[</span><span class="s">"skinfold"</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">full</span><span class="p">)[</span><span class="s">"skinfold"</span><span class="p">]</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="n">shift</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">full</span><span class="p">)[</span><span class="s">"thigh"</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">omitted</span><span class="p">)[</span><span class="s">"skinfold"</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-9</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nf">print</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">reduced</span><span class="p">)))</span>
+</code></pre></div>
+<h3 id="52-cs">5.2 CS：从精确线性依赖到近似线性依赖<a class="headerlink" href="#52-cs" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">cs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_case</span><span class="p">(</span><span class="s">"csdata.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">cs</span><span class="o">$</span><span class="n">hs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">with</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">hsm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hss</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hse</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">base_cs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">gpa</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">hsm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hss</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hse</span><span class="p">,</span><span class="w"> </span><span class="n">cs</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">exact</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">base_cs</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hs</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nf">print</span><span class="p">(</span><span class="nf">alias</span><span class="p">(</span><span class="n">exact</span><span class="p">)</span><span class="o">$</span><span class="n">Complete</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="n">exact</span><span class="o">$</span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">4L</span><span class="p">,</span><span class="w"> </span><span class="nf">is.na</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">exact</span><span class="p">)[</span><span class="s">"hs"</span><span class="p">]),</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">          </span><span class="nf">max</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="nf">fitted</span><span class="p">(</span><span class="n">exact</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">base_cs</span><span class="p">)))</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-9</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">55</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">cs</span><span class="o">$</span><span class="n">hs1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">cs</span><span class="o">$</span><span class="n">hs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">cs</span><span class="p">),</span><span class="w"> </span><span class="n">sd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.05</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">near</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">base_cs</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hs1</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nf">print</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">near</span><span class="p">)))</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nf">print</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">near</span><span class="p">))</span><span class="w">                  </span><span class="c1"># 逐项加入（Type I）</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nf">print</span><span class="p">(</span><span class="nf">drop1</span><span class="p">(</span><span class="n">near</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"F"</span><span class="p">))</span><span class="w">       </span><span class="c1"># 加性模型中每项调整了所有其他项</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nf">print</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">base_cs</span><span class="p">,</span><span class="w"> </span><span class="n">near</span><span class="p">))</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="n">near</span><span class="o">$</span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">5L</span><span class="p">,</span><span class="w"> </span><span class="nf">deviance</span><span class="p">(</span><span class="n">near</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nf">deviance</span><span class="p">(</span><span class="n">base_cs</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="53">5.3 电池：中心化、顺序表以及联合曲率检验<a class="headerlink" href="#53" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cell</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_case</span><span class="p">(</span><span class="s">"CH08TA01.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">col.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"cycles"</span><span class="p">,</span><span class="w"> </span><span class="s">"chrate"</span><span class="p">,</span><span class="w"> </span><span class="s">"temp"</span><span class="p">))</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">cell</span><span class="o">$</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">scale</span><span class="p">(</span><span class="n">cell</span><span class="o">$</span><span class="n">chrate</span><span class="p">))</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">cell</span><span class="o">$</span><span class="n">v</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">scale</span><span class="p">(</span><span class="n">cell</span><span class="o">$</span><span class="n">temp</span><span class="p">))</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">raw</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">cycles</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">chrate</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">I</span><span class="p">(</span><span class="n">chrate</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">I</span><span class="p">(</span><span class="n">temp</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chrate</span><span class="o">:</span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">cell</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">center</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">cycles</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">I</span><span class="p">(</span><span class="n">u</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">I</span><span class="p">(</span><span class="n">v</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="o">:</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">cell</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">orth</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">cycles</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="nf">polym</span><span class="p">(</span><span class="n">chrate</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">degree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">cell</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">plane</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">cycles</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">chrate</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">cell</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nf">print</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">center</span><span class="p">)))</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nf">print</span><span class="p">(</span><span class="nf">with</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">raw_charge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">chrate</span><span class="p">,</span><span class="w"> </span><span class="n">chrate</span><span class="o">^</span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">raw_temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="o">^</span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">                   </span><span class="n">centered_charge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="o">^</span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">centered_temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="o">^</span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">                   </span><span class="n">centered_cubic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="o">^</span><span class="m">3</span><span class="p">))))</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nf">print</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">plane</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">))</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">max</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="nf">fitted</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">center</span><span class="p">)))</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-8</span><span class="p">,</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">          </span><span class="nf">max</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="nf">fitted</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">orth</span><span class="p">)))</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-8</span><span class="p">,</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">          </span><span class="nf">max</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">raw</span><span class="p">)[[</span><span class="s">"Sum Sq"</span><span class="p">]]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">center</span><span class="p">)[[</span><span class="s">"Sum Sq"</span><span class="p">]]))</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-7</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="54">5.4 公司：同线、平行、指定规模处的组差<a class="headerlink" href="#54" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">firm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_case</span><span class="p">(</span><span class="s">"CH08TA02.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">col.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"months"</span><span class="p">,</span><span class="w"> </span><span class="s">"size"</span><span class="p">,</span><span class="w"> </span><span class="s">"stock"</span><span class="p">))</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">same</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">months</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">firm</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">parallel_fit</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">months</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">stock</span><span class="p">,</span><span class="w"> </span><span class="n">firm</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">lines_fit</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">months</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">stock</span><span class="p">,</span><span class="w"> </span><span class="n">firm</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nf">print</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">same</span><span class="p">,</span><span class="w"> </span><span class="n">lines_fit</span><span class="p">))</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nf">print</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">parallel_fit</span><span class="p">,</span><span class="w"> </span><span class="n">lines_fit</span><span class="p">))</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nf">print</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">parallel_fit</span><span class="p">))</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">size0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">firm</span><span class="o">$</span><span class="n">size</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">firm</span><span class="o">$</span><span class="n">size_c</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">firm</span><span class="o">$</span><span class="n">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">size0</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">center_lines</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">months</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">size_c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">stock</span><span class="p">,</span><span class="w"> </span><span class="n">firm</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># 在原参数顺序 (截距, size, stock, size:stock) 上直接构造组差</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">L</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">size0</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">delta</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">lines_fit</span><span class="p">))</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">se</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">drop</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="nf">vcov</span><span class="p">(</span><span class="n">lines_fit</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">L</span><span class="p">))</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nf">print</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">size0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size0</span><span class="p">,</span><span class="w"> </span><span class="n">difference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delta</span><span class="p">,</span><span class="w"> </span><span class="n">SE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">se</span><span class="p">))</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="nf">print</span><span class="p">(</span><span class="nf">confint</span><span class="p">(</span><span class="n">center_lines</span><span class="p">,</span><span class="w"> </span><span class="s">"stock"</span><span class="p">))</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="n">delta</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">center_lines</span><span class="p">)[</span><span class="s">"stock"</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-8</span><span class="p">,</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">          </span><span class="nf">abs</span><span class="p">(</span><span class="n">se</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">center_lines</span><span class="p">))[</span><span class="s">"stock"</span><span class="p">,</span><span class="w"> </span><span class="s">"Std. Error"</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-8</span><span class="p">,</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">          </span><span class="nf">abs</span><span class="p">(</span><span class="nf">anova</span><span class="p">(</span><span class="n">parallel_fit</span><span class="p">,</span><span class="w"> </span><span class="n">lines_fit</span><span class="p">)</span><span class="o">$</span><span class="bp">F</span><span class="p">[</span><span class="m">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">              </span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">lines_fit</span><span class="p">))[</span><span class="s">"size:stock"</span><span class="p">,</span><span class="w"> </span><span class="s">"t value"</span><span class="p">]</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1e-8</span><span class="p">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../P09_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P09 推导与查阅">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P09 推导与查阅
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P11_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-footer__link md-footer__link--next" aria-label="下一页: P11 推导与查阅">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P11 推导与查阅
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      THU STAT 综合学习站 · 清华大学统计与数据科学系课程笔记整理
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../javascripts/ui-enhance.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

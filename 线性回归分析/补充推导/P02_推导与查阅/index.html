@@ -1,0 +1,6340 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="清华大学统计与数据科学系综合学习网站：初等概率论、数据科学编程、统计推断、线性回归分析">
+      
+      
+      
+        <link rel="canonical" href="https://Sonnette51.github.io/stat_notes_sonnette/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P02_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">
+      
+      
+        <link rel="prev" href="../P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">
+      
+      
+        <link rel="next" href="../P03_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>第2讲 推导与查阅 - THU STAT 综合学习站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="THU STAT 综合学习站" class="md-header__button md-logo" aria-label="THU STAT 综合学习站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            THU STAT 综合学习站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第2讲 推导与查阅
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Sonnette51/stat_notes_sonnette" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Sonnette51/stat_notes_sonnette
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  初等概率论
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数据科学编程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  统计推断
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  线性回归分析
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="THU STAT 综合学习站" class="md-nav__button md-logo" aria-label="THU STAT 综合学习站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    THU STAT 综合学习站
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Sonnette51/stat_notes_sonnette" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Sonnette51/stat_notes_sonnette
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初等概率论
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初等概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课堂讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课堂讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture01%20%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%80%A7%E8%B4%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 01 概率模型与性质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture02%20%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4%E3%80%81%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 02 概率空间、条件概率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture03%20%E7%8B%AC%E7%AB%8B%E6%80%A7%E3%80%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 03 独立性、随机变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture04%20%E5%B8%B8%E8%A7%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 04 常见随机变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture05%20%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E5%87%BD%E6%95%B0%E3%80%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83%E3%80%81%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E5%B8%83%28I%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 05 分布函数与随机向量(I)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture06%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E5%B8%83%28II%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 06 随机向量的分布(II)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture07%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83%E3%80%81%E6%AC%A1%E5%BA%8F%E7%BB%9F%E8%AE%A1%E9%87%8F%E3%80%81p%E5%88%86%E4%BD%8D%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 07 随机向量函数、次序统计量与分位数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture08%20%E6%9C%9F%E6%9C%9B%E3%80%81%E6%96%B9%E5%B7%AE%E3%80%81%E7%9B%B8%E5%85%B3%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 08 期望、方差、相关不等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture09%20%E6%9D%A1%E4%BB%B6%E6%9C%9F%E6%9C%9B%E3%80%81%E6%9D%A1%E4%BB%B6%E6%96%B9%E5%B7%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 09 条件期望、条件方差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture10%20%E5%8D%8F%E6%96%B9%E5%B7%AE%E3%80%81%E7%9B%B8%E5%85%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 10 协方差与相关
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture11%20%E6%A6%82%E7%8E%87%E6%AF%8D%E5%87%BD%E6%95%B0%E3%80%81%E7%9F%A9%E6%AF%8D%E5%87%BD%E6%95%B0%E3%80%81%E7%89%B9%E5%BE%81%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 11 概率母函数、矩母函数与特征函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture12%20%E5%A4%A7%E6%95%B0%E5%AE%9A%E5%BE%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 12 大数定律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture13%20%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86%E3%80%81%E6%94%B6%E6%95%9B%E6%80%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 13 中心极限定理与收敛性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture14%20%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 14 多元正态分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末专题复习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末专题复习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%971%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 1 随机向量的函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%972%20%E6%AC%A1%E5%BA%8F%E7%BB%9F%E8%AE%A1%E9%87%8F%E4%B8%8Ep-%E5%88%86%E4%BD%8D%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 2 次序统计量与 p-分位数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%973%20%E6%9C%9F%E6%9C%9B%E4%B8%8E%E6%96%B9%E5%B7%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 3 期望与方差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%974%20%E6%9D%A1%E4%BB%B6%E6%9C%9F%E6%9C%9B%E3%80%81%E5%8D%8F%E6%96%B9%E5%B7%AE%E4%B8%8E%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 4 条件期望、协方差与不等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%975%20%E7%94%9F%E6%88%90%E5%87%BD%E6%95%B0%E4%B8%8E%E7%89%B9%E5%BE%81%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 5 生成函数与特征函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%976%20%E6%94%B6%E6%95%9B%E6%80%A7%E3%80%81%E5%A4%A7%E6%95%B0%E5%BE%8B%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 6 收敛性、大数律与中心极限定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%977%20%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 7 多元正态分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据科学编程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据科学编程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/NumPy%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 NumPy 与线性代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Pandas%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 Pandas 数据处理与分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Database%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Database 数据库与 SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/MiningWebData%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 Mining Web Data 网页数据采集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/TextProcessing%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 Text Processing 文本处理与正则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/DataVisualization%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Data Visualization 数据可视化基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Advanced%20Visualization%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Advanced Visualization 进阶可视化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/LLM%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 LLM 大语言模型与数据科学工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统计推断
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    统计推断
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic1-%E7%BB%9F%E8%AE%A1%E5%AD%A6%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 1 统计学基本概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic2-%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 2 数理统计基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic3-%E7%82%B9%E4%BC%B0%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 3 点估计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic4-%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%9F%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 4 置信区间与置信域
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic5-%E5%8F%82%E6%95%B0%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 5 参数假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic6-%E9%9D%9E%E5%8F%82%E6%95%B0%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 6 非参数假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/Topic7-%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%8E%A8%E6%96%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 贝叶斯推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E8%A1%A5%E5%85%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    补充 线性回归与方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E9%80%89%E8%AF%BB-%E9%AB%98%E7%BB%B4%E6%95%B0%E6%8D%AE%E4%B8%8ELasso%E7%A8%80%E7%96%8F%E5%9B%9E%E5%BD%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选读 高维数据与 Lasso 稀疏回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    做题版与实战
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    做题版与实战
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic1-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 1 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic2-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 2 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic3-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 3 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic4-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 4 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic5-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 5 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic6-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 6 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic7-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性回归分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P01_%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P01 线性回归分析导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P02_%E7%AE%80%E5%8D%95%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 简单线性回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P03_%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD%E4%B8%8E%E6%A3%80%E9%AA%8C%E5%8A%9F%E6%95%88_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P03 统计推断与检验功效
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P04_%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P04 预测与方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P05_%E6%A8%A1%E5%9E%8B%E5%81%87%E8%AE%BE%E5%8F%8A%E5%85%B6%E8%AF%8A%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P05 模型假设及其诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P06_%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%A1%A5%E6%95%91%E4%B8%8E%E8%A1%A5%E5%85%85%E8%AE%AE%E9%A2%98_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P06 模型的补救与补充议题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P07_%E7%9F%A9%E9%98%B5%E6%96%B9%E6%B3%95%E4%B8%8E%E5%A4%9A%E9%87%8D%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P07 矩阵方法与多重回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P08_%E5%A4%9A%E9%87%8D%E5%9B%9E%E5%BD%92%E4%B8%BE%E4%BE%8B%E4%B8%8E%E6%8E%A8%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P08 多重回归举例与推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P09_%E9%A2%9D%E5%A4%96%E5%B9%B3%E6%96%B9%E5%92%8C%E4%B8%8E%E4%B8%80%E8%88%AC%E7%BA%BF%E6%80%A7%E6%A3%80%E9%AA%8C_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P09 额外平方和与一般线性检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P10_%E5%A4%9A%E9%87%8D%E5%85%B1%E7%BA%BF%E6%80%A7%E3%80%81%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%9B%9E%E5%BD%92%E4%B8%8E%E4%BA%A4%E4%BA%92%E6%95%88%E5%BA%94_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 多重共线性、多项式回归与交互效应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P11_%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%80%89%E6%8B%A9%E4%B8%8E%E8%AF%8A%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P11 模型的选择与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P12_%E8%A1%A5%E6%95%91%E6%8E%AA%E6%96%BD%E4%B8%8E%E5%8D%95%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P12 补救措施与单因子方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P13_%E5%8D%95%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E6%8E%A8%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P13 单因子方差分析推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../P14_%E5%8F%8C%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E4%B8%8EANOVA%E8%AF%8A%E6%96%AD%E8%A1%A5%E6%95%91_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P14 双因子方差分析与 ANOVA 诊断补救
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    补充推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    补充推导与查阅
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P01 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本页索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 为什么驻点是最小值
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-s2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 s² 无偏的四步证明
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公式卡
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 模型记号与条件查阅
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本讲路线图
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 记号速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-p515" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 从散点到模型（p5–15）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 从散点到模型（p5–15）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-p5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 数据长什么样（p5）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 函数关系与统计关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-p6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 简单线性回归模型（p6）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-p78" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 正态误差模型（p7–8）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-p9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 模型参数（p9）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-p10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 两个模型的共同性质（p10）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-p11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 正态误差模型独有的性质（p11）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-line-p12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 小结：LINE 四条件（p12）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-p1315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 回归线与参数的意义（p13–15）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2–3. 最小二乘求解与残差性质
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-p1619" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 最小二乘估计（p16–19）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 最小二乘估计（p16–19）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-x-yp1617" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 出发点：不看 \(X\) 时怎么猜 \(Y\)（p16–17）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-p18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 最小二乘准则（p18）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-p19p21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 求解（p19、p21）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-1-b_1rs_ys_x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 和第 1 讲接上：\(b_1=r\,s_Y/s_X\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-b_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 另一种看法：\(b_1\) 是加权平均斜率
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-p2021p2627" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 拟合值与残差（p20–21、p26–27）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 拟合值与残差（p20–21、p26–27）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 残差的性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 几何看法：最小二乘就是做垂线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 残差不是自由的
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4–5. 散布估计与估计量性质
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sigma2p2225" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 估计误差方差 \(\sigma^2\)（p22–25）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 估计误差方差 \(\sigma^2\)（p22–25）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-sumy_i-bar-y2n-1-p2223" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 方案一：\(\sum(Y_i-\bar Y)^2/(n-1)\) —— 不行（p22–23）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-sum-e_i2n-p24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 方案二：\(\sum e_i^2/n\) —— 方向对，分母不对（p24）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-ssen-2-p25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 方案三：\(SSE/(n-2)\) —— 正确答案（p25）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-p27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 最小二乘估计的性质（p27）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 最小二乘估计的性质（p27）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-b_1-y_i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 \(b_1\) 是 \(Y_i\) 的线性组合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 无偏性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 方差与协方差
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 方差估计为什么无偏
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6–9. 斜塔复算与最大似然推导
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-p2839" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 实例：比萨斜塔（p28–39）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 实例：比萨斜塔（p28–39）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-p2829" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 背景与数据（p28–29）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-p30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 这是回归还是时间序列？（p30）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-edap3132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 先看散点图（EDA，p31–32）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-p3334" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 拟合直线（p33–34）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-p35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 拟合值与残差（p35）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-sigma2p36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 估计 \(\sigma^2\)（p36）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-p3738" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 残差图（p37–38）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-qq-p39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 正态 QQ 图（p39）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-p4043" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 最大似然估计（p40–43）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 最大似然估计（p40–43）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-p40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 似然是什么（p40）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-p41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 正态误差回归模型的似然（p41）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-p42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 求最大值（p42）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-p4243" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 最小二乘与最大似然的比较（p42–43）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 通向第 3 讲：先分清谁在分布
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 本讲回顾
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P03_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P03 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P04_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P04 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P05_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P05 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P06_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P06 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P07_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P07 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P08_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P08 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P09_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P09 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P10_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P11_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P11 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P12_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P12 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P13_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P13 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P14_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P14 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本页索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 为什么驻点是最小值
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-s2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 s² 无偏的四步证明
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公式卡
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 模型记号与条件查阅
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本讲路线图
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 记号速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-p515" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 从散点到模型（p5–15）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 从散点到模型（p5–15）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-p5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 数据长什么样（p5）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 函数关系与统计关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-p6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 简单线性回归模型（p6）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-p78" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 正态误差模型（p7–8）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-p9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 模型参数（p9）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-p10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 两个模型的共同性质（p10）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-p11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 正态误差模型独有的性质（p11）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-line-p12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 小结：LINE 四条件（p12）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-p1315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 回归线与参数的意义（p13–15）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2–3. 最小二乘求解与残差性质
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-p1619" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 最小二乘估计（p16–19）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 最小二乘估计（p16–19）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-x-yp1617" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 出发点：不看 \(X\) 时怎么猜 \(Y\)（p16–17）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-p18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 最小二乘准则（p18）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-p19p21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 求解（p19、p21）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-1-b_1rs_ys_x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 和第 1 讲接上：\(b_1=r\,s_Y/s_X\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-b_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 另一种看法：\(b_1\) 是加权平均斜率
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-p2021p2627" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 拟合值与残差（p20–21、p26–27）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 拟合值与残差（p20–21、p26–27）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 残差的性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 几何看法：最小二乘就是做垂线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 残差不是自由的
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4–5. 散布估计与估计量性质
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sigma2p2225" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 估计误差方差 \(\sigma^2\)（p22–25）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 估计误差方差 \(\sigma^2\)（p22–25）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-sumy_i-bar-y2n-1-p2223" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 方案一：\(\sum(Y_i-\bar Y)^2/(n-1)\) —— 不行（p22–23）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-sum-e_i2n-p24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 方案二：\(\sum e_i^2/n\) —— 方向对，分母不对（p24）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-ssen-2-p25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 方案三：\(SSE/(n-2)\) —— 正确答案（p25）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-p27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 最小二乘估计的性质（p27）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 最小二乘估计的性质（p27）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-b_1-y_i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 \(b_1\) 是 \(Y_i\) 的线性组合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 无偏性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 方差与协方差
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 方差估计为什么无偏
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6–9. 斜塔复算与最大似然推导
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-p2839" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 实例：比萨斜塔（p28–39）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 实例：比萨斜塔（p28–39）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-p2829" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 背景与数据（p28–29）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-p30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 这是回归还是时间序列？（p30）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-edap3132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 先看散点图（EDA，p31–32）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-p3334" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 拟合直线（p33–34）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-p35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 拟合值与残差（p35）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-sigma2p36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 估计 \(\sigma^2\)（p36）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-p3738" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 残差图（p37–38）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-qq-p39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 正态 QQ 图（p39）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-p4043" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 最大似然估计（p40–43）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 最大似然估计（p40–43）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-p40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 似然是什么（p40）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-p41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 正态误差回归模型的似然（p41）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-p42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 求最大值（p42）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-p4243" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 最小二乘与最大似然的比较（p42–43）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 通向第 3 讲：先分清谁在分布
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 本讲回顾
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    线性回归分析
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    补充推导与查阅
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="2">第2讲 推导与查阅<a class="headerlink" href="#2" title="Permanent link">&para;</a></h1>
+<p>返回<a href="../../P02_%E7%AE%80%E5%8D%95%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/">本讲正文</a>。本页保留整理者补全的核验与长证明；课堂在第 2 讲先给性质结论，正文保留理解主线所需的公式。</p>
+<h2 id="_1">本页索引<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>历史材料保留完整计算，节号仅用于原稿内部定位；当前学习顺序以正文为准。</p>
+<ul>
+<li><a href="#2.3%20%E4%B8%BA%E4%BB%80%E4%B9%88%E9%A9%BB%E7%82%B9%E6%98%AF%E6%9C%80%E5%B0%8F%E5%80%BC">2.3 为什么驻点是最小值</a></li>
+<li><a href="#5.4%20s%C2%B2%20%E6%97%A0%E5%81%8F%E7%9A%84%E5%9B%9B%E6%AD%A5%E8%AF%81%E6%98%8E">5.4 s² 无偏的四步证明</a></li>
+<li><a href="#%E5%85%AC%E5%BC%8F%E5%8D%A1">公式卡</a></li>
+<li><a href="#1.%20%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%8F%B7%E4%B8%8E%E6%9D%A1%E4%BB%B6%E6%9F%A5%E9%98%85">1. 模型记号与条件查阅</a></li>
+<li><a href="#%E6%9C%AC%E8%AE%B2%E8%B7%AF%E7%BA%BF%E5%9B%BE">本讲路线图</a></li>
+<li><a href="#0.%20%E8%AE%B0%E5%8F%B7%E9%80%9F%E6%9F%A5">0. 记号速查</a></li>
+<li><a href="#1.%20%E4%BB%8E%E6%95%A3%E7%82%B9%E5%88%B0%E6%A8%A1%E5%9E%8B%EF%BC%88p5%E2%80%9315%EF%BC%89">1. 从散点到模型（p5–15）</a></li>
+<li><a href="#2%E2%80%933.%20%E6%9C%80%E5%B0%8F%E4%BA%8C%E4%B9%98%E6%B1%82%E8%A7%A3%E4%B8%8E%E6%AE%8B%E5%B7%AE%E6%80%A7%E8%B4%A8">2–3. 最小二乘求解与残差性质</a></li>
+<li><a href="#2.%20%E6%9C%80%E5%B0%8F%E4%BA%8C%E4%B9%98%E4%BC%B0%E8%AE%A1%EF%BC%88p16%E2%80%9319%EF%BC%89">2. 最小二乘估计（p16–19）</a></li>
+<li><a href="#3.%20%E6%8B%9F%E5%90%88%E5%80%BC%E4%B8%8E%E6%AE%8B%E5%B7%AE%EF%BC%88p20%E2%80%9321%E3%80%81p26%E2%80%9327%EF%BC%89">3. 拟合值与残差（p20–21、p26–27）</a></li>
+<li><a href="#4%E2%80%935.%20%E6%95%A3%E5%B8%83%E4%BC%B0%E8%AE%A1%E4%B8%8E%E4%BC%B0%E8%AE%A1%E9%87%8F%E6%80%A7%E8%B4%A8">4–5. 散布估计与估计量性质</a></li>
+<li><a href="#4.%20%E4%BC%B0%E8%AE%A1%E8%AF%AF%E5%B7%AE%E6%96%B9%E5%B7%AE%20%24%5Csigma%5E2%24%EF%BC%88p22%E2%80%9325%EF%BC%89">4. 估计误差方差 <span class="arithmatex">\(\sigma^2\)</span>（p22–25）</a></li>
+<li><a href="#5.%20%E6%9C%80%E5%B0%8F%E4%BA%8C%E4%B9%98%E4%BC%B0%E8%AE%A1%E7%9A%84%E6%80%A7%E8%B4%A8%EF%BC%88p27%EF%BC%89">5. 最小二乘估计的性质（p27）</a></li>
+<li><a href="#6%E2%80%939.%20%E6%96%9C%E5%A1%94%E5%A4%8D%E7%AE%97%E4%B8%8E%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E6%8E%A8%E5%AF%BC">6–9. 斜塔复算与最大似然推导</a></li>
+<li><a href="#6.%20%E5%AE%9E%E4%BE%8B%EF%BC%9A%E6%AF%94%E8%90%A8%E6%96%9C%E5%A1%94%EF%BC%88p28%E2%80%9339%EF%BC%89">6. 实例：比萨斜塔（p28–39）</a></li>
+<li><a href="#7.%20%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1%EF%BC%88p40%E2%80%9343%EF%BC%89">7. 最大似然估计（p40–43）</a></li>
+<li><a href="#8.%20%E9%80%9A%E5%90%91%E7%AC%AC%203%20%E8%AE%B2%EF%BC%9A%E5%85%88%E5%88%86%E6%B8%85%E8%B0%81%E5%9C%A8%E5%88%86%E5%B8%83">8. 通向第 3 讲：先分清谁在分布</a></li>
+<li><a href="#9.%20%E6%9C%AC%E8%AE%B2%E5%9B%9E%E9%A1%BE">9. 本讲回顾</a></li>
+</ul>
+<h2 id="23">2.3 为什么驻点是最小值<a class="headerlink" href="#23" title="Permanent link">&para;</a></h2>
+<p><strong>第 7 步：确认是最小值。</strong> <span class="arithmatex">\(Q\)</span> 的二阶偏导组成的矩阵（Hessian）是</p>
+<div class="arithmatex">\[
+H=2\begin{pmatrix} n &amp; \sum X_i\\ \sum X_i &amp; \sum X_i^2\end{pmatrix}
+\]</div>
+<p>左上角 <span class="arithmatex">\(2n&gt;0\)</span>；行列式</p>
+<div class="arithmatex">\[
+\det H=4\Big[n\sum X_i^2-\big(\textstyle\sum X_i\big)^2\Big]=4n\Big[\sum X_i^2-n\bar X^2\Big]=4n\,S_{XX}&gt;0
+\]</div>
+<p>两者都正，<span class="arithmatex">\(H\)</span> 正定，<span class="arithmatex">\(Q\)</span> 是一个开口向上的"碗"，驻点就是全局最小点。</p>
+<p>这里需要 <span class="arithmatex">\(S_{XX}&gt;0\)</span>，即 <span class="arithmatex">\(X_i\)</span> 不全相等。如果所有 <span class="arithmatex">\(X_i\)</span> 都一样，数据只在一条竖线上，斜率当然定不下来。</p>
+<hr />
+<h2 id="54-s2">5.4 s² 无偏的四步证明<a class="headerlink" href="#54-s2" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">这段推导在干什么</p>
+<p>证明 4.3 节那句话："除以 <span class="arithmatex">\(n-2\)</span> 正好把直线看过数据占的便宜扣回来"。思路：<span class="arithmatex">\(SSE\)</span> = 总波动 <span class="arithmatex">\(S_{YY}\)</span> − 直线解释掉的部分 <span class="arithmatex">\(b_1^2S_{XX}\)</span>；两部分分别求期望再相减，含 <span class="arithmatex">\(\beta_1\)</span> 的项正好抵消，剩下 <span class="arithmatex">\((n-2)\sigma^2\)</span>。</p>
+</div>
+<p><strong>第 1 步：把 <span class="arithmatex">\(SSE\)</span> 写成 <span class="arithmatex">\(S_{YY}\)</span> 减一项。</strong> 由 3.2 (5)，<span class="arithmatex">\(\hat Y_i=\bar Y+b_1(X_i-\bar X)\)</span>，所以</p>
+<div class="arithmatex">\[
+e_i=(Y_i-\bar Y)-b_1(X_i-\bar X)
+\]</div>
+<p>平方求和，再用 <span class="arithmatex">\(S_{XY}=b_1S_{XX}\)</span>：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+SSE&amp;=S_{YY}-2b_1S_{XY}+b_1^2S_{XX}\\
+&amp;=S_{YY}-2b_1^2S_{XX}+b_1^2S_{XX}\\
+&amp;=S_{YY}-b_1^2S_{XX}
+\end{aligned}
+\]</div>
+<p><strong>第 2 步：<span class="arithmatex">\(E(S_{YY})\)</span>。</strong> 4.1 节已算出：<span class="arithmatex">\((n-1)\sigma^2+\beta_1^2S_{XX}\)</span>。</p>
+<p><strong>第 3 步：<span class="arithmatex">\(E(b_1^2)\)</span>。</strong> 方差 = 二阶矩 − 均值平方，所以二阶矩 = 方差 + 均值平方；再代入 5.2、5.3 节的结果：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+E(b_1^2)&amp;=\operatorname{Var}(b_1)+[E(b_1)]^2\\
+&amp;=\frac{\sigma^2}{S_{XX}}+\beta_1^2,\\
+E(b_1^2S_{XX})&amp;=\sigma^2+\beta_1^2S_{XX}.
+\end{aligned}
+\]</div>
+<p><strong>第 4 步：相减。</strong></p>
+<div class="arithmatex">\[
+\begin{aligned}
+E(SSE)&amp;=(n-1)\sigma^2+\beta_1^2S_{XX}\\
+&amp;\quad-\sigma^2-\beta_1^2S_{XX}\\
+&amp;=(n-2)\sigma^2.
+\end{aligned}
+\]</div>
+<p>所以 <span class="arithmatex">\(E(s^2)=E(SSE)/(n-2)=\sigma^2\)</span>，无偏。对比 4.2 节的方案二：<span class="arithmatex">\(E(SSE/n)=\frac{n-2}{n}\sigma^2\)</span>，偏小。</p>
+<hr />
+<h2 id="_2">公式卡<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型</td>
+<td><span class="arithmatex">\(Y_i=\beta_0+\beta_1X_i+\varepsilon_i\)</span>，<span class="arithmatex">\(E\varepsilon_i=0\)</span>，<span class="arithmatex">\(\operatorname{Var}\varepsilon_i=\sigma^2\)</span>，不相关</td>
+</tr>
+<tr>
+<td>正态误差模型</td>
+<td><span class="arithmatex">\(Y_i\overset{\text{indep}}{\sim}N(\beta_0+\beta_1X_i,\sigma^2)\)</span></td>
+</tr>
+<tr>
+<td>斜率估计</td>
+<td><span class="arithmatex">\(b_1=S_{XY}/S_{XX}=\sum k_iY_i\)</span>，<span class="arithmatex">\(k_i=(X_i-\bar X)/S_{XX}\)</span></td>
+</tr>
+<tr>
+<td>截距估计</td>
+<td><span class="arithmatex">\(b_0=\bar Y-b_1\bar X\)</span></td>
+</tr>
+<tr>
+<td>残差性质</td>
+<td><span class="arithmatex">\(\sum e_i=0\)</span>，<span class="arithmatex">\(\sum X_ie_i=0\)</span>，<span class="arithmatex">\(\sum\hat Y_ie_i=0\)</span>，直线过 <span class="arithmatex">\((\bar X,\bar Y)\)</span></td>
+</tr>
+<tr>
+<td>期望</td>
+<td><span class="arithmatex">\(E(b_0)=\beta_0\)</span>，<span class="arithmatex">\(E(b_1)=\beta_1\)</span>，<span class="arithmatex">\(E(s^2)=\sigma^2\)</span></td>
+</tr>
+<tr>
+<td>方差</td>
+<td><span class="arithmatex">\(\operatorname{Var}(b_1)=\dfrac{\sigma^2}{S_{XX}}\)</span>，<span class="arithmatex">\(\operatorname{Var}(b_0)=\sigma^2\Big(\dfrac1n+\dfrac{\bar X^2}{S_{XX}}\Big)\)</span></td>
+</tr>
+<tr>
+<td>协方差</td>
+<td><span class="arithmatex">\(\operatorname{Cov}(\bar Y,b_1)=0\)</span>，<span class="arithmatex">\(\operatorname{Cov}(b_0,b_1)=-\bar X\sigma^2/S_{XX}\)</span></td>
+</tr>
+<tr>
+<td>误差方差</td>
+<td><span class="arithmatex">\(s^2=MSE=SSE/(n-2)\)</span>；ML：<span class="arithmatex">\(SSE/n\)</span></td>
+</tr>
+<tr>
+<td>平方和恒等式</td>
+<td><span class="arithmatex">\(SSE=S_{YY}-b_1^2S_{XX}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 模型记号与条件查阅<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>正文先读散点和课堂模型图；这里保留完整记号、均值方差核验及各结论所需条件，供查阅。原章节编号对应本轮重写前结构。</p>
+<h2 id="_3">本讲路线图<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>先沿散点图看清要估计什么，再读公式；下表用于回查各节。</p>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>要回答的问题</th>
+<th>得到的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>散点"整体有趋势、个体有散布"，怎么写成式子？</td>
+<td><span class="arithmatex">\(Y_i=\beta_0+\beta_1X_i+\varepsilon_i\)</span> 和 LINE 四条件</td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(\beta_0,\beta_1\)</span> 未知，哪条直线最好？</td>
+<td>平方和最小：<span class="arithmatex">\(b_1=S_{XY}/S_{XX}\)</span>，<span class="arithmatex">\(b_0=\bar Y-b_1\bar X\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>点离直线多远？这些差距有什么规律？</td>
+<td>残差 <span class="arithmatex">\(e_i\)</span>；<span class="arithmatex">\(\sum e_i=0\)</span>，<span class="arithmatex">\(\sum X_ie_i=0\)</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>点在直线周围散开多少（<span class="arithmatex">\(\sigma^2\)</span>）？</td>
+<td><span class="arithmatex">\(s^2=SSE/(n-2)\)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span class="arithmatex">\(b_0,b_1,s^2\)</span> 平均准不准？波动多大？</td>
+<td>都无偏；<span class="arithmatex">\(\operatorname{Var}(b_1)=\sigma^2/S_{XX}\)</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>用到真实数据上是什么样？假设成立吗？</td>
+<td>比萨斜塔；残差图、QQ 图</td>
+</tr>
+<tr>
+<td>7</td>
+<td>换"最大似然"准则会怎样？</td>
+<td><span class="arithmatex">\(\beta\)</span> 的估计不变，<span class="arithmatex">\(\sigma^2\)</span> 的估计变成 <span class="arithmatex">\(SSE/n\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>讲义顺序与课件一致。第 2–5 节是方法，第 6 节是把方法用到一组真实数据上，第 7 节是另一种估计思路。</p>
+<hr />
+<h2 id="0">0. 记号速查<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+<th>能不能从数据算出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X_i,\ Y_i\)</span></td>
+<td>第 <span class="arithmatex">\(i\)</span> 个样本点的解释变量、响应变量</td>
+<td>能（就是数据）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(n\)</span></td>
+<td>样本量</td>
+<td>能</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\beta_0,\ \beta_1\)</span></td>
+<td>真实截距、真实斜率</td>
+<td>不能，要估计</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma^2\)</span></td>
+<td>误差项的方差</td>
+<td>不能，要估计</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\varepsilon_i\)</span></td>
+<td>误差：<span class="arithmatex">\(Y_i\)</span> 离<strong>真实直线</strong>多远</td>
+<td>不能</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b_0,\ b_1\)</span></td>
+<td>截距、斜率的最小二乘估计，也写作 <span class="arithmatex">\(\hat\beta_0,\ \hat\beta_1\)</span></td>
+<td>能</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\hat Y_i=b_0+b_1X_i\)</span></td>
+<td>拟合值</td>
+<td>能</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e_i=Y_i-\hat Y_i\)</span></td>
+<td>残差：<span class="arithmatex">\(Y_i\)</span> 离<strong>估计直线</strong>多远</td>
+<td>能</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bar X,\ \bar Y\)</span></td>
+<td>样本均值</td>
+<td>能</td>
+</tr>
+</tbody>
+</table>
+<p>几个反复出现的平方和：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+S_{XX}&amp;=\sum_{i=1}^n (X_i-\bar X)^2,\\
+S_{XY}&amp;=\sum_{i=1}^n (X_i-\bar X)(Y_i-\bar Y),\\
+S_{YY}&amp;=\sum_{i=1}^n (Y_i-\bar Y)^2.
+\end{aligned}
+\]</div>
+<p>课件里的 <span class="arithmatex">\(SSX\)</span> 就是 <span class="arithmatex">\(S_{XX}\)</span>。</p>
+<hr />
+<h2 id="1-p515">1. 从散点到模型（p5–15）<a class="headerlink" href="#1-p515" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p>第 1 讲画的是总体的回归直线。现在手上只有一组散点：整体有上升趋势，但点并不在一条线上。怎样把"趋势 + 散布"写成一个能用数据估计的模型？</p>
+<p>本节顺序与课件一致：写出模型（1.3）→ 加上正态假设（1.4）→ 模型里有哪些参数（1.5）→ 模型推出的性质（1.6–1.7）→ 汇总成 LINE 四条件（1.8）→ 回归线和参数怎么解读（1.9）。</p>
+</div>
+<h3 id="11-p5">1.1 数据长什么样（p5）<a class="headerlink" href="#11-p5" title="Permanent link">&para;</a></h3>
+<p><img alt="p5 散点图" src="../../assets/lec2/Lec2-p5-scatter-case.png" /></p>
+<ul>
+<li>每一对 <span class="arithmatex">\((X_i,Y_i)\)</span> 叫一个<strong>样本点</strong>（case）。图中标出的点 <span class="arithmatex">\((82,\,5.2)\)</span> 就是一个样本点：<span class="arithmatex">\(X=82\)</span> 时观测到 <span class="arithmatex">\(Y=5.2\)</span>。</li>
+<li>全部 <span class="arithmatex">\(n\)</span> 对 <span class="arithmatex">\((X_1,Y_1),\dots,(X_n,Y_n)\)</span> 叫样本、观测值或数据集，<span class="arithmatex">\(n\)</span> 是样本量。</li>
+</ul>
+<h3 id="12">1.2 函数关系与统计关系<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>函数关系</strong>（确定性关系）：<span class="arithmatex">\(X\)</span> 一给定，<span class="arithmatex">\(Y\)</span> 就完全确定。例如摄氏度换华氏度 <span class="arithmatex">\(F=32+1.8C\)</span>，所有点都精确落在直线上。</li>
+<li><strong>统计关系</strong>：<span class="arithmatex">\(X\)</span> 只决定 <span class="arithmatex">\(Y\)</span> 的<strong>平均水平</strong>，个体还会在平均水平上下散开。p5 的散点就是这样：整体往右上走，但点不在一条线上。</li>
+</ul>
+<p>数学模型只写函数部分；统计模型 = 函数部分（趋势）+ 随机部分（散布）。回归模型属于后者。</p>
+<h3 id="13-p6">1.3 简单线性回归模型（p6）<a class="headerlink" href="#13-p6" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+Y_i=\beta_0+\beta_1X_i+\varepsilon_i,\qquad i=1,\dots,n
+\]</div>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\beta_0\)</span></td>
+<td>截距</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\beta_1\)</span></td>
+<td>斜率</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\varepsilon_i\)</span></td>
+<td>随机误差项</td>
+</tr>
+</tbody>
+</table>
+<p>对误差项的假设：</p>
+<ol>
+<li><span class="arithmatex">\(E(\varepsilon_i)=0\)</span>：误差没有系统性偏向；</li>
+<li><span class="arithmatex">\(\operatorname{Var}(\varepsilon_i)=\sigma^2\)</span>：每个误差的方差都一样；</li>
+<li><span class="arithmatex">\(i\ne j\)</span> 时 <span class="arithmatex">\(\varepsilon_i\)</span> 与 <span class="arithmatex">\(\varepsilon_j\)</span> 不相关。</li>
+</ol>
+<p><strong>先想一个可重复的实验。</strong> 温度由实验者设在 20、30、50 度，这些 <span class="arithmatex">\(X_i\)</span> 可以事先选定；同一温度下重复测得的响应仍会变化，所以 <span class="arithmatex">\(Y_i\)</span> 是随机变量。一次实验结束后，记录下来的响应是它的一次实现，不能因为已经看到数值就否认模型里的随机性。</p>
+<p>教材（KNNL）把 <span class="arithmatex">\(X_i\)</span> 当作<strong>已知常数</strong>。下面的期望、方差都在这些 <span class="arithmatex">\(X_i\)</span> 固定的前提下计算；若 <span class="arithmatex">\(X\)</span> 来自观测数据，也可以在给定观测到的 <span class="arithmatex">\(X\)</span> 后讨论条件模型。</p>
+<p><span class="arithmatex">\(\sigma^2\)</span> 表示<strong>内在随机性</strong>：就算 <span class="arithmatex">\(X\)</span> 完全相同，<span class="arithmatex">\(Y\)</span> 也会不一样。<span class="arithmatex">\(\sigma\)</span> 大约是"点离直线的典型距离"。</p>
+<p>零均值表示直线已抓住平均趋势；同方差表示各位置的不确定性一样大；不相关只排除了线性关联，强度弱于独立。前两条是模型假设，必须结合数据检查，不能由“这样合理”直接推出。</p>
+<div class="admonition note">
+<p class="admonition-title">\"线性\"指对参数线性</p>
+<p>"线性回归"的"线性"指 <span class="arithmatex">\(Y\)</span> 的均值是参数 <span class="arithmatex">\(\beta_0,\beta_1\)</span> 的线性函数。
+- <span class="arithmatex">\(Y=\beta_0+\beta_1X^2+\varepsilon\)</span> 仍然是线性模型（把 <span class="arithmatex">\(X^2\)</span> 当成新的解释变量即可）；
+- <span class="arithmatex">\(Y=\beta_0e^{\beta_1X}+\varepsilon\)</span> 不是，因为 <span class="arithmatex">\(\beta_1\)</span> 在指数上。</p>
+<p>本讲的模型对参数线性、对 <span class="arithmatex">\(X\)</span> 也线性，是最简单的情形。</p>
+</div>
+<h3 id="14-p78">1.4 正态误差模型（p7–8）<a class="headerlink" href="#14-p78" title="Permanent link">&para;</a></h3>
+<p>1.3 节的三条假设只规定了误差的均值、方差和相关性，没说误差的分布长什么样。再加一条正态假设，就得到<strong>正态误差模型</strong>：</p>
+<div class="arithmatex">\[
+\varepsilon_1,\dots,\varepsilon_n\ \overset{\text{i.i.d.}}{\sim}\ N(0,\sigma^2)
+\]</div>
+<p>即误差<strong>独立同分布</strong>，都服从均值 0、方差 <span class="arithmatex">\(\sigma^2\)</span> 的正态分布。</p>
+<p><strong>为什么常假设正态</strong>：误差往往是许多微小、互不相干的因素叠加出来的（测量误差、没记录的个体差异……）。第 1 讲的 Galton 钉板就是这样：小球每碰一颗钉子偏一点，许多次小偏移叠加起来，落点就堆成了钟形。这是中心极限定理的直观动机，但它不能保证每一个实际误差都服从正态；正态性仍是待检查的假设。</p>
+<p><strong>正态分布复习（p8）</strong></p>
+<p><img alt="p8 正态分布" src="../../assets/lec2/Lec2-p8-normal-curves.png" /></p>
+<p>图下方是密度函数 <span class="arithmatex">\(\phi_{\mu,\sigma^2}(x)\)</span>。</p>
+<ul>
+<li><span class="arithmatex">\(\mu\)</span> 决定中心在哪（绿线 <span class="arithmatex">\(\mu=-2\)</span> 整体左移）；</li>
+<li><span class="arithmatex">\(\sigma^2\)</span> 决定胖瘦（蓝线 <span class="arithmatex">\(\sigma^2=0.2\)</span> 又高又窄，橙线 <span class="arithmatex">\(\sigma^2=5\)</span> 又矮又宽）；</li>
+<li>右图：落在 <span class="arithmatex">\(\mu\pm\sigma\)</span>、<span class="arithmatex">\(\mu\pm2\sigma\)</span>、<span class="arithmatex">\(\mu\pm3\sigma\)</span> 内的概率分别约为 68.27%、95.45%、99.73%。</li>
+</ul>
+<p>注意两个版本的区别：一般模型只要求误差<strong>不相关</strong>，正态模型要求<strong>独立</strong>。对联合正态的变量，不相关和独立是一回事（第 1 讲用过），这里的正态模型直接要求独立正态误差；仅知道各个误差分别正态而不相关，还不能推出联合独立。</p>
+<h3 id="15-p9">1.5 模型参数（p9）<a class="headerlink" href="#15-p9" title="Permanent link">&para;</a></h3>
+<p>不论是一般模型还是正态误差模型，<strong>参数</strong>都是模型中的未知常数，也是推断的对象：</p>
+<ul>
+<li><span class="arithmatex">\(\beta_0\)</span>：截距；</li>
+<li><span class="arithmatex">\(\beta_1\)</span>：斜率；</li>
+<li><span class="arithmatex">\(\sigma^2\)</span>：误差项的方差。</li>
+</ul>
+<p><strong>统计推断</strong>就是用数据推出参数性质的过程。本讲后面就是在估这三个参数。</p>
+<h3 id="16-p10">1.6 两个模型的共同性质（p10）<a class="headerlink" href="#16-p10" title="Permanent link">&para;</a></h3>
+<p>不论误差是否正态，模型本身就推出下面几条性质。</p>
+<p><span class="arithmatex">\(X_i\)</span> 是常数，所以 <span class="arithmatex">\(\beta_0+\beta_1X_i\)</span> 也是常数。</p>
+<p><strong>均值</strong>：常数的期望是它本身，</p>
+<div class="arithmatex">\[
+E(Y_i)=E(\beta_0+\beta_1X_i+\varepsilon_i)=\beta_0+\beta_1X_i+E(\varepsilon_i)=\beta_0+\beta_1X_i
+\]</div>
+<p><strong>方差</strong>：加一个常数不改变方差，</p>
+<div class="arithmatex">\[
+\operatorname{Var}(Y_i)=\operatorname{Var}(\varepsilon_i)=\sigma^2
+\]</div>
+<p><strong>协方差</strong>：同理，<span class="arithmatex">\(\operatorname{Cov}(Y_i,Y_j)=\operatorname{Cov}(\varepsilon_i,\varepsilon_j)=0\)</span>（<span class="arithmatex">\(i\ne j\)</span>）。</p>
+<p><img alt="p10 均值落在直线上" src="../../assets/lec2/Lec2-p10-mean-on-line.png" /></p>
+<p>三个结论，对应 p10 的三句话：</p>
+<ol>
+<li><span class="arithmatex">\(Y_i\)</span> 的均值由 <span class="arithmatex">\(X_i\)</span> 决定；</li>
+<li>所有可能的均值落在同一条直线 <span class="arithmatex">\(E(Y)=\beta_0+\beta_1X\)</span> 上（图中红线）；</li>
+<li>各个 <span class="arithmatex">\(Y_i\)</span> 在这条直线上下波动，波动幅度处处相同。</li>
+</ol>
+<h3 id="17-p11">1.7 正态误差模型独有的性质（p11）<a class="headerlink" href="#17-p11" title="Permanent link">&para;</a></h3>
+<p><img alt="p11 正态误差模型示意" src="../../assets/lec2/Lec2-p11-normal-error-model.png" /></p>
+<p><strong>按老师的读图方法，先把 <span class="arithmatex">\(X\)</span>–<span class="arithmatex">\(Y\)</span> 平面“放平”，再添一条表示密度高度的轴。</strong> 底面上的总体直线给出平均响应；固定一个 <span class="arithmatex">\(X\)</span>，对应的 <span class="arithmatex">\(Y\)</span> 可以上下变化，其密度形成一条钟形曲线。换一个 <span class="arithmatex">\(X\)</span>，钟形的中心随直线移动，宽度保持不变。这张图同时表达了线性均值、正态性与同方差。</p>
+<p>正态误差模型可以等价地写成</p>
+<div class="arithmatex">\[
+Y_1,\dots,Y_n\ \text{相互独立},\qquad Y_i\sim N(\beta_0+\beta_1X_i,\ \sigma^2)
+\]</div>
+<p>为什么等价：</p>
+<ol>
+<li><span class="arithmatex">\(Y_i=(\text{常数})+\varepsilon_i\)</span>。正态变量加常数仍是正态，只是均值平移，所以 <span class="arithmatex">\(Y_i\sim N(\beta_0+\beta_1X_i,\sigma^2)\)</span>。</li>
+<li>每个 <span class="arithmatex">\(Y_i\)</span> 只依赖自己的 <span class="arithmatex">\(\varepsilon_i\)</span>，<span class="arithmatex">\(\varepsilon_i\)</span> 相互独立，所以 <span class="arithmatex">\(Y_i\)</span> 也相互独立。</li>
+</ol>
+<p>p11 这张图怎么读：</p>
+<ul>
+<li>底面是 <span class="arithmatex">\(X\)</span>–<span class="arithmatex">\(Y\)</span> 平面，斜线是总体回归线 <span class="arithmatex">\(E(Y)=9.5+2.1X\)</span>；</li>
+<li>每个 <span class="arithmatex">\(X\)</span> 处竖起一条正态曲线，中心在回归线上，形状都一样（同一个 <span class="arithmatex">\(\sigma^2\)</span>）；</li>
+<li><span class="arithmatex">\(X=45\)</span> 处：<span class="arithmatex">\(E(Y_i)=9.5+2.1\times45=104\)</span>，实际观测 <span class="arithmatex">\(Y_i=108\)</span>，所以这次的误差 <span class="arithmatex">\(\varepsilon_i=108-104=+4\)</span>。</li>
+</ul>
+<p>正态假设的用途：最小二乘<strong>估计</strong>本身不需要它；精确的 <span class="arithmatex">\(t\)</span> 检验、置信区间（第 3 讲）需要它；第 7 节的最大似然推导也采用这个正态模型。最大似然方法本身还可以用于其他指定的分布。</p>
+<h3 id="18-line-p12">1.8 小结：LINE 四条件（p12）<a class="headerlink" href="#18-line-p12" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>字母</th>
+<th>条件</th>
+<th>内容</th>
+<th>大白话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L</strong></td>
+<td>Linear</td>
+<td>每个 <span class="arithmatex">\(X_i\)</span> 处，<span class="arithmatex">\(E(Y_i)\)</span> 是 <span class="arithmatex">\(X_i\)</span> 的线性函数</td>
+<td>平均趋势是一条直线</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>Independent</td>
+<td>误差 <span class="arithmatex">\(\varepsilon_i\)</span> 相互独立</td>
+<td>每个点的误差各管各的，不会"传染"</td>
+</tr>
+<tr>
+<td><strong>N</strong></td>
+<td>Normal</td>
+<td>每个 <span class="arithmatex">\(X_i\)</span> 处，误差服从正态分布</td>
+<td>小偏差常见，大偏差少见，呈钟形</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Equal variances</td>
+<td>每个 <span class="arithmatex">\(X_i\)</span> 处，误差方差都等于 <span class="arithmatex">\(\sigma^2\)</span></td>
+<td>杂音的音量在每个 <span class="arithmatex">\(X\)</span> 处都一样</td>
+</tr>
+</tbody>
+</table>
+<p>后面的结论各自用到哪几条：</p>
+<table>
+<thead>
+<tr>
+<th>结论</th>
+<th>用到的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算出 <span class="arithmatex">\(b_0,b_1\)</span>（第 2 节）</td>
+<td>只需设计可识别：<span class="arithmatex">\(S_{XX}&gt;0\)</span>；不需误差分布假设</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b_0,b_1\)</span> 无偏（第 5 节）</td>
+<td>L</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\operatorname{Var}(b_1)=\sigma^2/S_{XX}\)</span> 等方差公式（第 5 节）</td>
+<td>L + 不相关 + E</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(t\)</span> 检验、置信区间（第 3 讲）</td>
+<td>L + I + N + E 全部</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-p1315">1.9 回归线与参数的意义（p13–15）<a class="headerlink" href="#19-p1315" title="Permanent link">&para;</a></h3>
+<p>最后看回归线本身：它描述的是什么，两个参数各代表什么。</p>
+<p><strong>总体回归线与估计回归线</strong>：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>总体回归线</th>
+<th>估计回归线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>式子</td>
+<td><span class="arithmatex">\(E(Y)=\beta_0+\beta_1X\)</span></td>
+<td><span class="arithmatex">\(\hat Y=b_0+b_1X\)</span></td>
+</tr>
+<tr>
+<td>是否已知</td>
+<td>未知，固定不变</td>
+<td>由数据算出</td>
+</tr>
+<tr>
+<td>换一批数据</td>
+<td>不变</td>
+<td>会变</td>
+</tr>
+</tbody>
+</table>
+<p><strong>回归线方程该怎么写（p13）</strong>：回归线描述的是 <span class="arithmatex">\(Y\)</span> 的<strong>均值</strong>，所以写成</p>
+<div class="arithmatex">\[
+E(Y\mid X=x)=\beta_0+\beta_1x
+\qquad\text{或}\qquad
+E(Y)=\beta_0+\beta_1X
+\]</div>
+<p>写成 <span class="arithmatex">\(Y=\beta_0+\beta_1x\)</span> 是错的：<span class="arithmatex">\(Y\)</span> 本身带着误差 <span class="arithmatex">\(\varepsilon\)</span>，不会正好落在线上。在 <span class="arithmatex">\(xy\)</span> 平面上画出的直线 <span class="arithmatex">\(y=\beta_0+\beta_1x\)</span>，其中的 <span class="arithmatex">\(y\)</span> 指的是"<span class="arithmatex">\(X=x\)</span> 时 <span class="arithmatex">\(Y\)</span> 的平均值"。</p>
+<p><strong>参数的意义（p14–15）</strong></p>
+<p><img alt="p15 参数的意义" src="../../assets/lec2/Lec2-p15-meaning-of-parameters.png" /></p>
+<p>图中总体回归线是 <span class="arithmatex">\(E(Y)=9.5+2.1X\)</span>，<span class="arithmatex">\(X\)</span> 是准备的投标书份数，<span class="arithmatex">\(Y\)</span> 是所用工时。</p>
+<ul>
+<li><strong>斜率 <span class="arithmatex">\(\beta_1\)</span></strong>：<span class="arithmatex">\(X\)</span> 增加 1 个单位，<span class="arithmatex">\(Y\)</span> 的<strong>均值</strong>变化 <span class="arithmatex">\(\beta_1\)</span>。图中右侧放大框：<span class="arithmatex">\(X\)</span> 每多 1 份，平均工时多 <span class="arithmatex">\(2.1\)</span> 小时。说的是均值，不是每个人都正好多 2.1 小时。</li>
+<li><strong>截距 <span class="arithmatex">\(\beta_0\)</span></strong>：<span class="arithmatex">\(X=0\)</span> 时 <span class="arithmatex">\(Y\)</span> 的均值。只有当模型的适用范围包含 <span class="arithmatex">\(X=0\)</span> 时它才有实际含义。范围不包含 <span class="arithmatex">\(X=0\)</span> 时，<span class="arithmatex">\(\beta_0\)</span> 只是决定直线上下位置的一个数，不能单独解读。第 6 节的比萨斜塔就是反例：<span class="arithmatex">\(X=0\)</span> 对应 1900 年，远在数据范围之外。</li>
+</ul>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：数据 = 旋律（直线）+ 杂音（误差），LINE 规定了杂音的脾气。</li>
+<li>模型 = 直线（描述 <span class="arithmatex">\(Y\)</span> 的均值）+ 误差（描述散布）：<span class="arithmatex">\(Y_i=\beta_0+\beta_1X_i+\varepsilon_i\)</span>。</li>
+<li>未知数有三个：<span class="arithmatex">\(\beta_0,\beta_1,\sigma^2\)</span>。不同结论使用不同条件，不能把 LINE 全部当作最小二乘计算的必要条件。</li>
+<li><strong>下一步</strong>：先用数据把直线（<span class="arithmatex">\(\beta_0,\beta_1\)</span>）找出来。</li>
+</ul>
+</div>
+<hr />
+<h2 id="23_1">2–3. 最小二乘求解与残差性质<a class="headerlink" href="#23_1" title="Permanent link">&para;</a></h2>
+<p>这里保留详细求导、相关系数等价式、加权斜率与残差投影证明。以下编号对应重写前结构，正文以连续例子引入。</p>
+<h2 id="2-p1619">2. 最小二乘估计（p16–19）<a class="headerlink" href="#2-p1619" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p>模型里的直线 <span class="arithmatex">\(\beta_0+\beta_1X\)</span> 是未知的。给定一组数据，可以画出无数条直线，哪一条"最好"？需要一个准则，再按准则把直线算出来。</p>
+<p>本节分工：先看不用 <span class="arithmatex">\(X\)</span> 时怎么猜（2.1），定出准则（2.2），按准则求解（2.3）。2.4、2.5 是两个旁注：和第 1 讲的联系、对斜率公式的直观理解。</p>
+</div>
+<h3 id="21-x-yp1617">2.1 出发点：不看 <span class="arithmatex">\(X\)</span> 时怎么猜 <span class="arithmatex">\(Y\)</span>（p16–17）<a class="headerlink" href="#21-x-yp1617" title="Permanent link">&para;</a></h3>
+<p>三个人的数据：</p>
+<table>
+<thead>
+<tr>
+<th>第 <span class="arithmatex">\(i\)</span> 人</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年龄 <span class="arithmatex">\(X_i\)</span></td>
+<td>20</td>
+<td>55</td>
+<td>30</td>
+</tr>
+<tr>
+<td>尝试次数 <span class="arithmatex">\(Y_i\)</span></td>
+<td>5</td>
+<td>12</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先作直观判断。</strong> 若要猜一个 40 岁的人会尝试几次，不看年龄时会猜平均数 9；看到年龄与次数大体同向变化，就会尝试随年龄调整猜测。课堂曾直观猜 11，这只是引出“利用 <span class="arithmatex">\(X\)</span>”的判断，还不是最小二乘计算结果。下面算出的拟合线在 40 岁处约为 9.89。</p>
+<p><img alt="p17 最小二乘的动机" src="../../assets/lec2/Lec2-p17-ls-motivation.png" /></p>
+<p><strong>(a) 不考虑 <span class="arithmatex">\(X\)</span></strong>：对每个人都猜同一个数 <span class="arithmatex">\(c\)</span>。用"偏差平方和最小"挑 <span class="arithmatex">\(c\)</span>：</p>
+<div class="arithmatex">\[
+\min_c\ \sum_{i=1}^n (Y_i-c)^2
+\]</div>
+<p>答案是 <span class="arithmatex">\(c=\bar Y\)</span>。推导：把 <span class="arithmatex">\(Y_i-c\)</span> 拆成 <span class="arithmatex">\((Y_i-\bar Y)+(\bar Y-c)\)</span> 再平方求和，</p>
+<div class="arithmatex">\[
+\sum(Y_i-c)^2=\sum(Y_i-\bar Y)^2+2(\bar Y-c)\underbrace{\sum(Y_i-\bar Y)}_{=0}+n(\bar Y-c)^2
+=\sum(Y_i-\bar Y)^2+n(\bar Y-c)^2
+\]</div>
+<p>第一项和 <span class="arithmatex">\(c\)</span> 无关，第二项 <span class="arithmatex">\(\ge0\)</span>，<span class="arithmatex">\(c=\bar Y\)</span> 时为 0。所以 <span class="arithmatex">\(c=\bar Y\)</span> 最好。</p>
+<p>平均数就是"让平方误差最小"的那个猜测。回归做的是它的升级版：允许猜测随 <span class="arithmatex">\(X\)</span> 变化。</p>
+<p>本例 <span class="arithmatex">\(\bar Y=27/3=9\)</span>，对应图 (a) 的水平线 <span class="arithmatex">\(\hat Y=9.0+0(X)\)</span>，偏差平方和</p>
+<div class="arithmatex">\[
+Q=(5-9)^2+(12-9)^2+(10-9)^2=16+9+1=26
+\]</div>
+<p><strong>(b) 考虑 <span class="arithmatex">\(X\)</span></strong>：让猜测随 <span class="arithmatex">\(X\)</span> 变化，猜 <span class="arithmatex">\(\beta_0+\beta_1X_i\)</span>，同样让偏差平方和最小：</p>
+<div class="arithmatex">\[
+\min_{\beta_0,\beta_1}\ \sum_{i=1}^n(Y_i-\beta_0-\beta_1X_i)^2
+\]</div>
+<p>得到图 (b) 的 <span class="arithmatex">\(\hat Y=2.81+0.177X\)</span>，<span class="arithmatex">\(Q\)</span> 从 26 降到 5.7。降下去的部分，就是 <span class="arithmatex">\(X\)</span> 帮忙解释掉的。</p>
+<p><strong>为什么用平方</strong>：正负偏差不会互相抵消；函数光滑，能求导得到公式解；大偏差罚得更重；而且在正态误差下它正好等于最大似然（第 7 节）。</p>
+<h3 id="22-p18">2.2 最小二乘准则（p18）<a class="headerlink" href="#22-p18" title="Permanent link">&para;</a></h3>
+<p>对每个 <span class="arithmatex">\(i\)</span>：观测值 <span class="arithmatex">\(Y_i\)</span>，模型预测 <span class="arithmatex">\(\beta_0+\beta_1X_i\)</span>，差 <span class="arithmatex">\(Y_i-\beta_0-\beta_1X_i\)</span>。把所有差的平方加起来：</p>
+<div class="arithmatex">\[
+Q(\beta_0,\beta_1)=\sum_{i=1}^n(Y_i-\beta_0-\beta_1X_i)^2
+\]</div>
+<p><strong>最小二乘估计</strong>就是让 <span class="arithmatex">\(Q\)</span> 最小的那组值：</p>
+<div class="arithmatex">\[
+(\hat\beta_0,\hat\beta_1)=\arg\min_{\beta_0,\beta_1}Q(\beta_0,\beta_1)
+\]</div>
+<p>量的是<strong>竖直</strong>距离，不是点到直线的垂直距离。因为我们要用 <span class="arithmatex">\(X\)</span> 预测 <span class="arithmatex">\(Y\)</span>，误差出在 <span class="arithmatex">\(Y\)</span> 方向上。</p>
+<h3 id="23-p19p21">2.3 求解（p19、p21）<a class="headerlink" href="#23-p19p21" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">这段推导在干什么</p>
+<p>找让 <span class="arithmatex">\(Q(\beta_0,\beta_1)\)</span> 最小的那对 <span class="arithmatex">\((\beta_0,\beta_1)\)</span>。办法是微积分的老套路：对两个变量分别求偏导，令其为 0，解方程组。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：弹簧模型</p>
+<p>把每个点用一根<strong>竖直</strong>的弹簧挂到直线上，弹簧伸长量就是残差 <span class="arithmatex">\(e_i\)</span>。弹簧储存的能量和伸长量的平方成正比，所以总能量 <span class="arithmatex">\(\propto\sum e_i^2\)</span>。松手后直线晃一晃，最后停在总能量最小的位置——这就是最小二乘直线。</p>
+<p>下面令两个偏导为 0 得到的两个方程（正规方程），在物理上就是"停稳"的两个条件：上下合力为 0，转动力矩为 0。</p>
+</div>
+<p><img alt="弹簧模型" src="../../assets/lec2/Lec2-spring-analogy.png" /></p>
+<p><strong>第 1 步：对 <span class="arithmatex">\(\beta_0\)</span> 求偏导。</strong> <span class="arithmatex">\((Y_i-\beta_0-\beta_1X_i)^2\)</span> 对 <span class="arithmatex">\(\beta_0\)</span> 求导，链式法则给出 <span class="arithmatex">\(2(Y_i-\beta_0-\beta_1X_i)\cdot(-1)\)</span>：</p>
+<div class="arithmatex">\[
+\frac{\partial Q}{\partial\beta_0}=-2\sum_{i=1}^n(Y_i-\beta_0-\beta_1X_i)
+\]</div>
+<p><strong>第 2 步：对 <span class="arithmatex">\(\beta_1\)</span> 求偏导。</strong> 这次内层对 <span class="arithmatex">\(\beta_1\)</span> 的导数是 <span class="arithmatex">\(-X_i\)</span>：</p>
+<div class="arithmatex">\[
+\frac{\partial Q}{\partial\beta_1}=-2\sum_{i=1}^nX_i(Y_i-\beta_0-\beta_1X_i)
+\]</div>
+<p><strong>第 3 步：令两个偏导为 0，得到正规方程（normal equations）。</strong></p>
+<div class="arithmatex">\[
+\begin{cases}
+\displaystyle\sum_{i=1}^n(Y_i-\beta_0-\beta_1X_i)=0\\[2ex]
+\displaystyle\sum_{i=1}^nX_i(Y_i-\beta_0-\beta_1X_i)=0
+\end{cases}
+\]</div>
+<p><strong>第 4 步：由第一个方程解出截距。</strong> 展开得 <span class="arithmatex">\(\sum Y_i=n\beta_0+\beta_1\sum X_i\)</span>，两边除以 <span class="arithmatex">\(n\)</span>：</p>
+<div class="arithmatex">\[
+\beta_0=\bar Y-\beta_1\bar X
+\]</div>
+<p><strong>第 5 步：代入第二个方程。</strong> 把 <span class="arithmatex">\(\beta_0=\bar Y-\beta_1\bar X\)</span> 代进去，括号里变成</p>
+<div class="arithmatex">\[
+Y_i-\bar Y+\beta_1\bar X-\beta_1X_i=(Y_i-\bar Y)-\beta_1(X_i-\bar X)
+\]</div>
+<p>于是第二个方程成为</p>
+<div class="arithmatex">\[
+\sum X_i(Y_i-\bar Y)=\beta_1\sum X_i(X_i-\bar X)
+\]</div>
+<p><strong>第 6 步：化成中心化形式。</strong> 因为 <span class="arithmatex">\(\sum(Y_i-\bar Y)=0\)</span>，有 <span class="arithmatex">\(\sum\bar X(Y_i-\bar Y)=\bar X\cdot0=0\)</span>，所以可以把左边的 <span class="arithmatex">\(X_i\)</span> 换成 <span class="arithmatex">\(X_i-\bar X\)</span> 而不改变值：</p>
+<div class="arithmatex">\[
+\sum X_i(Y_i-\bar Y)=\sum(X_i-\bar X)(Y_i-\bar Y)=S_{XY}
+\]</div>
+<p>同理右边 <span class="arithmatex">\(\sum X_i(X_i-\bar X)=\sum(X_i-\bar X)^2=S_{XX}\)</span>。</p>
+<p><strong>结果：</strong></p>
+<div class="arithmatex">\[
+\boxed{\;b_1=\hat\beta_1=\frac{\sum(X_i-\bar X)(Y_i-\bar Y)}{\sum(X_i-\bar X)^2}=\frac{S_{XY}}{S_{XX}},\qquad
+b_0=\hat\beta_0=\bar Y-b_1\bar X\;}
+\]</div>
+<p><strong>怎么读这个公式</strong>：分子 <span class="arithmatex">\(S_{XY}\)</span> 衡量"<span class="arithmatex">\(X\)</span> 偏大时 <span class="arithmatex">\(Y\)</span> 是否也偏大"（同向变动的总量），分母 <span class="arithmatex">\(S_{XX}\)</span> 衡量 <span class="arithmatex">\(X\)</span> 自己变动了多少。两者相除，就是"<span class="arithmatex">\(X\)</span> 每变动一个单位，<span class="arithmatex">\(Y\)</span> 平均跟着变多少"。截距公式 <span class="arithmatex">\(b_0=\bar Y-b_1\bar X\)</span> 则保证直线穿过数据的重心 <span class="arithmatex">\((\bar X,\bar Y)\)</span>，也就是弹簧模型里的支点。</p>
+<p>当 <span class="arithmatex">\(S_{XX}&gt;0\)</span>，即 <span class="arithmatex">\(X_i\)</span> 不全相同时，以上解是唯一的全局最小点。<a href="#2.3%20为什么驻点是最小值">二阶导数核验</a>可按需查阅。</p>
+<p><strong>验算 p17 的例子</strong>：<span class="arithmatex">\(\bar X=35\)</span>，<span class="arithmatex">\(\bar Y=9\)</span>；<span class="arithmatex">\(X_i-\bar X=-15,\,20,\,-5\)</span>；<span class="arithmatex">\(Y_i-\bar Y=-4,\,3,\,1\)</span>。</p>
+<div class="arithmatex">\[
+S_{XX}=225+400+25=650,\qquad S_{XY}=60+60-5=115
+\]</div>
+<div class="arithmatex">\[
+b_1=\frac{115}{650}=0.177,\qquad b_0=9-0.177\times35=2.81
+\]</div>
+<p>和图 (b) 一致。</p>
+<p><strong>估计量与估计值</strong>：<span class="arithmatex">\(b_1\)</span> 作为"由数据计算的公式"叫估计量（estimator），是随机变量；代入一批具体数据得到的数字叫估计值（estimate）。</p>
+<h3 id="24-1-b_1rs_ys_x">2.4 和第 1 讲接上：<span class="arithmatex">\(b_1=r\,s_Y/s_X\)</span><a class="headerlink" href="#24-1-b_1rs_ys_x" title="Permanent link">&para;</a></h3>
+<p>样本相关系数 <span class="arithmatex">\(r=S_{XY}/\sqrt{S_{XX}S_{YY}}\)</span>，样本标准差之比 <span class="arithmatex">\(s_Y/s_X=\sqrt{S_{YY}/S_{XX}}\)</span>（分母 <span class="arithmatex">\(n-1\)</span> 约掉了）。于是</p>
+<div class="arithmatex">\[
+r\,\frac{s_Y}{s_X}=\frac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}\cdot\frac{\sqrt{S_{YY}}}{\sqrt{S_{XX}}}=\frac{S_{XY}}{S_{XX}}=b_1
+\]</div>
+<p>最小二乘直线就是第 1 讲 <span class="arithmatex">\(\hat y=\mu_Y+r\frac{S_Y}{S_X}(x-\mu_X)\)</span> 的样本版：</p>
+<div class="arithmatex">\[
+\hat Y=\bar Y+b_1(X-\bar X)=\bar Y+r\,\frac{s_Y}{s_X}(X-\bar X)
+\]</div>
+<h3 id="25-b_1">2.5 另一种看法：<span class="arithmatex">\(b_1\)</span> 是加权平均斜率<a class="headerlink" href="#25-b_1" title="Permanent link">&para;</a></h3>
+<p>对每个 <span class="arithmatex">\(X_i\ne\bar X\)</span> 的点，算它和中心点 <span class="arithmatex">\((\bar X,\bar Y)\)</span> 连线的斜率 <span class="arithmatex">\(\dfrac{Y_i-\bar Y}{X_i-\bar X}\)</span>。取权重 <span class="arithmatex">\(w_i=\dfrac{(X_i-\bar X)^2}{S_{XX}}\)</span>（加起来为 1），则</p>
+<div class="arithmatex">\[
+\sum w_i\,\frac{Y_i-\bar Y}{X_i-\bar X}=\sum\frac{(X_i-\bar X)^2}{S_{XX}}\cdot\frac{Y_i-\bar Y}{X_i-\bar X}=\frac{\sum(X_i-\bar X)(Y_i-\bar Y)}{S_{XX}}=b_1
+\]</div>
+<p>（<span class="arithmatex">\(X_i=\bar X\)</span> 的点权重为 0，不影响。）</p>
+<p>所以 <span class="arithmatex">\(b_1\)</span> 是各点"相对中心的斜率"的加权平均，<strong>离 <span class="arithmatex">\(\bar X\)</span> 越远的点话语权越大</strong>（权重按距离平方增长）。这解释了第 3 讲的一个结论：<span class="arithmatex">\(X\)</span> 铺得越开，斜率估计越稳。</p>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：最小二乘直线就是弹簧总能量最小、停稳了的那条线。</li>
+<li>准则：竖直偏差的平方和最小。</li>
+<li>结果：<span class="arithmatex">\(b_1=S_{XY}/S_{XX}\)</span>，<span class="arithmatex">\(b_0=\bar Y-b_1\bar X\)</span>；它就是第 1 讲回归直线的样本版。</li>
+<li><strong>下一步</strong>：直线有了，看每个点离它多远——残差。</li>
+</ul>
+</div>
+<hr />
+<h2 id="3-p2021p2627">3. 拟合值与残差（p20–21、p26–27）<a class="headerlink" href="#3-p2021p2627" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p>直线找到了，但点不在线上。每个点离直线差多少？这些差距有什么规律？它们后面有两个用处：估计 <span class="arithmatex">\(\sigma^2\)</span>（第 4 节），检查模型假设（第 6 节）。</p>
+<p>本节分工：3.1 定义残差，3.2 从正规方程推出残差的性质，3.3 从几何上理解这些性质，3.4 得出残差的自由度是 <span class="arithmatex">\(n-2\)</span>。</p>
+</div>
+<h3 id="31">3.1 定义<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<p><img alt="p20 观测值与拟合值" src="../../assets/lec2/Lec2-p20-fitted-vs-residual.png" /></p>
+<p>图中蓝点是观测值 <span class="arithmatex">\(Y_i\)</span>，红点是落在拟合直线上的 <span class="arithmatex">\(\hat Y_i\)</span>，同一竖线上两点的差就是残差 <span class="arithmatex">\(e_i\)</span>。</p>
+<div class="arithmatex">\[
+\hat Y_i=b_0+b_1X_i\quad\text{（拟合值）},\qquad e_i=Y_i-\hat Y_i\quad\text{（残差）}
+\]</div>
+<p><strong>残差 <span class="arithmatex">\(e_i\)</span> 和误差 <span class="arithmatex">\(\varepsilon_i\)</span> 不是一回事</strong>：</p>
+<div class="arithmatex">\[
+e_i=Y_i-(b_0+b_1X_i)=(\beta_0+\beta_1X_i+\varepsilon_i)-(b_0+b_1X_i)=\varepsilon_i+(\beta_0-b_0)+(\beta_1-b_1)X_i
+\]</div>
+<p>两者只差"估计直线和真实直线之间的差距"。估计得好时，<span class="arithmatex">\(e_i\approx\varepsilon_i\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>误差 <span class="arithmatex">\(\varepsilon_i\)</span></th>
+<th>残差 <span class="arithmatex">\(e_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>量的是</td>
+<td>到真实直线的距离</td>
+<td>到估计直线的距离</td>
+</tr>
+<tr>
+<td>能否观测</td>
+<td>不能（<span class="arithmatex">\(\beta\)</span> 未知）</td>
+<td>能</td>
+</tr>
+<tr>
+<td>相互关系</td>
+<td>相互独立（正态模型）</td>
+<td>有约束，不独立（见 3.2）</td>
+</tr>
+</tbody>
+</table>
+<p>残差提供了检查不可观测误差的入口，所以诊断主要靠残差图（6.7–6.8 节）。<strong>有约束不等于不随机</strong>：固定这一批已观测数据，残差是算出的数；换一批响应数据重新拟合，残差也会改变。它们通常既不独立，也不同方差，不能直接当成独立同分布的原始误差。</p>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解</p>
+<p><span class="arithmatex">\(\varepsilon_i\)</span> 是到<strong>真实直线</strong>的距离，只有"上帝视角"才看得到；<span class="arithmatex">\(e_i\)</span> 是到<strong>我们估出的直线</strong>的距离，我们看得到。用收音机的比方：<span class="arithmatex">\(\varepsilon\)</span> 是真正的杂音；<span class="arithmatex">\(e\)</span> 是把"我们提取出的旋律"减掉后剩下的声音，里面还混着一点"旋律没提干净"的成分。</p>
+</div>
+<h3 id="32">3.2 残差的性质<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<p>全部从正规方程推出来。把 2.3 第 3 步里的 <span class="arithmatex">\(\beta_0,\beta_1\)</span> 换成解 <span class="arithmatex">\(b_0,b_1\)</span>，括号里正好是 <span class="arithmatex">\(e_i\)</span>：</p>
+<p><strong>(1) 残差之和为 0</strong>（第一个正规方程）：</p>
+<div class="arithmatex">\[
+\sum_{i=1}^n e_i=0
+\]</div>
+<p><strong>(2) 残差与 <span class="arithmatex">\(X\)</span> 的加权和为 0</strong>（第二个正规方程）：</p>
+<div class="arithmatex">\[
+\sum_{i=1}^n X_ie_i=0
+\]</div>
+<p><strong>(3) 残差与拟合值的加权和为 0</strong>：</p>
+<div class="arithmatex">\[
+\sum\hat Y_ie_i=\sum(b_0+b_1X_i)e_i=b_0\sum e_i+b_1\sum X_ie_i=0+0=0
+\]</div>
+<p><strong>(4) 观测值之和等于拟合值之和</strong>：<span class="arithmatex">\(Y_i=\hat Y_i+e_i\)</span>，求和后用 (1)：</p>
+<div class="arithmatex">\[
+\sum Y_i=\sum\hat Y_i+\sum e_i=\sum\hat Y_i
+\]</div>
+<p><strong>(5) 拟合直线必过 <span class="arithmatex">\((\bar X,\bar Y)\)</span></strong>：把 <span class="arithmatex">\(x=\bar X\)</span> 代入，</p>
+<div class="arithmatex">\[
+b_0+b_1\bar X=(\bar Y-b_1\bar X)+b_1\bar X=\bar Y
+\]</div>
+<p>可以把拟合直线想成一个跷跷板，支点固定在 <span class="arithmatex">\((\bar X,\bar Y)\)</span>，数据只决定它倾斜多少。</p>
+<p><strong>(6) <span class="arithmatex">\(\sum e_i^2\)</span> 是所有直线里最小的</strong>：这就是最小二乘的定义。</p>
+<p>回到 2.3 节的弹簧模型：(1)(2) 就是"停稳"的两个条件；(5) 中直线必过的 <span class="arithmatex">\((\bar X,\bar Y)\)</span> 就是所有点的重心。</p>
+<p>p26 的两道题由此直接得到答案：<span class="arithmatex">\(\sum Y_i=\sum\hat Y_i\)</span>，<span class="arithmatex">\(\sum\hat Y_ie_i=0\)</span>；回归线一定经过 <span class="arithmatex">\((\bar X,\bar Y)\)</span>。</p>
+<h3 id="33">3.3 几何看法：最小二乘就是做垂线<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<p>把 <span class="arithmatex">\(n\)</span> 个数看成 <span class="arithmatex">\(\mathbb R^n\)</span> 里的一个向量：<span class="arithmatex">\(\mathbf Y=(Y_1,\dots,Y_n)\)</span>，<span class="arithmatex">\(\mathbf 1=(1,\dots,1)\)</span>，<span class="arithmatex">\(\mathbf X=(X_1,\dots,X_n)\)</span>，<span class="arithmatex">\(\mathbf e=(e_1,\dots,e_n)\)</span>。</p>
+<ul>
+<li>性质 (1)(2) 说的是 <span class="arithmatex">\(\mathbf e\cdot\mathbf 1=0\)</span>、<span class="arithmatex">\(\mathbf e\cdot\mathbf X=0\)</span>：残差向量与 <span class="arithmatex">\(\mathbf 1\)</span>、<span class="arithmatex">\(\mathbf X\)</span> 都垂直；</li>
+<li>拟合值向量 <span class="arithmatex">\(\hat{\mathbf Y}=b_0\mathbf 1+b_1\mathbf X\)</span> 落在 <span class="arithmatex">\(\mathbf 1\)</span> 和 <span class="arithmatex">\(\mathbf X\)</span> 张成的平面里；</li>
+<li><span class="arithmatex">\(\mathbf Y=\hat{\mathbf Y}+\mathbf e\)</span>。</li>
+</ul>
+<p>所以 <span class="arithmatex">\(\hat{\mathbf Y}\)</span> 是 <span class="arithmatex">\(\mathbf Y\)</span> 在这个平面上的<strong>垂直投影</strong>，<span class="arithmatex">\(\mathbf e\)</span> 是垂下来的那条线。点到平面的最短距离就是垂线，这就是"平方和最小"的几何意义。性质 (3) 也就是 <span class="arithmatex">\(\hat{\mathbf Y}\perp\mathbf e\)</span>。</p>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：影子</p>
+<p>正午的太阳把一根斜插的竹竿投影到地面上。地面就是 <span class="arithmatex">\(\mathbf 1\)</span>、<span class="arithmatex">\(\mathbf X\)</span> 张成的平面，竹竿是 <span class="arithmatex">\(\mathbf Y\)</span>，影子是 <span class="arithmatex">\(\hat{\mathbf Y}\)</span>，从竹竿顶端垂直落到影子尖的那一段是 <span class="arithmatex">\(\mathbf e\)</span>——地面（直线模型）解释不了的部分。</p>
+</div>
+<p>第 3 讲证明 <span class="arithmatex">\(t\)</span> 分布和 Gauss–Markov 定理时会再用这幅图。</p>
+<h3 id="34">3.4 残差不是自由的<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
+<p>先看维数的变化：平面上的点原有两个坐标自由变化，加上一条直线方程就只能沿线移动；三维空间加上一条平面方程，则剩两个自由方向。残差也一样，每个独立的线性约束减少一个自由方向。</p>
+<p>当 <span class="arithmatex">\(S_{XX}&gt;0\)</span>（<span class="arithmatex">\(X_i\)</span> 不全相同）时，<span class="arithmatex">\(\sum e_i=0\)</span> 与 <span class="arithmatex">\(\sum X_ie_i=0\)</span> 是两个独立约束，故残差空间的维数为 <span class="arithmatex">\(n-2\)</span>。若要由其余 <span class="arithmatex">\(n-2\)</span> 个残差求最后两个，必须选对应 <span class="arithmatex">\(X\)</span> 不同的两个位置，不能任取两个。下一节估计方差还要求 <span class="arithmatex">\(n&gt;2\)</span>。</p>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：残差是听得到的杂音，但被两条规定拴着，只剩 <span class="arithmatex">\(n-2\)</span> 个自由度。</li>
+<li>残差 <span class="arithmatex">\(e_i=Y_i-\hat Y_i\)</span> 是看得见的、对误差 <span class="arithmatex">\(\varepsilon_i\)</span> 的近似。</li>
+<li>正规方程给残差加了两个约束（<span class="arithmatex">\(\sum e_i=0\)</span>，<span class="arithmatex">\(\sum X_ie_i=0\)</span>），所以残差只有 <span class="arithmatex">\(n-2\)</span> 个自由度。</li>
+<li><strong>下一步</strong>：用残差估计最后一个未知数 <span class="arithmatex">\(\sigma^2\)</span>，分母里会出现这个 <span class="arithmatex">\(n-2\)</span>。</li>
+</ul>
+</div>
+<hr />
+<h2 id="45">4–5. 散布估计与估计量性质<a class="headerlink" href="#45" title="Permanent link">&para;</a></h2>
+<p>这里保留误差方差的候选方案、无偏性、方差协方差和权重展开。原文内编号对应重写前结构，初读先沿正文的图像与例子理解两种波动。</p>
+<h2 id="4-sigma2p2225">4. 估计误差方差 <span class="arithmatex">\(\sigma^2\)</span>（p22–25）<a class="headerlink" href="#4-sigma2p2225" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p>第 2 节估出了 <span class="arithmatex">\(\beta_0,\beta_1\)</span>，模型里还剩 <span class="arithmatex">\(\sigma^2=\operatorname{Var}(\varepsilon_i)\)</span>——点在真实直线上下散开的程度。第 3 节的残差是离误差最近的东西，自然想用它来估。课件用三道讨论题，从一个错误方案一步步走到正确答案。</p>
+</div>
+<h3 id="41-sumy_i-bar-y2n-1-p2223">4.1 方案一：<span class="arithmatex">\(\sum(Y_i-\bar Y)^2/(n-1)\)</span> —— 不行（p22–23）<a class="headerlink" href="#41-sumy_i-bar-y2n-1-p2223" title="Permanent link">&para;</a></h3>
+<p>想法：<span class="arithmatex">\(\operatorname{Var}(Y_i)=\sigma^2\)</span>，那就用 <span class="arithmatex">\(Y_i\)</span> 的样本方差。</p>
+<p>问题：样本方差公式默认所有 <span class="arithmatex">\(Y_i\)</span> 有<strong>同一个</strong>均值。回归模型里每个 <span class="arithmatex">\(Y_i\)</span> 的均值是 <span class="arithmatex">\(\beta_0+\beta_1X_i\)</span>，各不相同。拿 <span class="arithmatex">\(\bar Y\)</span> 当共同的中心，偏差里就混进了直线本身的升降。偏差应该绕<strong>各自的</strong>估计均值 <span class="arithmatex">\(\hat Y_i\)</span> 来量，也就是用残差 <span class="arithmatex">\(e_i=Y_i-\hat Y_i\)</span>。</p>
+<p>可以算出它偏大多少。由 <span class="arithmatex">\(Y_i=\beta_0+\beta_1X_i+\varepsilon_i\)</span> 和 <span class="arithmatex">\(\bar Y=\beta_0+\beta_1\bar X+\bar\varepsilon\)</span>：</p>
+<div class="arithmatex">\[
+Y_i-\bar Y=\beta_1(X_i-\bar X)+(\varepsilon_i-\bar\varepsilon)
+\]</div>
+<p>平方求和：</p>
+<div class="arithmatex">\[
+S_{YY}=\beta_1^2S_{XX}+2\beta_1\sum(X_i-\bar X)(\varepsilon_i-\bar\varepsilon)+\sum(\varepsilon_i-\bar\varepsilon)^2
+\]</div>
+<p>取期望：中间项期望为 0；最后一项是 <span class="arithmatex">\(n\)</span> 个方差为 <span class="arithmatex">\(\sigma^2\)</span> 的不相关变量的离差平方和，期望为 <span class="arithmatex">\((n-1)\sigma^2\)</span>（就是"样本方差除以 <span class="arithmatex">\(n-1\)</span> 才无偏"那个结论）。于是</p>
+<div class="arithmatex">\[
+E(S_{YY})=(n-1)\sigma^2+\beta_1^2S_{XX}
+\qquad\Longrightarrow\qquad
+E\Big[\frac{S_{YY}}{n-1}\Big]=\sigma^2+\frac{\beta_1^2S_{XX}}{n-1}
+\]</div>
+<p>多出来的 <span class="arithmatex">\(\beta_1^2S_{XX}/(n-1)\)</span> 正是直线升降带来的。斜率越陡，高估越多；只有 <span class="arithmatex">\(\beta_1=0\)</span> 时它才无偏。</p>
+<p><img alt="比萨斜塔：绕均值量 vs 绕拟合值量" src="../../assets/lec2/Lec2-sst-vs-sse.png" /></p>
+<p>用第 6 节的比萨斜塔数据画出来：左图绕 <span class="arithmatex">\(\bar Y\)</span> 量，红线又长又有规律，算出 1333；右图绕拟合直线量，红线很短，算出 17.5。前者大部分是"塔在逐年变斜"这个趋势，不是随机误差。</p>
+<h3 id="42-sum-e_i2n-p24">4.2 方案二：<span class="arithmatex">\(\sum e_i^2/n\)</span> —— 方向对，分母不对（p24）<a class="headerlink" href="#42-sum-e_i2n-p24" title="Permanent link">&para;</a></h3>
+<p>想法：<span class="arithmatex">\(\sigma^2=E(\varepsilon^2)\approx\frac1n\sum\varepsilon_i^2\)</span>，再用 <span class="arithmatex">\(e_i\)</span> 代替看不到的 <span class="arithmatex">\(\varepsilon_i\)</span>。</p>
+<p>问题：残差系统性地比误差小。理由很直接：真实直线 <span class="arithmatex">\((\beta_0,\beta_1)\)</span> 也是一条候选直线，而最小二乘直线是所有直线里平方和最小的，所以</p>
+<div class="arithmatex">\[
+\sum e_i^2=Q(b_0,b_1)\le Q(\beta_0,\beta_1)=\sum\varepsilon_i^2
+\]</div>
+<p>拟合直线会主动"迁就"数据，把一部分随机误差吸收掉。所以 <span class="arithmatex">\(\sum e_i^2/n\)</span> 平均偏小。</p>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：看过答案的考试</p>
+<p>直线是看过这批数据之后专门为它挑的，好比拿做过的原题考试，分数会虚高。残差就是这份虚高的成绩单：它让杂音显得比实际小。</p>
+</div>
+<h3 id="43-ssen-2-p25">4.3 方案三：<span class="arithmatex">\(SSE/(n-2)\)</span> —— 正确答案（p25）<a class="headerlink" href="#43-ssen-2-p25" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+\boxed{\;s^2=\hat\sigma^2=\frac{\sum_{i=1}^ne_i^2}{n-2}=\frac{SSE}{df_E}=MSE\;}
+\]</div>
+<ul>
+<li><span class="arithmatex">\(SSE=\sum(Y_i-\hat Y_i)^2\)</span>：残差平方和（Sum of Squared Errors）；</li>
+<li><span class="arithmatex">\(df_E=n-2\)</span>：残差的自由度（3.4 节：两个约束）；</li>
+<li><span class="arithmatex">\(MSE\)</span>：均方误差（Mean of Squared Errors）。</li>
+</ul>
+<p><strong>为什么是 <span class="arithmatex">\(n-2\)</span></strong>：估计了两个参数（截距、斜率），用掉两个自由度。极端情形 <span class="arithmatex">\(n=2\)</span>：直线正好穿过两个点，<span class="arithmatex">\(SSE=0\)</span>，不管 <span class="arithmatex">\(\sigma^2\)</span> 多大都是 0，仅靠这两个点的拟合残差无法估计 <span class="arithmatex">\(\sigma^2\)</span>。这和"单样本方差除以 <span class="arithmatex">\(n-1\)</span>"是同一个道理：那里只估计了一个均值，用掉一个自由度。</p>
+<p>用上面的比方：除以 <span class="arithmatex">\(n-2\)</span> 而不是 <span class="arithmatex">\(n\)</span>，就是把"看过答案"占的便宜扣回去。估计了几个参数，就扣几个自由度。</p>
+<p>这里只给了直观理由。5.4 节给出期望关系，完整证明可从该节链接进入补充页。</p>
+<p><span class="arithmatex">\(s=\sqrt{MSE}\)</span> 和 <span class="arithmatex">\(Y\)</span> 同单位，表示点离拟合直线的典型距离。R 输出里叫 Residual standard error。<span class="arithmatex">\(s^2\)</span> 对 <span class="arithmatex">\(\sigma^2\)</span> 无偏，并不意味着开平方后的 <span class="arithmatex">\(s\)</span> 对 <span class="arithmatex">\(\sigma\)</span> 也无偏。</p>
+<p><strong>另一个 MSE 要分清。</strong> 本讲 <span class="arithmatex">\(MSE=SSE/(n-2)\)</span> 是由数据计算的方差估计量；评价估计量 <span class="arithmatex">\(T\)</span> 的均方风险则是 <span class="arithmatex">\(E[(T-\theta)^2]=\operatorname{Var}(T)+[E(T)-\theta]^2\)</span>。后者描述反复抽样的平均表现；允许一点偏差来换取更小方差，有时能降低总风险。</p>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：量杂音时，要把直线"看过答案"占的便宜扣掉——每估一个参数扣一个自由度。</li>
+<li><span class="arithmatex">\(\sigma^2\)</span> 的估计：<span class="arithmatex">\(s^2=SSE/(n-2)=MSE\)</span>。偏差要绕各自的拟合值 <span class="arithmatex">\(\hat Y_i\)</span> 量，分母用残差的自由度 <span class="arithmatex">\(n-2\)</span>。</li>
+<li>到这里三个未知数都有了估计：<span class="arithmatex">\(b_0,b_1,s^2\)</span>。</li>
+<li><strong>下一步</strong>：它们都是由数据算出来的，换一批数据就会变。平均来说准不准？波动多大？（<span class="arithmatex">\(E(s^2)=\sigma^2\)</span> 的证明也在下一节。）</li>
+</ul>
+</div>
+<hr />
+<h2 id="5-p27">5. 最小二乘估计的性质（p27）<a class="headerlink" href="#5-p27" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p><span class="arithmatex">\(b_0,b_1,s^2\)</span> 都是数据的函数，是随机变量。好比同一把枪打靶：我们关心两件事——弹着点的平均位置是否在靶心（<strong>无偏</strong>），以及弹着点散得多开（<strong>方差</strong>）。</p>
+</div>
+<p>课件 p27 列出的性质：</p>
+<ul>
+<li><strong>无偏</strong>：<span class="arithmatex">\(E(b_0)=\beta_0\)</span>，<span class="arithmatex">\(E(b_1)=\beta_1\)</span>，<span class="arithmatex">\(E(s^2)=E(MSE)=\sigma^2\)</span>；</li>
+<li><strong>最优</strong>：<span class="arithmatex">\(b_0,b_1\)</span> 是 <span class="arithmatex">\(\beta_0,\beta_1\)</span> 的最佳线性无偏估计（BLUE，证明见第 3 讲）。课件还提到 <span class="arithmatex">\(s^2\)</span> 的二次型最优性；这一结论需要进一步限定模型与比较范围，本讲不展开。</li>
+</ul>
+<p>课堂在此先给结论，详细性质留到第 3 讲。以下推导由整理者补全，便于提前理解；初读可先看各式的含义，再到第 6 节应用。</p>
+<p>下面依次推导：<span class="arithmatex">\(b_1\)</span> 能写成 <span class="arithmatex">\(Y_i\)</span> 的线性组合（5.1）→ 无偏（5.2）→ 方差（5.3）→ <span class="arithmatex">\(s^2\)</span> 无偏（5.4）。只用到 1.3 节的三条假设，不需要正态。</p>
+<h3 id="51-b_1-y_i">5.1 <span class="arithmatex">\(b_1\)</span> 是 <span class="arithmatex">\(Y_i\)</span> 的线性组合<a class="headerlink" href="#51-b_1-y_i" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(S_{XY}\)</span> 可以化简：</p>
+<div class="arithmatex">\[
+S_{XY}=\sum(X_i-\bar X)(Y_i-\bar Y)=\sum(X_i-\bar X)Y_i-\bar Y\underbrace{\sum(X_i-\bar X)}_{=0}=\sum(X_i-\bar X)Y_i
+\]</div>
+<p>所以</p>
+<div class="arithmatex">\[
+b_1=\sum_{i=1}^nk_iY_i,\qquad k_i=\frac{X_i-\bar X}{S_{XX}}
+\]</div>
+<p><span class="arithmatex">\(k_i\)</span> 只和 <span class="arithmatex">\(X\)</span> 有关，是常数。它有三个性质：</p>
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>推导</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\sum k_i=0\)</span></td>
+<td><span class="arithmatex">\(\sum(X_i-\bar X)=0\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum k_iX_i=1\)</span></td>
+<td><span class="arithmatex">\(\sum(X_i-\bar X)X_i=\sum(X_i-\bar X)^2=S_{XX}\)</span>（同 2.3 第 6 步的技巧）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum k_i^2=1/S_{XX}\)</span></td>
+<td><span class="arithmatex">\(\sum(X_i-\bar X)^2/S_{XX}^2=S_{XX}/S_{XX}^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：加权投票</p>
+<p><span class="arithmatex">\(b_1=\sum k_iY_i\)</span> 是一次投票：每个点投出自己的 <span class="arithmatex">\(Y_i\)</span>，票的分量 <span class="arithmatex">\(k_i\)</span> 由位置决定——在 <span class="arithmatex">\(\bar X\)</span> 右边的点分量为正，左边为负，离中心越远分量越重，正好在中心的点不参与。这和 2.5 节"离中心越远话语权越大"是一回事。</p>
+</div>
+<h3 id="52">5.2 无偏性<a class="headerlink" href="#52" title="Permanent link">&para;</a></h3>
+<p>把 <span class="arithmatex">\(Y_i=\beta_0+\beta_1X_i+\varepsilon_i\)</span> 代入：</p>
+<div class="arithmatex">\[
+b_1=\beta_0\underbrace{\sum k_i}_{0}+\beta_1\underbrace{\sum k_iX_i}_{1}+\sum k_i\varepsilon_i=\beta_1+\sum k_i\varepsilon_i
+\]</div>
+<p><span class="arithmatex">\(b_1\)</span> = 真实斜率 + 噪声的加权和。噪声期望为 0，所以</p>
+<div class="arithmatex">\[
+E(b_1)=\beta_1
+\]</div>
+<p>截距：先算 <span class="arithmatex">\(\bar Y=\beta_0+\beta_1\bar X+\bar\varepsilon\)</span>，于是 <span class="arithmatex">\(E(\bar Y)=\beta_0+\beta_1\bar X\)</span>，</p>
+<div class="arithmatex">\[
+E(b_0)=E(\bar Y)-\bar X\,E(b_1)=\beta_0+\beta_1\bar X-\beta_1\bar X=\beta_0
+\]</div>
+<h3 id="53">5.3 方差与协方差<a class="headerlink" href="#53" title="Permanent link">&para;</a></h3>
+<p><strong>工具</strong>：<span class="arithmatex">\(Y_i\)</span> 两两不相关、方差都是 <span class="arithmatex">\(\sigma^2\)</span> 时，对任意常数 <span class="arithmatex">\(a_i,c_i\)</span>：</p>
+<div class="arithmatex">\[
+\operatorname{Var}\Big(\sum a_iY_i\Big)=\sigma^2\sum a_i^2,\qquad
+\operatorname{Cov}\Big(\sum a_iY_i,\ \sum c_iY_i\Big)=\sigma^2\sum a_ic_i
+\]</div>
+<p>（展开后所有 <span class="arithmatex">\(i\ne j\)</span> 的交叉项协方差为 0，只剩 <span class="arithmatex">\(i=j\)</span> 的项。）</p>
+<p><strong><span class="arithmatex">\(b_1\)</span> 的方差</strong>：取 <span class="arithmatex">\(a_i=k_i\)</span>，</p>
+<div class="arithmatex">\[
+\operatorname{Var}(b_1)=\sigma^2\sum k_i^2=\frac{\sigma^2}{S_{XX}}
+\]</div>
+<p>含义：误差越小（<span class="arithmatex">\(\sigma^2\)</span> 小）、<span class="arithmatex">\(X\)</span> 铺得越开（<span class="arithmatex">\(S_{XX}\)</span> 大），斜率估计越准。比方说用尺子量一段坡的斜率：两个测量点挨得很近时，一点点读数误差就能让斜率差很多；两个点隔得远，同样的读数误差对斜率影响就小。扩大样本且保留足够的 <span class="arithmatex">\(X\)</span> 分散程度，通常会增大 <span class="arithmatex">\(S_{XX}\)</span>，从而提高精度；只报样本量还不足以确定改善幅度。</p>
+<p><strong>把"无偏"和"方差"画出来</strong>：下图假设真实直线已知，反复抽样 30 次，每次都用最小二乘拟合一条直线。这是整理者的模拟示意。</p>
+<p><img alt="反复抽样时拟合直线的晃动" src="../../assets/lec2/Lec2-fan-of-lines.png" /></p>
+<ul>
+<li>每条蓝线是"换一批数据得到的估计直线"。它们围着真实直线（黑虚线）晃，平均位置就在真实直线上——这就是<strong>无偏</strong>。</li>
+<li>斜率晃动的幅度就是 <span class="arithmatex">\(\sqrt{\operatorname{Var}(b_1)}\)</span>。左图 <span class="arithmatex">\(X\)</span> 挤在一起，直线像一块短跷跷板，轻轻一碰就大幅倾斜；右图 <span class="arithmatex">\(X\)</span> 铺开，跷跷板长，同样的噪声只能让它微微倾斜。</li>
+<li>所有直线大致绕着数据中心转，所以离中心越远（比如 <span class="arithmatex">\(X=0\)</span> 处），高度晃得越厉害。这就是下面 <span class="arithmatex">\(\operatorname{Var}(b_0)\)</span> 里"力臂"项的来源。</li>
+</ul>
+<p><strong><span class="arithmatex">\(\bar Y\)</span> 与 <span class="arithmatex">\(b_1\)</span> 不相关</strong>：<span class="arithmatex">\(\bar Y=\sum\frac1nY_i\)</span>，取 <span class="arithmatex">\(a_i=\frac1n\)</span>、<span class="arithmatex">\(c_i=k_i\)</span>：</p>
+<div class="arithmatex">\[
+\operatorname{Cov}(\bar Y,b_1)=\sigma^2\sum\frac1n k_i=\frac{\sigma^2}{n}\sum k_i=0
+\]</div>
+<p><strong><span class="arithmatex">\(b_0\)</span> 的方差</strong>：<span class="arithmatex">\(b_0=\bar Y-\bar Xb_1\)</span>，</p>
+<div class="arithmatex">\[
+\operatorname{Var}(b_0)=\operatorname{Var}(\bar Y)+\bar X^2\operatorname{Var}(b_1)-2\bar X\operatorname{Cov}(\bar Y,b_1)
+=\frac{\sigma^2}{n}+\frac{\bar X^2\sigma^2}{S_{XX}}
+=\sigma^2\Big(\frac1n+\frac{\bar X^2}{S_{XX}}\Big)
+\]</div>
+<p>用跷跷板理解：<span class="arithmatex">\(b_0\)</span> 是拟合直线在 <span class="arithmatex">\(X=0\)</span> 处的高度。支点高度 <span class="arithmatex">\(\bar Y\)</span> 的不确定性贡献 <span class="arithmatex">\(\sigma^2/n\)</span>；斜率的不确定性乘上"力臂" <span class="arithmatex">\(\bar X\)</span>（支点到 <span class="arithmatex">\(X=0\)</span> 的距离）再平方，贡献 <span class="arithmatex">\(\bar X^2\sigma^2/S_{XX}\)</span>。<span class="arithmatex">\(X=0\)</span> 离数据中心越远，截距越不准。</p>
+<p><strong><span class="arithmatex">\(b_0\)</span> 与 <span class="arithmatex">\(b_1\)</span> 的协方差</strong>（第 3 讲联合推断要用）：</p>
+<div class="arithmatex">\[
+\operatorname{Cov}(b_0,b_1)=\operatorname{Cov}(\bar Y-\bar Xb_1,\ b_1)=\operatorname{Cov}(\bar Y,b_1)-\bar X\operatorname{Var}(b_1)=-\frac{\bar X\sigma^2}{S_{XX}}
+\]</div>
+<p><span class="arithmatex">\(\bar X&gt;0\)</span> 时为负：斜率估计偏大，直线绕支点转，截距就偏小。</p>
+<h3 id="54">5.4 方差估计为什么无偏<a class="headerlink" href="#54" title="Permanent link">&para;</a></h3>
+<p>把总波动减去拟合直线解释的部分，有 <span class="arithmatex">\(SSE=S_{YY}-b_1^2S_{XX}\)</span>。分别求期望，趋势项抵消，得到</p>
+<div class="arithmatex">\[
+E(SSE)=(n-2)\sigma^2,\qquad E(s^2)=\sigma^2.
+\]</div>
+<p>这正好说明除以 <span class="arithmatex">\(n-2\)</span> 的修正量。<a href="#5.4%20s²%20无偏的四步证明">完整四步证明</a>留在补充页，正文接着看这些量怎样用于真实数据。</p>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：换一批数据，直线会晃；平均晃在真直线上（无偏），晃多大由 <span class="arithmatex">\(\sigma\)</span> 和 <span class="arithmatex">\(X\)</span> 铺得多开决定。</li>
+<li><span class="arithmatex">\(b_0,b_1,s^2\)</span> 都无偏。</li>
+<li><span class="arithmatex">\(\operatorname{Var}(b_1)=\sigma^2/S_{XX}\)</span>：误差越小、<span class="arithmatex">\(X\)</span> 铺得越开，斜率越准；<span class="arithmatex">\(\operatorname{Var}(b_0)\)</span> 还多一项"力臂"。</li>
+<li>这些方差公式里含未知的 <span class="arithmatex">\(\sigma^2\)</span>，把它换成 <span class="arithmatex">\(s^2\)</span> 就能衡量估计的精度——第 3 讲做检验和置信区间正是从这里出发。</li>
+<li><strong>下一步</strong>：把第 1–5 节用到一组真实数据上。</li>
+</ul>
+</div>
+<hr />
+<h2 id="69">6–9. 斜塔复算与最大似然推导<a class="headerlink" href="#69" title="Permanent link">&para;</a></h2>
+<p>这里保留原始数据、R 输出、QQ 图构造、似然推导及扩展模型。编号对应重写前结构。</p>
+<h2 id="6-p2839">6. 实例：比萨斜塔（p28–39）<a class="headerlink" href="#6-p2839" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p>把第 1–5 节用到一组真实数据上：比萨斜塔的倾斜量怎样随年份变化？课件在这里还引入了两个新工具——残差图和 QQ 图——用来检查 1.8 节的 LINE 假设是否成立。</p>
+<p>本节每一步对应前面哪一节：</p>
+<table>
+<thead>
+<tr>
+<th>本节</th>
+<th>做什么</th>
+<th>对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1–6.3</td>
+<td>看数据、判断能不能用直线</td>
+<td>第 1 节</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>用 <code>lm</code> 拟合直线</td>
+<td>第 2 节</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>拟合值与残差</td>
+<td>第 3 节</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>估计 <span class="arithmatex">\(\sigma^2\)</span></td>
+<td>第 4 节</td>
+</tr>
+<tr>
+<td>6.7–6.8</td>
+<td>用残差检查假设（新工具）</td>
+<td>1.8 节</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="61-p2829">6.1 背景与数据（p28–29）<a class="headerlink" href="#61-p2829" title="Permanent link">&para;</a></h3>
+<ul>
+<li>1173 年开工，1178 年建到二层时开始下沉；</li>
+<li>1272 年复工，为了抵消倾斜，工程师把上面几层的一侧建得更高；</li>
+<li>1319 年七层完工，1372 年加上钟楼；</li>
+<li>倾斜一直在加剧，持续被监测；1990 年关闭；</li>
+<li>2008 年通过从较高一侧挖走地基土，完成加固。</li>
+</ul>
+<p>按每组两列从上往下读，再看右侧一组。</p>
+<table>
+<thead>
+<tr>
+<th>year</th>
+<th>lean</th>
+<th>year</th>
+<th>lean</th>
+<th>year</th>
+<th>lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>75</td>
+<td>642</td>
+<td>80</td>
+<td>688</td>
+<td>85</td>
+<td>725</td>
+</tr>
+<tr>
+<td>76</td>
+<td>644</td>
+<td>81</td>
+<td>696</td>
+<td>86</td>
+<td>742</td>
+</tr>
+<tr>
+<td>77</td>
+<td>656</td>
+<td>82</td>
+<td>698</td>
+<td>87</td>
+<td>757</td>
+</tr>
+<tr>
+<td>78</td>
+<td>667</td>
+<td>83</td>
+<td>713</td>
+<td>116</td>
+<td>.</td>
+</tr>
+<tr>
+<td>79</td>
+<td>673</td>
+<td>84</td>
+<td>717</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>响应变量 <span class="arithmatex">\(Y\)</span> = lean：塔顶偏离量超过 2.9 米的部分，单位 0.1 mm。例如 642 表示偏离 <span class="arithmatex">\(2.9642\)</span> 米。</li>
+<li>解释变量 <span class="arithmatex">\(X\)</span> = year：年份减 1900。75 即 1975 年，116 即 2016 年。</li>
+<li>第 14 行 2016 年的 lean 缺失，是要预测的对象。</li>
+</ul>
+<h3 id="62-p30">6.2 这是回归还是时间序列？（p30）<a class="headerlink" href="#62-p30" title="Permanent link">&para;</a></h3>
+<p>课件对比了两类写法：</p>
+<div class="arithmatex">\[
+\text{回归：}\ Y_t=\beta_0+\beta_1X_t+\varepsilon_t
+\qquad\qquad
+\text{时间序列（自回归）：}\ Y_t=\phi_1Y_{t-1}+\phi_2Y_{t-2}+\varepsilon_t
+\]</div>
+<ul>
+<li>回归把"年份"当作一个普通的解释变量，用它解释 lean；</li>
+<li>时间序列用 <span class="arithmatex">\(Y\)</span> <strong>自己过去的值</strong>解释现在的值。</li>
+</ul>
+<p>本讲用的是回归写法。但数据按时间排列，相邻年份的误差可能相关，这会违反 LINE 里的 I（独立）。这一点要在按时间排列的残差图里检查（6.7 节）。p35 图上标的 "Time series?" 就是这个提醒。</p>
+<h3 id="63-edap3132">6.3 先看散点图（EDA，p31–32）<a class="headerlink" href="#63-edap3132" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">towerpisa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">read.table</span><span class="p">(</span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'pisa.txt'</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">T</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nf">print</span><span class="p">(</span><span class="n">towerpisa</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nf">attach</span><span class="p">(</span><span class="n">towerpisa</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nf">plot</span><span class="p">(</span><span class="n">year</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">13</span><span class="p">],</span><span class="w"> </span><span class="n">lean</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">13</span><span class="p">],</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Year"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Lean"</span><span class="p">,</span><span class="w"> </span><span class="n">las</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nf">lines</span><span class="p">(</span><span class="nf">lowess</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">lean</span><span class="p">),</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">   </span><span class="c1"># 红色平滑曲线</span>
+</code></pre></div>
+<p><code>lowess</code> 是局部加权回归散点平滑（locally weighted regression scatterplot smoothing）：在每个位置附近取一小段数据，加权拟合，再连成一条光滑曲线。它不假设关系是直线，所以可以用来检验"直线够不够用"。</p>
+<h3 id="64-p3334">6.4 拟合直线（p33–34）<a class="headerlink" href="#64-p3334" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">bc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">lean</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">year</span><span class="p">)</span><span class="w">       </span><span class="c1"># R 的线性回归函数</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nf">print</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">bc</span><span class="p">))</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nf">abline</span><span class="p">(</span><span class="n">bc</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="c1"># 绿色虚线：拟合直线</span>
+</code></pre></div>
+<p><img alt="p34 lowess 曲线与回归直线" src="../../assets/lec2/Lec2-p34-lm-vs-lowess.png" /></p>
+<p>红色 lowess 曲线和虚线（拟合直线）几乎重合：数据本身也"选择"了直线，线性假设合理。</p>
+<p>R 输出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Call:
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>lm(formula = lean ~ year)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Residuals:
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    Min      1Q  Median      3Q     Max
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>-5.9670 -3.0989  0.6703  2.3077  7.3956
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>Coefficients:
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            Estimate Std. Error t value Pr(&gt;|t|)
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>(Intercept) -61.1209    25.1298  -2.432   0.0333 *
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>year          9.3187     0.3099  30.069  6.5e-12 ***
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>---
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>Residual standard error: 4.181 on 11 degrees of freedom
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>  (1 observation deleted due to missingness)
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>Multiple R-squared:  0.988, Adjusted R-squared:  0.9869
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>F-statistic: 904.1 on 1 and 11 DF,  p-value: 6.503e-12
+</code></pre></div>
+<p>逐行读：</p>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>含义</th>
+<th>在哪讲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Residuals</code></td>
+<td>13 个残差的五数概括：最小、下四分位、中位、上四分位、最大</td>
+<td>本讲</td>
+</tr>
+<tr>
+<td><code>Estimate</code></td>
+<td><span class="arithmatex">\(b_0=-61.1209\)</span>，<span class="arithmatex">\(b_1=9.3187\)</span></td>
+<td>本讲</td>
+</tr>
+<tr>
+<td><code>Std. Error</code>、<code>t value</code>、Pr(&gt;|t|)</td>
+<td>估计的标准误、<span class="arithmatex">\(t\)</span> 统计量、<span class="arithmatex">\(p\)</span> 值</td>
+<td>第 3 讲</td>
+</tr>
+<tr>
+<td><code>Residual standard error: 4.181 on 11 degrees of freedom</code></td>
+<td><span class="arithmatex">\(s=\sqrt{MSE}=4.181\)</span>，<span class="arithmatex">\(df_E=13-2=11\)</span></td>
+<td>本讲</td>
+</tr>
+<tr>
+<td><code>1 observation deleted due to missingness</code></td>
+<td>2016 年那行 lean 缺失，没参与拟合</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>R-squared</code>、<code>F-statistic</code></td>
+<td>方差分析（ANOVA）的内容</td>
+<td>之后的课</td>
+</tr>
+</tbody>
+</table>
+<p><strong>手算验证</strong>：<span class="arithmatex">\(\bar X=81\)</span>，<span class="arithmatex">\(\bar Y=693.69\)</span>，<span class="arithmatex">\(S_{XX}=2(1+4+9+16+25+36)=182\)</span>，<span class="arithmatex">\(S_{XY}=1696\)</span>，</p>
+<div class="arithmatex">\[
+b_1=\frac{1696}{182}=9.3187,\qquad b_0=693.69-9.3187\times81=-61.12
+\]</div>
+<p><strong>解读</strong>：</p>
+<ul>
+<li><span class="arithmatex">\(b_1=9.3187\)</span>：每过一年，lean 平均增加 9.32 个 0.1 mm，即约 0.93 mm；</li>
+<li><span class="arithmatex">\(b_0=-61.12\)</span>：<span class="arithmatex">\(X=0\)</span>（1900 年）时的平均 lean。1900 年远在 1975–1987 的数据范围之外，这个数没有实际意义。</li>
+</ul>
+<p><strong>能用这条直线预测 2016 年吗</strong>：代入得 <span class="arithmatex">\(\hat Y=-61.12+9.3187\times116=1019.8\)</span>。但 <span class="arithmatex">\(X=116\)</span> 远在数据范围 75–87 之外；而且 6.1 节提到 2008 年完成了加固，倾斜趋势被人为改变了。用 1975–1987 年的直线外推到 2016 年没有依据。预测值的区间估计见第 4 讲（教材 2.4–2.5 节）。</p>
+<h3 id="65-p35">6.5 拟合值与残差（p35）<a class="headerlink" href="#65-p35" title="Permanent link">&para;</a></h3>
+<p><img alt="p35 1982 年的拟合值与残差" src="../../assets/lec2/Lec2-p35-fitted-residual-x82.png" /></p>
+<p>以 1982 年（<span class="arithmatex">\(X=82\)</span>）为例：</p>
+<div class="arithmatex">\[
+\hat Y_{82}=b_0+b_1\times82,\qquad e_{82}=Y_{82}-\hat Y_{82}
+\]</div>
+<p>课件用四舍五入后的系数算得 <span class="arithmatex">\(\hat Y_{82}=-61.121+9.319\times82=703.037\)</span>，<span class="arithmatex">\(e_{82}=698-703.037=-5.037\)</span>。用 R 里的完整系数算是 <span class="arithmatex">\(\hat Y_{82}=703.011\)</span>，<span class="arithmatex">\(e_{82}=-5.011\)</span>。差别来自系数的舍入。</p>
+<h3 id="66-sigma2p36">6.6 估计 <span class="arithmatex">\(\sigma^2\)</span>（p36）<a class="headerlink" href="#66-sigma2p36" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&gt;</span><span class="w"> </span><span class="nf">sum</span><span class="p">((</span><span class="n">bc</span><span class="o">$</span><span class="n">residual</span><span class="p">)</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w">   </span><span class="c1"># SSE</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="m">192.2857</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="o">&gt;</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="m">192.2857</span><span class="o">/</span><span class="m">11</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="m">4.180971</span>
+</code></pre></div>
+<div class="arithmatex">\[
+MSE=s^2=\frac{SSE}{df_E}=\frac{192.2857}{11}=17.481,\qquad s=\sqrt{17.481}=4.181
+\]</div>
+<p>和 R 输出的 Residual standard error 一致。对比 4.1 节：<span class="arithmatex">\(S_{YY}/(n-1)=1333\)</span>，是 <span class="arithmatex">\(MSE\)</span> 的 76 倍。</p>
+<h3 id="67-p3738">6.7 残差图（p37–38）<a class="headerlink" href="#67-p3738" title="Permanent link">&para;</a></h3>
+<p>残差不只反映误差，还反映模型拟合得好不好。<strong>残差图</strong>：横轴放解释变量 <span class="arithmatex">\(X\)</span>（或拟合值 <span class="arithmatex">\(\hat Y\)</span>），纵轴放残差。</p>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：把趋势拉平</p>
+<p>残差图相当于把散点图"拉平"：先减掉拟合直线代表的趋势，再把剩下的部分放大来看。如果模型对，剩下的应该只是没有规律的杂音；要是还能看出形状（弯曲、喇叭口、成片同号），说明还有东西没被模型抓住。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">横轴放 <span class="arithmatex">\(X\)</span> 还是 <span class="arithmatex">\(\\hat Y\)</span></p>
+<p>简单线性回归里 <span class="arithmatex">\(\hat Y_i=b_0+b_1X_i\)</span> 是 <span class="arithmatex">\(X_i\)</span> 的线性函数，两种图形状一样（<span class="arithmatex">\(b_1&lt;0\)</span> 时左右翻转）。多元回归可以画残差对拟合值，也可以分别对每个解释变量作图；后者有助于定位遗漏的形状。若 <span class="arithmatex">\(b_1=0\)</span>，拟合值都相同，两种横轴就不能显示相同的信息。</p>
+</div>
+<p>理想的残差图：点在 0 线上下随机散开，宽度处处差不多。各种"不理想"对应的问题：</p>
+<table>
+<thead>
+<tr>
+<th>看到的形状</th>
+<th>说明</th>
+<th>违反哪条</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弯曲（先正后负再正，或反过来）</td>
+<td>真实关系不是直线</td>
+<td>L</td>
+</tr>
+<tr>
+<td>喇叭形（越往右越散）</td>
+<td>方差随 <span class="arithmatex">\(X\)</span> 变化</td>
+<td>E</td>
+</tr>
+<tr>
+<td>按时间顺序成片同号</td>
+<td>相邻误差相关</td>
+<td>I</td>
+</tr>
+<tr>
+<td>个别点离得特别远</td>
+<td>离群值</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nf">plot</span><span class="p">(</span><span class="n">year</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">13</span><span class="p">],</span><span class="w"> </span><span class="n">bc</span><span class="o">$</span><span class="n">residual</span><span class="p">,</span><span class="w"> </span><span class="n">las</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Residual"</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Year"</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="p38 比萨斜塔残差图" src="../../assets/lec2/Lec2-p38-residual-plot.png" /></p>
+<p>本例的 13 个残差（按年份）：</p>
+<p>按每组两列从上往下读，再看右侧一组。</p>
+<table>
+<thead>
+<tr>
+<th>year</th>
+<th><span class="arithmatex">\(e_i\)</span></th>
+<th>year</th>
+<th><span class="arithmatex">\(e_i\)</span></th>
+<th>year</th>
+<th><span class="arithmatex">\(e_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>75</td>
+<td>4.22</td>
+<td>80</td>
+<td>3.63</td>
+<td>85</td>
+<td>−5.97</td>
+</tr>
+<tr>
+<td>76</td>
+<td>−3.10</td>
+<td>81</td>
+<td>2.31</td>
+<td>86</td>
+<td>1.71</td>
+</tr>
+<tr>
+<td>77</td>
+<td>−0.42</td>
+<td>82</td>
+<td>−5.01</td>
+<td>87</td>
+<td>7.40</td>
+</tr>
+<tr>
+<td>78</td>
+<td>1.26</td>
+<td>83</td>
+<td>0.67</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>79</td>
+<td>−2.05</td>
+<td>84</td>
+<td>−4.65</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>点在 0 线两侧分布，没有明显弯曲或喇叭形；正负号交替得比较频繁，没有长串连续同号。只有 13 个点，细微的规律看不出来，但没有明显违反假设的迹象。图中标出的 <span class="arithmatex">\(e_{82}\)</span> 就是 6.5 节算的那个残差。</p>
+<h3 id="68-qq-p39">6.8 正态 QQ 图（p39）<a class="headerlink" href="#68-qq-p39" title="Permanent link">&para;</a></h3>
+<p>QQ 图用来检查 N（误差正态）。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nf">qqnorm</span><span class="p">(</span><span class="n">bc</span><span class="o">$</span><span class="n">residual</span><span class="p">,</span><span class="w"> </span><span class="n">datax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">T</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nf">qqline</span><span class="p">(</span><span class="n">bc</span><span class="o">$</span><span class="n">residual</span><span class="p">,</span><span class="w"> </span><span class="n">datax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">T</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：两队对号入座</p>
+<p>让 13 个残差按从小到大排成一队，再找 13 个"标准正态世界里的理想队员"也排成一队（它们的位置就是下面的 <span class="arithmatex">\(Z_j\)</span>），然后一对一配对。如果残差真的来自正态分布，两队只差平移和比例缩放，配对点就落在一条直线上。</p>
+</div>
+<p><strong>怎么构造</strong>：</p>
+<ol>
+<li>把 <span class="arithmatex">\(n\)</span> 个残差从小到大排好：<span class="arithmatex">\(e_{(1)}\le e_{(2)}\le\dots\le e_{(n)}\)</span>；</li>
+<li>第 <span class="arithmatex">\(j\)</span> 个配一个标准正态分位数：</li>
+</ol>
+<div class="arithmatex">\[
+p_j=\frac{j-0.5}{n},\qquad Z_j=\Phi^{-1}(p_j)
+\]</div>
+<ol>
+<li>画点 <span class="arithmatex">\((e_{(j)},\,Z_j)\)</span>。<code>datax = T</code> 表示样本放横轴、理论分位数放纵轴。</li>
+</ol>
+<p>这是课堂使用的一种绘图位置。R 的 <code>qqnorm</code> 默认通过 <code>ppoints</code> 选位置，小样本时不一定恰好等于此式；它不改变配对分位数的原理。</p>
+<p><strong>为什么是 <span class="arithmatex">\((j-0.5)/n\)</span></strong>：把标准正态曲线下的面积切成 <span class="arithmatex">\(n\)</span> 块，每块面积 <span class="arithmatex">\(1/n\)</span>。第 <span class="arithmatex">\(j\)</span> 块的概率范围是 <span class="arithmatex">\(\big[\frac{j-1}{n},\frac jn\big]\)</span>，取中点 <span class="arithmatex">\(\frac{j-0.5}{n}\)</span> 作为第 <span class="arithmatex">\(j\)</span> 小的数"应该在"的位置。如果不减 0.5，<span class="arithmatex">\(j=n\)</span> 时 <span class="arithmatex">\(p=1\)</span>，<span class="arithmatex">\(\Phi^{-1}(1)=\infty\)</span>，画不出来。</p>
+<p><img alt="QQ 图的构造" src="../../assets/lec2/Lec2-qq-explained.png" /></p>
+<p><strong>为什么正态时是直线</strong>：如果残差近似 <span class="arithmatex">\(N(0,\sigma^2)\)</span>，第 <span class="arithmatex">\(j\)</span> 小的残差大约等于 <span class="arithmatex">\(\sigma Z_j\)</span>，即 <span class="arithmatex">\(Z_j\approx e_{(j)}/\sigma\)</span>，点落在一条过原点、斜率 <span class="arithmatex">\(1/\sigma\)</span> 的直线附近。<code>qqline</code> 画的参考线穿过样本和理论分布的第 1、第 3 四分位点对应的两个点。</p>
+<p><img alt="p39 比萨斜塔 QQ 图" src="../../assets/lec2/Lec2-p39-qq-plot.png" /></p>
+<p><strong>怎么读偏离</strong>：</p>
+<ul>
+<li>两端的点比直线更往外（样本极值比正态更极端）：厚尾；</li>
+<li>两端的点往里收：薄尾；</li>
+<li>整体呈一致的弧形：偏态。</li>
+</ul>
+<p>本例点大体沿直线排列，13 个点看不出明显偏离正态；这只是未发现明显反例，不能证明误差正态。残差还受拟合约束，QQ 图在此作为近似诊断工具。</p>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：在真实数据上走一遍，再把趋势拿掉，检查剩下的杂音干不干净。</li>
+<li>拟合结果：<span class="arithmatex">\(\hat Y=-61.12+9.319X\)</span>，<span class="arithmatex">\(s=4.181\)</span>，<span class="arithmatex">\(df_E=11\)</span>；每年平均多斜约 0.93 mm。</li>
+<li>残差图、QQ 图没有发现明显违反假设的迹象。</li>
+<li><strong>下一步</strong>：到这里用的都是最小二乘，没用到正态假设。用上正态假设、换一个准则，会得到什么？</li>
+</ul>
+</div>
+<hr />
+<h2 id="7-p4043">7. 最大似然估计（p40–43）<a class="headerlink" href="#7-p4043" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">本节问题</p>
+<p>最小二乘的准则是"平方和最小"。如果用上正态误差假设，改按"让已经观测到的数据最可能出现"来挑参数（最大似然），结果和最小二乘一样吗？</p>
+<p>本节分工：7.1 用一个小例子说明什么是似然，7.2 写出回归模型的似然，7.3 求最大值，7.4 和最小二乘比较。</p>
+</div>
+<h3 id="71-p40">7.1 似然是什么（p40）<a class="headerlink" href="#71-p40" title="Permanent link">&para;</a></h3>
+<p><img alt="p40 三个观测更可能来自哪个分布" src="../../assets/lec2/Lec2-p40-likelihood-quiz.png" /></p>
+<p>三个观测 <span class="arithmatex">\(Y_1=250,\ Y_2=265,\ Y_3=259\)</span>。候选：(a) 均值 230 的正态，(b) 均值 259 的正态，两者方差相同。</p>
+<p>在 (a) 下，三个观测都挤在右尾，每个点的密度都很低；在 (b) 下，三个点都在中心附近，密度都高。把三个密度乘起来比较，(b) 远大于 (a)，所以数据更可能来自 <strong>(b)</strong>。</p>
+<p>这个"乘起来的密度"就是<strong>似然</strong>。下图取 <span class="arithmatex">\(\sigma=10\)</span> 具体算了一遍：</p>
+<p><img alt="似然函数：把 μ 从左挪到右" src="../../assets/lec2/Lec2-likelihood-curve.png" /></p>
+<ul>
+<li>左图：每个观测在两条曲线下的高度。似然 = 三个高度相乘。</li>
+<li>右图：把 <span class="arithmatex">\(\mu\)</span> 连续地从左挪到右，每个 <span class="arithmatex">\(\mu\)</span> 都算一次似然，得到似然函数 <span class="arithmatex">\(L(\mu)\)</span>（以最高点为 1 画出）。<span class="arithmatex">\(\mu=230\)</span> 处约为 <span class="arithmatex">\(0.0000078\)</span>，几乎为 0；<span class="arithmatex">\(\mu=259\)</span> 处为 0.985。</li>
+<li>曲线最高点在 <span class="arithmatex">\(\mu=258\)</span>，正好是样本均值 <span class="arithmatex">\((250+265+259)/3\)</span>。</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">整理者辅助理解：侦探破案</p>
+<p>现场证据（数据）已经摆在那里，在几个嫌疑人（候选参数值）里，选那个"最能解释这些证据"的。似然就是"这个嫌疑人能把证据解释得多好"的打分。</p>
+</div>
+<p><strong>定义</strong>：似然函数和联合密度是同一个式子，只是看法不同。</p>
+<ul>
+<li>联合密度：参数固定，看不同数据出现的可能性；</li>
+<li>似然函数：数据固定（已经观测到），看不同参数值让这批数据出现的可能性有多大。</li>
+</ul>
+<p><span class="arithmatex">\(L(\theta)\)</span> 是 <span class="arithmatex">\(\theta\)</span> 的函数，它不是 <span class="arithmatex">\(\theta\)</span> 的概率分布（对 <span class="arithmatex">\(\theta\)</span> 积分不一定等于 1）。</p>
+<p><strong>最大似然准则</strong>：选让 <span class="arithmatex">\(L(\theta)\)</span> 最大的 <span class="arithmatex">\(\theta\)</span>，也就是"让已经看到的数据最说得通"的参数。课件原话：给定统计模型，样本中关于参数的全部证据都包含在似然函数里。</p>
+<p>上面这个小例子里，<span class="arithmatex">\(L(\mu)\propto\exp\{-\sum(Y_i-\mu)^2/(2\sigma^2)\}\)</span>，让它最大等价于让 <span class="arithmatex">\(\sum(Y_i-\mu)^2\)</span> 最小，答案是 <span class="arithmatex">\(\bar Y\)</span>——和 2.1 节最小二乘的答案一样。下面会看到回归里也是如此。</p>
+<h3 id="72-p41">7.2 正态误差回归模型的似然（p41）<a class="headerlink" href="#72-p41" title="Permanent link">&para;</a></h3>
+<p>由 1.7 节，<span class="arithmatex">\(Y_i\sim N(\beta_0+\beta_1X_i,\sigma^2)\)</span>，密度为</p>
+<div class="arithmatex">\[
+f_i(y\mid\beta_0,\beta_1,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\Big\{-\frac{(y-\beta_0-\beta_1X_i)^2}{2\sigma^2}\Big\}
+\]</div>
+<p>第 <span class="arithmatex">\(i\)</span> 个观测的似然：把观测值 <span class="arithmatex">\(Y_i\)</span> 代进去，看成参数的函数，</p>
+<div class="arithmatex">\[
+L_i(\beta_0,\beta_1,\sigma^2\mid Y_i)=f_i(Y_i\mid\beta_0,\beta_1,\sigma^2)
+\]</div>
+<p><span class="arithmatex">\(Y_i\)</span> 相互独立，联合密度等于各自密度的乘积，所以联合似然</p>
+<div class="arithmatex">\[
+L(\beta_0,\beta_1,\sigma^2)=L_1\times L_2\times\cdots\times L_n
+=(2\pi\sigma^2)^{-n/2}\exp\Big\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(Y_i-\beta_0-\beta_1X_i)^2\Big\}
+\]</div>
+<p>指数里正好是最小二乘的 <span class="arithmatex">\(Q(\beta_0,\beta_1)\)</span>。</p>
+<h3 id="73-p42">7.3 求最大值（p42）<a class="headerlink" href="#73-p42" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+(\hat\beta_0^{ml},\hat\beta_1^{ml},\hat\sigma^{2,ml})=\arg\max L=\arg\min\{-\log L\}
+\]</div>
+<p>取对数：<span class="arithmatex">\(\log\)</span> 单调递增，不改变最大点的位置，却把乘积变成求和，好算。</p>
+<div class="arithmatex">\[
+-\log L=\frac n2\log(2\pi)+\frac n2\log\sigma^2+\frac{Q(\beta_0,\beta_1)}{2\sigma^2}
+\]</div>
+<p><strong>第 1 步：先定 <span class="arithmatex">\(\beta_0,\beta_1\)</span>。</strong> 无论 <span class="arithmatex">\(\sigma^2\)</span> 取多少，<span class="arithmatex">\(\beta\)</span> 只出现在最后一项 <span class="arithmatex">\(Q/(2\sigma^2)\)</span> 里，而 <span class="arithmatex">\(2\sigma^2&gt;0\)</span>。所以让 <span class="arithmatex">\(-\log L\)</span> 最小，就是让 <span class="arithmatex">\(Q\)</span> 最小——正是最小二乘。</p>
+<div class="arithmatex">\[
+\hat\beta_0^{ml}=b_0,\qquad\hat\beta_1^{ml}=b_1
+\]</div>
+<p><strong>第 2 步：再定 <span class="arithmatex">\(\sigma^2\)</span>。</strong> 以下考虑 <span class="arithmatex">\(SSE&gt;0\)</span> 的通常情形。代入 <span class="arithmatex">\(Q(b_0,b_1)=SSE\)</span>，记 <span class="arithmatex">\(v=\sigma^2\)</span>，要最小化</p>
+<div class="arithmatex">\[
+g(v)=\frac n2\log v+\frac{SSE}{2v}
+\]</div>
+<p>求导令其为 0：</p>
+<div class="arithmatex">\[
+g'(v)=\frac{n}{2v}-\frac{SSE}{2v^2}=0\quad\Longrightarrow\quad v=\frac{SSE}{n}
+\]</div>
+<p><span class="arithmatex">\(v&lt;SSE/n\)</span> 时 <span class="arithmatex">\(g'(v)&lt;0\)</span>，<span class="arithmatex">\(v&gt;SSE/n\)</span> 时 <span class="arithmatex">\(g'(v)&gt;0\)</span>，先降后升，所以是最小点。若 <span class="arithmatex">\(SSE=0\)</span>，似然在 <span class="arithmatex">\(v\downarrow0\)</span> 时无界，在 <span class="arithmatex">\(v&gt;0\)</span> 的参数空间内没有有限的最大值。</p>
+<p><strong>结果：</strong></p>
+<div class="arithmatex">\[
+\hat\sigma^{2,ml}=\frac{\sum e_i^2}{n}=\frac{\sum(Y_i-\hat Y_i)^2}{n}\ne s^2=\frac{SSE}{n-2}
+\]</div>
+<p>最大似然估计的 <span class="arithmatex">\(\sigma^2\)</span> 就是 4.2 节的方案二，有偏：<span class="arithmatex">\(E(\hat\sigma^{2,ml})=\frac{n-2}{n}\sigma^2\)</span>。从反复抽样看，拟合吸收了两个自由度，剩余平方和的期望只有 <span class="arithmatex">\((n-2)\sigma^2\)</span>；似然最大化本身仍给出分母 <span class="arithmatex">\(n\)</span>，不会自动作无偏修正。<span class="arithmatex">\(n\)</span> 大时差别可以忽略；比萨斜塔 <span class="arithmatex">\(n=13\)</span> 时，<span class="arithmatex">\(SSE/n=14.79\)</span>，<span class="arithmatex">\(SSE/(n-2)=17.48\)</span>。</p>
+<h3 id="74-p4243">7.4 最小二乘与最大似然的比较（p42–43）<a class="headerlink" href="#74-p4243" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>最小二乘（LS）</th>
+<th>最大似然（ML）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需要分布假设吗</td>
+<td>不需要</td>
+<td>需要（这里是正态）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\beta_0,\beta_1\)</span> 的估计</td>
+<td><span class="arithmatex">\(b_0,b_1\)</span></td>
+<td>正态误差下也是 <span class="arithmatex">\(b_0,b_1\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma^2\)</span> 的估计</td>
+<td><span class="arithmatex">\(SSE/(n-2)\)</span>，无偏</td>
+<td><span class="arithmatex">\(SSE/n\)</span>，有偏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么正态时两者一致</strong>：正态密度里的 <span class="arithmatex">\(\exp\{-(\cdot)^2/(2\sigma^2)\}\)</span> 恰好是平方，"概率最大"就变成"平方和最小"。换成其他分布时，似然准则通常不再等价于残差平方和最小，需按具体模型推导。</p>
+<p>本讲正态误差模型中，两者对 <span class="arithmatex">\(\beta\)</span> 给出相同估计，对方差则不同；不能由此把最小二乘和最大似然一般地等同。<span class="arithmatex">\(Y\)</span> 换成其他分布，并指定均值或类别概率与 <span class="arithmatex">\(X\)</span> 的联系后，可以建立其他回归模型：</p>
+<p><img alt="p43 logistic 回归与 softmax 回归" src="../../assets/lec2/Lec2-p43-logistic-softmax.png" /></p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(Y\)</span> 的分布</th>
+<th>最大似然对应的方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正态</td>
+<td>最小二乘（对 <span class="arithmatex">\(\beta\)</span>）</td>
+</tr>
+<tr>
+<td>伯努利（0/1）</td>
+<td>logistic 回归，属于广义线性模型（GLM）</td>
+</tr>
+<tr>
+<td>类别（多个类）</td>
+<td>softmax 回归（也叫多项 logistic、最大熵分类器、多类 logistic 回归）</td>
+</tr>
+</tbody>
+</table>
+<p>以伯努利为例：<span class="arithmatex">\(Y_i\)</span> 取 1 的概率记作 <span class="arithmatex">\(p_i\)</span>，模型令 <span class="arithmatex">\(p_i=\dfrac{1}{1+e^{-(\beta_0+\beta_1X_i)}}\)</span>（上图中的 sigmoid 函数），似然为</p>
+<div class="arithmatex">\[
+L=\prod_{i=1}^np_i^{Y_i}(1-p_i)^{1-Y_i}
+\]</div>
+<p><span class="arithmatex">\(-\log L=-\sum\big[Y_i\log p_i+(1-Y_i)\log(1-p_i)\big]\)</span>，这是交叉熵，不是平方和。所以 logistic 回归不是"对 0/1 数据做最小二乘"。上图 softmax 部分同理：多个线性组合经过 softmax 函数 <span class="arithmatex">\(P(y=j)=e^{z_j}/\sum_ke^{z_k}\)</span> 变成各类的概率，再和 one-hot 标签算交叉熵。</p>
+<div class="admonition abstract">
+<p class="admonition-title">本节小结</p>
+<ul>
+<li><strong>一句话</strong>：正态世界里，"让数据最可能出现"和"让平方和最小"是同一件事。</li>
+<li>正态误差下，<span class="arithmatex">\(\beta_0,\beta_1\)</span> 的最大似然估计就是 <span class="arithmatex">\(b_0,b_1\)</span>。</li>
+<li><span class="arithmatex">\(\sigma^2\)</span> 的最大似然估计是 <span class="arithmatex">\(SSE/n\)</span>，有偏；无偏的是 <span class="arithmatex">\(s^2=SSE/(n-2)\)</span>。</li>
+<li>本节正态模型使系数的 LS 与 ML 一致；0/1 响应若采用 logistic 概率模型，则用相应的伯努利似然。</li>
+</ul>
+</div>
+<hr />
+<h2 id="8-3">8. 通向第 3 讲：先分清谁在分布<a class="headerlink" href="#8-3" title="Permanent link">&para;</a></h2>
+<p>课堂最后用班级身高预习抽样分布：一个班每个人的身高有分布，反复抽取同样人数的样本，每次得到的<strong>平均身高</strong>也有分布。前者描述个体，后者描述统计量随抽样的波动。</p>
+<p>三个班、每班 80 人，每班算一个均值：每个均值的样本量是 <span class="arithmatex">\(n=80\)</span>，三个均值只是三次重复。增加重复次数，可以更清楚地看见抽样分布；增大每次的样本量，则会改变均值的抽样分布，使它更集中。这是两个不同的操作。班级只是直观例子；实际整班抽样可能有群内相关，不能直接视作独立同分布抽样。</p>
+<p><img alt="反复抽样得到样本均值的分布" src="../../assets/lec3/Lec3-p08-sampling-distribution.png" /></p>
+<p>图左是同一个总体，中间每个小样本都含 <span class="arithmatex">\(n\)</span> 个观测；每个样本算出一个均值，再把这些均值放到右边的数轴上。右边描述的是均值的波动，不是把所有个体混在一起后的身高分布。</p>
+<p>在正式的独立同分布正态样本 <span class="arithmatex">\(Z_1,\ldots,Z_n\sim N(\mu,\sigma^2)\)</span> 下，记样本方差为 <span class="arithmatex">\(S^2\)</span>，有</p>
+<div class="arithmatex">\[
+\bar Z\sim N\left(\mu,\frac{\sigma^2}{n}\right),\qquad
+\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.
+\]</div>
+<p>而且 <span class="arithmatex">\(\bar Z\)</span> 与 <span class="arithmatex">\(S^2\)</span> 独立。第 3 讲将借此构造 <span class="arithmatex">\(t\)</span> 统计量，再把同样思路用于回归系数。现在要带走的问题是：<strong>算出一条线之后，怎样衡量换一批数据时它会晃动多少？</strong></p>
+<h2 id="9">9. 本讲回顾<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<p><strong>一条线串起来</strong>：散点有趋势也有散布 → 写成 <span class="arithmatex">\(Y=\beta_0+\beta_1X+\varepsilon\)</span>（§1）→ 用平方和最小找直线 <span class="arithmatex">\(b_0,b_1\)</span>（§2）→ 点与直线的差是残差，满足两个约束（§3）→ 用残差平方和除以 <span class="arithmatex">\(n-2\)</span> 估 <span class="arithmatex">\(\sigma^2\)</span>（§4）→ 三个估计都无偏，<span class="arithmatex">\(b_1\)</span> 的方差是 <span class="arithmatex">\(\sigma^2/S_{XX}\)</span>（§5）→ 比萨斜塔上走一遍，用残差检查假设（§6）→ 正态下最大似然给出同一条直线（§7）。</p>
+<p><strong>留给第 3 讲的问题</strong>：第 5 节只给出了 <span class="arithmatex">\(b_1\)</span> 的均值和方差。要回答"<span class="arithmatex">\(\beta_1\)</span> 是不是 0""<span class="arithmatex">\(\beta_1\)</span> 大概落在什么范围"，还需要知道 <span class="arithmatex">\(b_1\)</span> 的完整分布，并处理 <span class="arithmatex">\(\sigma^2\)</span> 未知的问题。正态误差模型下这些都能做到，得到的就是第 3 讲的 <span class="arithmatex">\(t\)</span> 检验和置信区间。</p>
+<p>需要集中查公式时，见<a href="#公式卡">公式卡</a>。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P01 推导与查阅">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P01 推导与查阅
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P03_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-footer__link md-footer__link--next" aria-label="下一页: P03 推导与查阅">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P03 推导与查阅
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      THU STAT 综合学习站 · 清华大学统计与数据科学系课程笔记整理
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../javascripts/ui-enhance.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

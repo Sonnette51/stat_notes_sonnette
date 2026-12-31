@@ -1,0 +1,4898 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="清华大学统计与数据科学系综合学习网站：初等概率论、数据科学编程、统计推断、线性回归分析">
+      
+      
+      
+        <link rel="canonical" href="https://Sonnette51.github.io/stat_notes_sonnette/%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/%E5%81%9A%E9%A2%98%E7%89%88/Topic7-%E5%81%9A%E9%A2%98%E7%89%88/">
+      
+      
+        <link rel="prev" href="../Topic6-%E5%81%9A%E9%A2%98%E7%89%88/">
+      
+      
+        <link rel="next" href="../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%81%9A%E9%A2%98%E7%89%88/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Topic 7 做题版：贝叶斯推断 - THU STAT 综合学习站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#topic-7" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="THU STAT 综合学习站" class="md-header__button md-logo" aria-label="THU STAT 综合学习站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            THU STAT 综合学习站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Topic 7 做题版：贝叶斯推断
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Sonnette51/stat_notes_sonnette" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Sonnette51/stat_notes_sonnette
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  初等概率论
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数据科学编程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  统计推断
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  线性回归分析
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="THU STAT 综合学习站" class="md-nav__button md-logo" aria-label="THU STAT 综合学习站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    THU STAT 综合学习站
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Sonnette51/stat_notes_sonnette" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Sonnette51/stat_notes_sonnette
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初等概率论
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    初等概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课堂讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课堂讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture01%20%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%80%A7%E8%B4%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 01 概率模型与性质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture02%20%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4%E3%80%81%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 02 概率空间、条件概率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture03%20%E7%8B%AC%E7%AB%8B%E6%80%A7%E3%80%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 03 独立性、随机变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture04%20%E5%B8%B8%E8%A7%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 04 常见随机变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture05%20%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E5%87%BD%E6%95%B0%E3%80%81%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83%E3%80%81%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E5%B8%83%28I%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 05 分布函数与随机向量(I)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture06%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E5%B8%83%28II%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 06 随机向量的分布(II)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture07%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83%E3%80%81%E6%AC%A1%E5%BA%8F%E7%BB%9F%E8%AE%A1%E9%87%8F%E3%80%81p%E5%88%86%E4%BD%8D%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 07 随机向量函数、次序统计量与分位数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture08%20%E6%9C%9F%E6%9C%9B%E3%80%81%E6%96%B9%E5%B7%AE%E3%80%81%E7%9B%B8%E5%85%B3%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 08 期望、方差、相关不等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture09%20%E6%9D%A1%E4%BB%B6%E6%9C%9F%E6%9C%9B%E3%80%81%E6%9D%A1%E4%BB%B6%E6%96%B9%E5%B7%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 09 条件期望、条件方差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture10%20%E5%8D%8F%E6%96%B9%E5%B7%AE%E3%80%81%E7%9B%B8%E5%85%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 10 协方差与相关
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture11%20%E6%A6%82%E7%8E%87%E6%AF%8D%E5%87%BD%E6%95%B0%E3%80%81%E7%9F%A9%E6%AF%8D%E5%87%BD%E6%95%B0%E3%80%81%E7%89%B9%E5%BE%81%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 11 概率母函数、矩母函数与特征函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture12%20%E5%A4%A7%E6%95%B0%E5%AE%9A%E5%BE%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 12 大数定律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture13%20%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86%E3%80%81%E6%94%B6%E6%95%9B%E6%80%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 13 中心极限定理与收敛性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/Lecture14%20%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 14 多元正态分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末专题复习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末专题复习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%971%20%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F%E7%9A%84%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 1 随机向量的函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%972%20%E6%AC%A1%E5%BA%8F%E7%BB%9F%E8%AE%A1%E9%87%8F%E4%B8%8Ep-%E5%88%86%E4%BD%8D%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 2 次序统计量与 p-分位数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%973%20%E6%9C%9F%E6%9C%9B%E4%B8%8E%E6%96%B9%E5%B7%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 3 期望与方差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%974%20%E6%9D%A1%E4%BB%B6%E6%9C%9F%E6%9C%9B%E3%80%81%E5%8D%8F%E6%96%B9%E5%B7%AE%E4%B8%8E%E4%B8%8D%E7%AD%89%E5%BC%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 4 条件期望、协方差与不等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%975%20%E7%94%9F%E6%88%90%E5%87%BD%E6%95%B0%E4%B8%8E%E7%89%B9%E5%BE%81%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 5 生成函数与特征函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%976%20%E6%94%B6%E6%95%9B%E6%80%A7%E3%80%81%E5%A4%A7%E6%95%B0%E5%BE%8B%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 6 收敛性、大数律与中心极限定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%88%9D%E7%AD%89%E6%A6%82%E7%8E%87%E8%AE%BA/%E6%A8%A1%E5%9D%977%20%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块 7 多元正态分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据科学编程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据科学编程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/NumPy%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 NumPy 与线性代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Pandas%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 Pandas 数据处理与分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Database%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Database 数据库与 SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/MiningWebData%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 Mining Web Data 网页数据采集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/TextProcessing%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 Text Processing 文本处理与正则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/DataVisualization%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Data Visualization 数据可视化基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/Advanced%20Visualization%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Advanced Visualization 进阶可视化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E7%BC%96%E7%A8%8B/LLM%E8%AE%B2%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 LLM 大语言模型与数据科学工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统计推断
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    统计推断
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic1-%E7%BB%9F%E8%AE%A1%E5%AD%A6%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 1 统计学基本概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic2-%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 2 数理统计基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic3-%E7%82%B9%E4%BC%B0%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 3 点估计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic4-%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%9F%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 4 置信区间与置信域
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic5-%E5%8F%82%E6%95%B0%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 5 参数假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic6-%E9%9D%9E%E5%8F%82%E6%95%B0%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 6 非参数假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Topic7-%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%8E%A8%E6%96%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 贝叶斯推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E8%A1%A5%E5%85%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    补充 线性回归与方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%80%89%E8%AF%BB-%E9%AB%98%E7%BB%B4%E6%95%B0%E6%8D%AE%E4%B8%8ELasso%E7%A8%80%E7%96%8F%E5%9B%9E%E5%BD%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选读 高维数据与 Lasso 稀疏回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    做题版与实战
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    做题版与实战
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Topic1-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 1 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Topic2-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 2 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Topic3-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 3 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Topic4-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 4 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Topic5-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 5 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Topic6-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 6 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 做题版
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic 7 做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先从这里开始：为什么需要另一种统计学世界观？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="先从这里开始：为什么需要另一种统计学世界观？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动手前先分清三个分布（以及积分到底对谁做）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 1：求后验分布（核技巧与共轭先验）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 1：求后验分布（核技巧与共轭先验）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：为什么几乎从来不用硬算分母的积分？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核技巧 3 步流程与三大高频核
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-beta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：二项抽样 + Beta 先验（课件经典）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sigma2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：正态均值 + 正态先验（\(\sigma^2\) 已知，彻底展开配方！）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3poisson-gamma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：Poisson 抽样 + Gamma 先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        规律提升：指数族的通用共轭先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4gamma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        进阶例 4（选读）：均值与方差都未知的正态–Gamma 共轭先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 2：贝叶斯点估计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 2：贝叶斯点估计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-beta_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：二项 + Beta 先验（直观感受“先验被数据压倒”）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：正态 + 正态先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：非共轭先验求 MAP（边界单调型，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3pmse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 3：后验均方误差（PMSE）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 3：后验均方误差（PMSE）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心定义与零跳步证明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-mle-pmse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：正态 + 正态（比较后验均值与 MLE 的 PMSE，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：二项 + 均匀先验（课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4credible-interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 4：可信区间（Credible Interval）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 4：可信区间（Credible Interval）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：完全不需要枢轴量，直接切后验尾巴！
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：儿童 IQ 测验（课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 5：贝叶斯假设检验
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 5：贝叶斯假设检验">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：从“最小化后验期望损失”出发
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：二项抽样 + 均匀先验（课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-iq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：儿童 IQ（多假设也可直接比，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 6：后验预测分布（预测新数据）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 6：后验预测分布（预测新数据）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：为什么不能把后验均值直接代进抽样分布？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：赌徒预测问题（Beta–二项预测分布，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 7：先验分布的构造
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 7：先验分布的构造">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-improper-prior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 均匀先验与“广义先验（Improper Prior）”的陷阱
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-jeffreys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Jeffreys 先验（参数变换不变！）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 最大熵先验与层次模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归做题版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性回归分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心讲义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心讲义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P01_%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P01 线性回归分析导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P02_%E7%AE%80%E5%8D%95%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 简单线性回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P03_%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD%E4%B8%8E%E6%A3%80%E9%AA%8C%E5%8A%9F%E6%95%88_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P03 统计推断与检验功效
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P04_%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P04 预测与方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P05_%E6%A8%A1%E5%9E%8B%E5%81%87%E8%AE%BE%E5%8F%8A%E5%85%B6%E8%AF%8A%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P05 模型假设及其诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P06_%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%A1%A5%E6%95%91%E4%B8%8E%E8%A1%A5%E5%85%85%E8%AE%AE%E9%A2%98_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P06 模型的补救与补充议题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P07_%E7%9F%A9%E9%98%B5%E6%96%B9%E6%B3%95%E4%B8%8E%E5%A4%9A%E9%87%8D%E5%9B%9E%E5%BD%92_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P07 矩阵方法与多重回归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P08_%E5%A4%9A%E9%87%8D%E5%9B%9E%E5%BD%92%E4%B8%BE%E4%BE%8B%E4%B8%8E%E6%8E%A8%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P08 多重回归举例与推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P09_%E9%A2%9D%E5%A4%96%E5%B9%B3%E6%96%B9%E5%92%8C%E4%B8%8E%E4%B8%80%E8%88%AC%E7%BA%BF%E6%80%A7%E6%A3%80%E9%AA%8C_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P09 额外平方和与一般线性检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P10_%E5%A4%9A%E9%87%8D%E5%85%B1%E7%BA%BF%E6%80%A7%E3%80%81%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%9B%9E%E5%BD%92%E4%B8%8E%E4%BA%A4%E4%BA%92%E6%95%88%E5%BA%94_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 多重共线性、多项式回归与交互效应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P11_%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%80%89%E6%8B%A9%E4%B8%8E%E8%AF%8A%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P11 模型的选择与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P12_%E8%A1%A5%E6%95%91%E6%8E%AA%E6%96%BD%E4%B8%8E%E5%8D%95%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P12 补救措施与单因子方差分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P13_%E5%8D%95%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E6%8E%A8%E6%96%AD_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P13 单因子方差分析推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/P14_%E5%8F%8C%E5%9B%A0%E5%AD%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E4%B8%8EANOVA%E8%AF%8A%E6%96%AD%E8%A1%A5%E6%95%91_%E6%96%B0%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P14 双因子方差分析与 ANOVA 诊断补救
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    补充推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    补充推导与查阅
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P01_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P01 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P02_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P02 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P03_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P03 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P04_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P04 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P05_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P05 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P06_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P06 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P07_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P07 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P08_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P08 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P09_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P09 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P10_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P10 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P11_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P11 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P12_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P12 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P13_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P13 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90/%E8%A1%A5%E5%85%85%E6%8E%A8%E5%AF%BC/P14_%E6%8E%A8%E5%AF%BC%E4%B8%8E%E6%9F%A5%E9%98%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P14 推导与查阅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先从这里开始：为什么需要另一种统计学世界观？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="先从这里开始：为什么需要另一种统计学世界观？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动手前先分清三个分布（以及积分到底对谁做）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 1：求后验分布（核技巧与共轭先验）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 1：求后验分布（核技巧与共轭先验）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：为什么几乎从来不用硬算分母的积分？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核技巧 3 步流程与三大高频核
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-beta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：二项抽样 + Beta 先验（课件经典）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sigma2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：正态均值 + 正态先验（\(\sigma^2\) 已知，彻底展开配方！）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3poisson-gamma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：Poisson 抽样 + Gamma 先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        规律提升：指数族的通用共轭先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4gamma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        进阶例 4（选读）：均值与方差都未知的正态–Gamma 共轭先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 2：贝叶斯点估计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 2：贝叶斯点估计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-beta_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：二项 + Beta 先验（直观感受“先验被数据压倒”）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：正态 + 正态先验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：非共轭先验求 MAP（边界单调型，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3pmse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 3：后验均方误差（PMSE）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 3：后验均方误差（PMSE）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心定义与零跳步证明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-mle-pmse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：正态 + 正态（比较后验均值与 MLE 的 PMSE，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：二项 + 均匀先验（课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4credible-interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 4：可信区间（Credible Interval）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 4：可信区间（Credible Interval）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：完全不需要枢轴量，直接切后验尾巴！
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：儿童 IQ 测验（课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 5：贝叶斯假设检验
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 5：贝叶斯假设检验">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：从“最小化后验期望损失”出发
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：二项抽样 + 均匀先验（课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-iq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：儿童 IQ（多假设也可直接比，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 6：后验预测分布（预测新数据）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 6：后验预测分布（预测新数据）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心直觉：为什么不能把后验均值直接代进抽样分布？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：赌徒预测问题（Beta–二项预测分布，课件）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        题型 7：先验分布的构造
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题型 7：先验分布的构造">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-improper-prior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 均匀先验与“广义先验（Improper Prior）”的陷阱
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-jeffreys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Jeffreys 先验（参数变换不变！）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 最大熵先验与层次模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    统计推断
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../Topic1-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    做题版与实战
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="topic-7">Topic 7 做题版：贝叶斯推断<a class="headerlink" href="#topic-7" title="Permanent link">&para;</a></h1>
+<h2 id="_1">先从这里开始：为什么需要另一种统计学世界观？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>设想你随手从口袋里摸出一枚硬币，抛了 <span class="arithmatex">\(3\)</span> 次，碰巧 <span class="arithmatex">\(3\)</span> 次全是正面。
+如果用前面 <a href="../Topic3-%E5%81%9A%E9%A2%98%E7%89%88/">Topic3-做题版</a> 的极大似然估计（MLE），公式会非常机械地告诉你：这枚硬币朝正面的概率是 <span class="arithmatex">\(\hat p = \frac{3}{3} = 1\)</span>（也就是说以后永远不会出反面！）。但我们的常识强烈反对这个结论——在抛这 <span class="arithmatex">\(3\)</span> 次之前，我们就知道绝大多数正常硬币的正面概率都在 <span class="arithmatex">\(0.5\)</span> 附近，区区 <span class="arithmatex">\(3\)</span> 次正面不足以把概率直接拉到 <span class="arithmatex">\(1\)</span>。</p>
+<p>这就是<strong>贝叶斯学派</strong>与前六章<strong>频率学派</strong>的根本分岔口：
+- <strong>频率学派</strong>：把未知参数 <span class="arithmatex">\(\theta\)</span> 当作一个<strong>固定常数</strong>，只靠当前这批数据说话（因此小样本时容易出现 <span class="arithmatex">\(\hat p=1\)</span> 这类极端结论，且置信区间不能说“<span class="arithmatex">\(\theta\)</span> 落在这个数区间里的概率是 <span class="arithmatex">\(95\%\)</span>”）。
+- <strong>贝叶斯学派</strong>：把未知参数 <span class="arithmatex">\(\theta\)</span> 也当作<strong>随机变量</strong>。在看数据之前，先用一个<strong>先验分布（prior）</strong> <span class="arithmatex">\(\pi(\theta)\)</span> 表达你对 <span class="arithmatex">\(\theta\)</span> 的初始判断；拿到数据 <span class="arithmatex">\(\boldsymbol x\)</span> 后，用贝叶斯公式把先验更新成<strong>后验分布（posterior）</strong> <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x)\)</span>，之后所有的估计、区间、检验和预测，<strong>全部直接从后验分布里读出来</strong>！</p>
+<div class="admonition abstract">
+<p class="admonition-title">本章学习路线（按顺序往下读即可，无需提前背总表）</p>
+<p>本章所有计算题几乎都沿着同一条流水线推进——<strong>先算后验，再用后验做决策</strong>，分 3 步学完：
+1. <strong>核心算子（题型 1）</strong>：学会用“核技巧”不求积分就认出共轭后验分布（Beta–二项、正态–正态、Gamma–Poisson、正态–Gamma）。
+2. <strong>用后验做四大统计任务（题型 2–6）</strong>：从后验直接推出点估计与 PMSE 最优性（题型 2–3）、可信区间（题型 4）、贝叶斯假设检验（题型 5）和后验预测新数据（题型 6）。
+3. <strong>追问先验从哪来（题型 7）</strong>：了解没有主观信息时怎么造无信息先验（均匀、Jeffreys）、最大熵先验与层次模型。</p>
+<p>全章学完后，章末的<strong>全章总复盘</strong>汇总了 7 大题型速认表与贝叶斯 vs 频率学派核心对照，帮你一次串通。原版 <a href="../../Topic7-%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%8E%A8%E6%96%AD/">Topic7-贝叶斯推断</a> 可作完整理论拓展。</p>
+</div>
+<h3 id="_2">动手前先分清三个分布（以及积分到底对谁做）<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>联合密度 <span class="arithmatex">\(p(\boldsymbol x,\theta)\)</span> 有两种完全等价的条件分解：</p>
+<div class="arithmatex">\[
+f(\boldsymbol x\mid\theta)\,\pi(\theta) = \pi(\theta\mid\boldsymbol x)\,m(\boldsymbol x).
+\]</div>
+<p>两边对参数 <span class="arithmatex">\(\theta\)</span> 积分，因后验密度积分为 <span class="arithmatex">\(1\)</span>，立刻得到边缘密度 <span class="arithmatex">\(m(\boldsymbol x) = \int f(\boldsymbol x\mid\theta)\pi(\theta)\,d\theta\)</span>，移项就是贝叶斯公式。务必分清三个角色：
+- <strong>抽样分布 / 似然 <span class="arithmatex">\(f(\boldsymbol x\mid\theta)\)</span></strong>：给定参数 <span class="arithmatex">\(\theta\)</span> 会产生怎样的数据（当数据 <span class="arithmatex">\(\boldsymbol x\)</span> 固定、把 <span class="arithmatex">\(\theta\)</span> 看作变量时称为似然；注意似然本身对 <span class="arithmatex">\(\theta\)</span> 积分<strong>不等于 <span class="arithmatex">\(1\)</span></strong>，不能直接当参数分布用）。
+- <strong>先验分布 <span class="arithmatex">\(\pi(\theta)\)</span></strong>：看数据之前，关于参数 <span class="arithmatex">\(\theta\)</span> 的概率分布。
+- <strong>后验分布 <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x)\)</span></strong>：数据 <span class="arithmatex">\(\boldsymbol x\)</span> 已经固定，关于参数 <span class="arithmatex">\(\theta\)</span> 更新后的概率分布。</p>
+<p><strong>做题第一纪律</strong>：永远先写清楚<strong>参数的取值范围（支撑集）</strong>再乘密度；后面扔掉不含 <span class="arithmatex">\(\theta\)</span> 的常数因子时，<strong>绝对不能把含 <span class="arithmatex">\(\theta\)</span> 的范围约束（如 <span class="arithmatex">\(\theta\le x\)</span>）一起扔掉</strong>！</p>
+<hr />
+<h2 id="1">题型 1：求后验分布（核技巧与共轭先验）<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h3 id="_3">核心直觉：为什么几乎从来不用硬算分母的积分？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>贝叶斯公式写作：</p>
+<div class="arithmatex">\[
+\pi(\theta\mid\boldsymbol x) = \frac{f(\boldsymbol x\mid\theta)\,\pi(\theta)}{\int f(\boldsymbol x\mid\theta)\,\pi(\theta)\,d\theta} \;\propto\; f(\boldsymbol x\mid\theta)\,\pi(\theta).
+\]</div>
+<p>分母 <span class="arithmatex">\(m(\boldsymbol x)\)</span> <strong>完全不含 <span class="arithmatex">\(\theta\)</span></strong>，它的唯一作用就是乘上一个归一化常数，让后验关于 <span class="arithmatex">\(\theta\)</span> 的总积分等于 <span class="arithmatex">\(1\)</span>。因此只要我们认出分子中<strong>关于 <span class="arithmatex">\(\theta\)</span> 的函数形状（称为“核”，kernel）</strong>属于哪个已知分布族，归一化常数就已经被唯一确定了，根本不必硬算分母积分！</p>
+<h3 id="3">核技巧 3 步流程与三大高频核<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<ol>
+<li>写出 <span class="arithmatex">\(\text{似然 } f(\boldsymbol x\mid\theta) \times \text{先验 } \pi(\theta)\)</span>，并标明 <span class="arithmatex">\(\theta\)</span> 的支撑范围；</li>
+<li><strong>把所有不含 <span class="arithmatex">\(\theta\)</span> 的因子全部扔掉</strong>（如 <span class="arithmatex">\(\binom{n}{x}\)</span>、<span class="arithmatex">\(\frac{1}{B(a,b)}\)</span>、<span class="arithmatex">\((2\pi\sigma^2)^{-n/2}\)</span> 等，全并入比例号 <span class="arithmatex">\(\propto\)</span>）；</li>
+<li>合并同底数幂或对指数配方，与下面的标准核比对，直接读出后验分布及其参数：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>核（只看关于 <span class="arithmatex">\(\theta\)</span> 的表达式与支撑集）</th>
+<th>对应的后验分布</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\theta^{A-1}(1-\theta)^{B-1}\)</span>，<span class="arithmatex">\(\ 0 &lt; \theta &lt; 1\)</span></td>
+<td><span class="arithmatex">\(\mathrm{Beta}(A,B)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\theta^{A-1}e^{-B\theta}\)</span>，<span class="arithmatex">\(\ \theta &gt; 0\)</span></td>
+<td><span class="arithmatex">\(\Gamma(A,B)\)</span>（形状 <span class="arithmatex">\(A\)</span>，速率 <span class="arithmatex">\(B\)</span>）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\exp\!\left\{-\dfrac{(\theta-m)^2}{2v}\right\}\)</span>，<span class="arithmatex">\(\ \theta\in\mathbb R\)</span></td>
+<td><span class="arithmatex">\(N(m,v)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>如果选用的先验让<strong>后验与先验落在同一个分布族</strong>（只是参数更新了），就称该先验为<strong>共轭先验（conjugate prior）</strong>。</p>
+<h3 id="1-beta">例 1：二项抽样 + Beta 先验（课件经典）<a class="headerlink" href="#1-beta" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>设 <span class="arithmatex">\(X\mid\theta \sim B(n,\theta)\)</span>，先验 <span class="arithmatex">\(\theta \sim \mathrm{Beta}(a,b)\)</span>（<span class="arithmatex">\(a,b&gt;0\)</span>）。求后验分布。</p>
+</blockquote>
+<p><strong>慢动作推导</strong>：</p>
+<div class="arithmatex">\[
+\pi(\theta\mid x) \propto \underbrace{\theta^x(1-\theta)^{n-x}}_{\text{似然，扔掉 }\binom{n}{x}} \cdot \underbrace{\theta^{a-1}(1-\theta)^{b-1}}_{\text{先验，扔掉 }1/B(a,b)}
+= \theta^{(a+x)-1}(1-\theta)^{(b+n-x)-1}, \qquad 0&lt;\theta&lt;1.
+\]</div>
+<p>对照 Beta 核，直接读出后验分布：</p>
+<div class="arithmatex">\[
+\theta\mid x \sim \mathrm{Beta}(a+x,\ b+n-x).
+\]</div>
+<p><strong>直觉记忆</strong>：第一个参数 <span class="arithmatex">\(a\)</span> 加上<strong>成功次数 <span class="arithmatex">\(x\)</span></strong>，第二个参数 <span class="arithmatex">\(b\)</span> 加上<strong>失败次数 <span class="arithmatex">\(n-x\)</span></strong>（<span class="arithmatex">\(a+b\)</span> 扮演着后验均值加权中的“先验有效样本量”；注意不要无条件把 <span class="arithmatex">\(a,b\)</span> 误当成真实历史次数，伪观测次数取决于选定的基准先验）。特别地，<span class="arithmatex">\(\mathrm{Beta}(1,1)\)</span> 就是均匀分布 <span class="arithmatex">\(U(0,1)\)</span>。</p>
+<div class="admonition tip">
+<p class="admonition-title">Beta 分布的均值、方差与众数都能从核一步现推（不怕忘）</p>
+<p>已知 Beta 函数 <span class="arithmatex">\(B(A,B)=\int_0^1 \theta^{A-1}(1-\theta)^{B-1}d\theta = \dfrac{\Gamma(A)\Gamma(B)}{\Gamma(A+B)}\)</span>，且 <span class="arithmatex">\(\Gamma(z+1)=z\Gamma(z)\)</span>。
+对 <span class="arithmatex">\(\theta\sim\mathrm{Beta}(A,B)\)</span>，算一阶矩只需把幂次加 <span class="arithmatex">\(1\)</span> 再凑回 Beta 积分：</p>
+<div class="arithmatex">\[
+E(\theta) = \frac{1}{B(A,B)}\int_0^1 \theta^A(1-\theta)^{B-1}d\theta = \frac{B(A+1,B)}{B(A,B)} = \frac{\Gamma(A+1)\Gamma(A+B)}{\Gamma(A)\Gamma(A+B+1)} = \frac{A}{A+B}.
+\]</div>
+<p>同理把幂次加 <span class="arithmatex">\(2\)</span> 得 <span class="arithmatex">\(E(\theta^2) = \dfrac{B(A+2,B)}{B(A,B)} = \dfrac{A(A+1)}{(A+B)(A+B+1)}\)</span>，用 <span class="arithmatex">\(E(\theta^2)-[E(\theta)]^2\)</span> 通分即得：</p>
+<div class="arithmatex">\[
+\mathrm{Var}(\theta) = \frac{AB}{(A+B)^2(A+B+1)}.
+\]</div>
+<p>求众数（MAP）：对 <span class="arithmatex">\(\ln\pi = (A-1)\ln\theta + (B-1)\ln(1-\theta) + \text{const}\)</span> 求导令为 <span class="arithmatex">\(0\)</span>，得 <span class="arithmatex">\(\dfrac{A-1}{\theta}=\dfrac{B-1}{1-\theta} \implies \text{众数} = \dfrac{A-1}{A+B-2}\)</span>（<strong>必须满足 <span class="arithmatex">\(A&gt;1, B&gt;1\)</span> 才是内点极大值</strong>！若 <span class="arithmatex">\(A\le 1\)</span> 或 <span class="arithmatex">\(B\le 1\)</span> 需检查端点趋势；<span class="arithmatex">\(A=B=1\)</span> 时密度是常数，众数不唯一）。</p>
+</div>
+<h3 id="2-sigma2">例 2：正态均值 + 正态先验（<span class="arithmatex">\(\sigma^2\)</span> 已知，彻底展开配方！）<a class="headerlink" href="#2-sigma2" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>设 <span class="arithmatex">\(X_1,\dots,X_n\mid\theta \overset{\text{i.i.d.}}{\sim} N(\theta,\sigma^2)\)</span>（<span class="arithmatex">\(\sigma^2\)</span> 已知），先验 <span class="arithmatex">\(\theta \sim N(\mu,\tau^2)\)</span>。求后验分布。</p>
+</blockquote>
+<p><strong>慢动作推导（不要死背交叉分式，学会“收集二次项 <span class="arithmatex">\(A\)</span> 与一次项 <span class="arithmatex">\(-2B\)</span>”）</strong>：
+1. 写似然 <span class="arithmatex">\(\times\)</span> 先验，扔掉所有常数因子：</p>
+<p>$$
+   \pi(\theta\mid\boldsymbol x) \propto \exp!\left{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\theta)^2 - \frac{1}{2\tau^2}(\theta-\mu)^2\right}.
+   $$</p>
+<ol>
+<li>用 <a href="../Topic1-%E5%81%9A%E9%A2%98%E7%89%88/">Topic1-做题版</a> 题型 3 恒等式 <span class="arithmatex">\(\sum(x_i-\theta)^2 = \sum(x_i-\bar x)^2 + n(\theta-\bar x)^2\)</span>。其中 <span class="arithmatex">\(\sum(x_i-\bar x)^2\)</span> 不含 <span class="arithmatex">\(\theta\)</span>，拆成独立乘积因子后<strong>直接扔掉</strong>！</li>
+<li>把指数里剩下的两项（先提走 <span class="arithmatex">\(-\frac{1}{2}\)</span>）展开并按 <span class="arithmatex">\(\theta\)</span> 的幂次合并：</li>
+</ol>
+<p>$$
+   \begin{aligned}
+   \frac{n}{\sigma^2}(\theta-\bar x)^2 + \frac{1}{\tau^2}(\theta-\mu)^2
+   &amp;= \underbrace{\left(\frac{n}{\sigma^2}+\frac{1}{\tau^2}\right)}<em B>{A}\theta^2 - 2\underbrace{\left(\frac{n\bar x}{\sigma^2}+\frac{\mu}{\tau^2}\right)}</em>\theta + C \
+   &amp;= A\left(\theta - \frac{B}{A}\right)^2 + \underbrace{\left(C - \frac{B^2}{A}\right)}_{\text{不含 }\theta\text{，扔掉！}}.
+   \end{aligned}
+   $$</p>
+<ol>
+<li>代回指数得 <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x) \propto \exp\!\left\{-\dfrac{A}{2}\left(\theta-\dfrac{B}{A}\right)^2\right\}\)</span>，对照正态核立刻读出后验为 <strong><span class="arithmatex">\(N(\mu_n,\eta_n^2)\)</span></strong>，其中后验均值 <span class="arithmatex">\(\mu_n = B/A\)</span>、后验方差 <span class="arithmatex">\(\eta_n^2 = 1/A\)</span>！</li>
+</ol>
+<p><strong>最好记的物理意义——精度（方差的倒数）相加与加权</strong>：</p>
+<div class="arithmatex">\[
+\frac{1}{\eta_n^2} = \frac{n}{\sigma^2} + \frac{1}{\tau^2}, \qquad
+\mu_n = \frac{\dfrac{n}{\sigma^2}\bar x + \dfrac{1}{\tau^2}\mu}{\dfrac{n}{\sigma^2}+\dfrac{1}{\tau^2}}
+= \frac{\sigma^2/n}{\sigma^2/n + \tau^2}\,\mu + \frac{\tau^2}{\sigma^2/n + \tau^2}\,\bar x.
+\]</div>
+<ul>
+<li><strong>后验精度 <span class="arithmatex">\(=\)</span> 数据精度 <span class="arithmatex">\(+\)</span> 先验精度</strong>（信息越多，精度越大，方差 <span class="arithmatex">\(\eta_n^2 = \frac{\sigma^2\tau^2}{n\tau^2+\sigma^2}\)</span> 越窄）；</li>
+<li><strong>后验均值 <span class="arithmatex">\(=\)</span> 先验均值 <span class="arithmatex">\(\mu\)</span> 与样本均值 <span class="arithmatex">\(\bar x\)</span> 按精度加权平均</strong>（谁更准，权重就更大！）。</li>
+</ul>
+<h3 id="3poisson-gamma">例 3：Poisson 抽样 + Gamma 先验<a class="headerlink" href="#3poisson-gamma" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>设 <span class="arithmatex">\(X_1,\dots,X_n\mid\lambda \overset{\text{i.i.d.}}{\sim} P(\lambda)\)</span>，先验 <span class="arithmatex">\(\lambda\sim\Gamma(\alpha,\beta)\)</span>（密度 <span class="arithmatex">\(\propto \lambda^{\alpha-1}e^{-\beta\lambda}\)</span>）。求后验。</p>
+</blockquote>
+<p><strong>解</strong>：扔掉 <span class="arithmatex">\(\prod (x_i!)^{-1}\)</span> 与先验常数，合并同底数幂：</p>
+<div class="arithmatex">\[
+\pi(\lambda\mid\boldsymbol x) \propto \left(\lambda^{\sum x_i} e^{-n\lambda}\right)\cdot\left(\lambda^{\alpha-1}e^{-\beta\lambda}\right)
+= \lambda^{(\alpha+\sum x_i)-1} e^{-(\beta+n)\lambda}, \qquad \lambda &gt; 0.
+\]</div>
+<p>对照 Gamma 核，得后验 <span class="arithmatex">\(\lambda\mid\boldsymbol x \sim \Gamma\!\left(\alpha+\sum_{i=1}^n x_i,\ \beta+n\right)\)</span>，后验均值为 <span class="arithmatex">\(\dfrac{\alpha+\sum x_i}{\beta+n}\)</span>。</p>
+<h3 id="_4">规律提升：指数族的通用共轭先验<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>上述三个例子其实都是同一个规律的特例：若单点密度属指数族 <span class="arithmatex">\(C(\theta)\exp\{\sum_j Q_j(\theta)T_j(x)\}h(x)\)</span>，则样本似然 <span class="arithmatex">\(\propto C(\theta)^n\exp\{\sum_j Q_j(\theta)\sum_i T_j(x_i)\}\)</span>。只要取先验 <span class="arithmatex">\(\pi(\theta)\propto C(\theta)^{\tau_0}\exp\{\sum_j Q_j(\theta)\tau_j\}\)</span>，乘起来后形式完全不变，参数机械更新为：</p>
+<div class="arithmatex">\[
+\tau_0 \longrightarrow \tau_0 + n, \qquad \tau_j \longrightarrow \tau_j + \sum_{i=1}^n T_j(x_i).
+\]</div>
+<h3 id="4gamma">进阶例 4（选读）：均值与方差都未知的正态–Gamma 共轭先验<a class="headerlink" href="#4gamma" title="Permanent link">&para;</a></h3>
+<p>设 <span class="arithmatex">\(\tau = 1/\sigma^2\)</span>（精度）。取两层先验：<span class="arithmatex">\(\tau \sim \Gamma(\alpha,\beta)\)</span>（速率参数 <span class="arithmatex">\(\beta\)</span>），给定 <span class="arithmatex">\(\tau\)</span> 时 <span class="arithmatex">\(\mu\mid\tau \sim N\!\left(\nu,\ \dfrac{1}{k\tau}\right)\)</span>。</p>
+<p><strong>慢动作推导（补全关键平方和拆解）</strong>：
+1. 似然 <span class="arithmatex">\(\propto \tau^{n/2}\exp\!\left\{-\frac{\tau}{2}\sum(x_i-\mu)^2\right\}\)</span>；两层先验相乘 <span class="arithmatex">\(\propto \tau^{\alpha-1}e^{-\beta\tau}\cdot \tau^{1/2}\exp\!\left\{-\frac{k\tau}{2}(\mu-\nu)^2\right\}\)</span>。
+2. 全部相乘得联合后验核（<strong>切勿漏掉条件正态带来的 <span class="arithmatex">\(\tau^{1/2}\)</span>！</strong>）：</p>
+<p>$$
+   \pi(\mu,\tau\mid\boldsymbol x) \propto \tau^{\alpha + n/2 - 1/2}\exp!\left{-\tau\left[\beta + \frac{1}{2}\sum_{i=1}^n(x_i-\mu)^2 + \frac{k}{2}(\mu-\nu)^2\right]\right}.
+   $$</p>
+<ol>
+<li><strong>关键代数配方</strong>：先用恒等式 <span class="arithmatex">\(\sum(x_i-\mu)^2 = \sum(x_i-\bar x)^2 + n(\mu-\bar x)^2\)</span>；再对两项含 <span class="arithmatex">\(\mu\)</span> 的平方和 <span class="arithmatex">\(n(\mu-\bar x)^2 + k(\mu-\nu)^2\)</span> 按例 2 方法配方，记 <span class="arithmatex">\(\nu' = \dfrac{k\nu + n\bar x}{k+n}\)</span>：</li>
+</ol>
+<p>$$
+   \begin{aligned}
+   n(\mu-\bar x)^2 + k(\mu-\nu)^2
+   &amp;= (n+k)(\mu-\nu')^2 + n(\bar x-\nu')^2 + k(\nu-\nu')^2 \
+   &amp;= (n+k)(\mu-\nu')^2 + \frac{nk}{n+k}(\bar x-\nu)^2.
+   \end{aligned}
+   $$</p>
+<p>（验证交叉项：<span class="arithmatex">\(n(\bar x-\nu') + k(\nu-\nu') = (n\bar x+k\nu) - (n+k)\nu' = 0\)</span>，且 <span class="arithmatex">\(\bar x-\nu' = \frac{k}{n+k}(\bar x-\nu)\)</span>、<span class="arithmatex">\(\nu-\nu' = \frac{-n}{n+k}(\bar x-\nu)\)</span>，平方加权相加正好得 <span class="arithmatex">\(\frac{nk^2+kn^2}{(n+k)^2}(\bar x-\nu)^2 = \frac{nk}{n+k}(\bar x-\nu)^2\)</span>！）
+4. 把联合后验拆回“边缘 Gamma 核 <span class="arithmatex">\(\times\)</span> 条件正态核”：</p>
+<p>$$
+   \pi(\mu,\tau\mid\boldsymbol x) \propto \underbrace{\tau^{\alpha'-1}e^{-\beta'\tau}}<em _mu_mid_tau_boldsymbol x_sim_N_nu_1_k_tau_>{\tau\mid\boldsymbol x\,\sim\,\Gamma(\alpha',\beta')} \cdot \underbrace{\tau^{1/2}\exp!\left{-\frac{k'\tau}{2}(\mu-\nu')^2\right}}</em>,
+   $$</p>
+<p>直接读出更新后的四个参数：</p>
+<p>$$
+   \alpha' = \alpha + \frac{n}{2}, \quad k' = k + n, \quad \nu' = \frac{k\nu + n\bar x}{k+n}, \quad \beta' = \beta + \frac{1}{2}\sum_{i=1}^n(x_i-\bar x)^2 + \frac{1}{2}\frac{nk}{n+k}(\bar x-\nu)^2.
+   $$</p>
+<p><em>易错提醒</em>：读 <span class="arithmatex">\(\alpha'\)</span> 时一定要先留出一个 <span class="arithmatex">\(\tau^{1/2}\)</span> 给条件正态核，不能把联合核里 <span class="arithmatex">\(\tau^{\alpha+n/2-1/2}\)</span> 的幂次直接当成 <span class="arithmatex">\(\alpha'-1\)</span>！</p>
+<hr />
+<h2 id="2">题型 2：贝叶斯点估计<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p>拿到后验分布 <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x)\)</span> 后，如何输出一个具体的点估计值？常用三种：
+1. <strong>后验均值（Posterior Mean）</strong>：<span class="arithmatex">\(\hat\theta_{\text{均值}} = E(\theta\mid\boldsymbol x)\)</span> —— 最常用，是平方误差损失（PMSE）下的唯一最优解（见题型 3）；
+2. <strong>后验众数（MAP, Maximum A Posteriori）</strong>：使后验密度 <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x)\)</span> 最大的点。求法与 MLE 完全一致：对 <span class="arithmatex">\(\ln\pi(\theta\mid\boldsymbol x)\)</span> 求导令为 <span class="arithmatex">\(0\)</span>，支撑集有边界时检查单调性与端点；
+3. <strong>后验中位数（Posterior Median）</strong>：后验分布的 <span class="arithmatex">\(50\%\)</span> 分位数，是绝对值损失 <span class="arithmatex">\(E(|\theta-\delta|\mid\boldsymbol x)\)</span> 下的最优解。</p>
+<p><em>何时三者相等？</em> 当后验为正态分布时三者重合。一般“对称”还不够：若后验是多峰对称分布，众数不在对称中心；若后验均值不存在（如 Cauchy），更谈不上重合。</p>
+<h3 id="1-beta_1">例 1：二项 + Beta 先验（直观感受“先验被数据压倒”）<a class="headerlink" href="#1-beta_1" title="Permanent link">&para;</a></h3>
+<p>后验 <span class="arithmatex">\(\mathrm{Beta}(a+x,\ b+n-x)\)</span>，由题型 1 结论立刻写出：</p>
+<div class="arithmatex">\[
+\hat\theta_{\text{均值}} = \frac{x+a}{n+a+b}, \qquad
+\hat\theta_{\text{MAP}} = \frac{x+a-1}{n+a+b-2} \quad (a+x&gt;1,\ b+n-x&gt;1).
+\]</div>
+<ul>
+<li><strong>均匀先验（<span class="arithmatex">\(a=b=1\)</span>）</strong>：<span class="arithmatex">\(\hat\theta_{\text{MAP}} = \dfrac{x}{n} = \hat\theta_{\text{MLE}}\)</span>；而 <span class="arithmatex">\(\hat\theta_{\text{均值}} = \dfrac{x+1}{n+2}\)</span>（Laplace 平滑法则）。回到开头抛 3 次硬币（或抽 3 件全合格 <span class="arithmatex">\(x=0,n=3\)</span>）：MLE 给出极端值 <span class="arithmatex">\(0\)</span>，后验均值给出温和合理的 <span class="arithmatex">\(\frac{0+1}{3+2}=0.2\)</span>！</li>
+<li><strong>大样本渐近性（数据压倒先验）</strong>：当 <span class="arithmatex">\(n\to\infty\)</span> 时，常数 <span class="arithmatex">\(a,b\)</span> 相对 <span class="arithmatex">\(n\)</span> 可忽略，后验均值 <span class="arithmatex">\(\approx \frac{x}{n}\)</span>、后验方差 <span class="arithmatex">\(\approx \frac{x(n-x)}{n^3}\)</span>，与 MLE 及其渐近方差完全一致。
+  <em>课件数值演示</em>：真值 <span class="arithmatex">\(\theta=0.3\)</span>，故意选一个偏得很离谱的先验 <span class="arithmatex">\(\mathrm{Beta}(14,6)\)</span>（先验均值高达 <span class="arithmatex">\(0.7\)</span>）。当观测 <span class="arithmatex">\(n=10, x=3\)</span> 时，后验均值已被拉到 <span class="arithmatex">\(\frac{17}{30}\approx 0.567\)</span>；当 <span class="arithmatex">\(n=100, x=30\)</span> 时，后验均值拉到 <span class="arithmatex">\(\frac{44}{120}\approx 0.367\)</span>，数据越多越逼近真值 <span class="arithmatex">\(0.3\)</span>。</li>
+</ul>
+<h3 id="2_1">例 2：正态 + 正态先验<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>后验为 <span class="arithmatex">\(N(\mu_n,\eta_n^2)\)</span>，三种点估计完全重合，均为 <span class="arithmatex">\(\mu_n\)</span>。随着 <span class="arithmatex">\(n\to\infty\)</span>，数据精度 <span class="arithmatex">\(n/\sigma^2 \to \infty\)</span>，<span class="arithmatex">\(\bar x\)</span> 的权重趋于 <span class="arithmatex">\(1\)</span>，后验均值收敛到 MLE <span class="arithmatex">\(\bar x\)</span>。</p>
+<h3 id="3-map">例 3：非共轭先验求 MAP（边界单调型，课件）<a class="headerlink" href="#3-map" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>设单个观测 <span class="arithmatex">\(f(x\mid\theta) = e^{-(x-\theta)}\)</span>（<span class="arithmatex">\(x\ge\theta\)</span>），先验为 Cauchy 分布 <span class="arithmatex">\(\pi(\theta) = \dfrac{1}{\pi(1+\theta^2)}\)</span>（<span class="arithmatex">\(\theta\in\mathbb R\)</span>）。求 <span class="arithmatex">\(\theta\)</span> 的 MAP 估计。</p>
+</blockquote>
+<p><strong>解</strong>：
+1. 写后验核（<strong>务必保留支撑约束 <span class="arithmatex">\(\theta \le x\)</span>！</strong>）：</p>
+<p>$$
+   \pi(\theta\mid x) \propto e^{-(x-\theta)} \cdot \frac{1}{1+\theta^2} \cdot I(\theta\le x) \propto \frac{e^\theta}{1+\theta^2}, \qquad \theta \le x.
+   $$</p>
+<ol>
+<li>对 <span class="arithmatex">\(g(\theta) = \dfrac{e^\theta}{1+\theta^2}\)</span> 求导判断单调性：</li>
+</ol>
+<p>$$
+   g'(\theta) = \frac{e^\theta(1+\theta^2) - e^\theta\cdot 2\theta}{(1+\theta^2)^2} = \frac{e^\theta(\theta - 1)^2}{(1+\theta^2)^2} \ge 0.
+   $$</p>
+<p>导数处处非负（仅在 <span class="arithmatex">\(\theta=1\)</span> 处瞬时为 <span class="arithmatex">\(0\)</span>），故后验密度在 <span class="arithmatex">\((-\infty, x]\)</span> 上<strong>严格递增</strong>，最大值必在右端点取到，即 <strong><span class="arithmatex">\(\hat\theta_{\text{MAP}} = x\)</span></strong>。</p>
+<hr />
+<h2 id="3pmse">题型 3：后验均方误差（PMSE）<a class="headerlink" href="#3pmse" title="Permanent link">&para;</a></h2>
+<h3 id="_5">核心定义与零跳步证明<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>给定观测数据 <span class="arithmatex">\(\boldsymbol x\)</span>，用任意估计值 <span class="arithmatex">\(\delta = \delta(\boldsymbol x)\)</span> 去估随机参数 <span class="arithmatex">\(\theta\)</span>，其<strong>后验均方误差（Posterior Mean Squared Error）</strong>定义为：</p>
+<div class="arithmatex">\[
+\mathrm{PMSE}(\delta) = E\!\left[(\theta - \delta)^2 \mid \boldsymbol x\right].
+\]</div>
+<p>（注意：这里是固定数据 <span class="arithmatex">\(\boldsymbol x\)</span>，对<strong>后验分布中的 <span class="arithmatex">\(\theta\)</span></strong> 取期望，不同于频率学派 MSE 对样本 <span class="arithmatex">\(\boldsymbol X\)</span> 取期望！）</p>
+<p><strong>慢动作证明：为什么后验均值使 PMSE 达到唯一最小？</strong>
+记后验均值 <span class="arithmatex">\(m = E(\theta\mid\boldsymbol x)\)</span>、后验方差 <span class="arithmatex">\(v = \mathrm{Var}(\theta\mid\boldsymbol x)\)</span>。在平方里加减一个 <span class="arithmatex">\(m\)</span>：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\mathrm{PMSE}(\delta)
+&amp;= E\!\left[\big((\theta - m) + (m - \delta)\big)^2 \mid \boldsymbol x\right] \\
+&amp;= E\!\left[(\theta - m)^2 \mid \boldsymbol x\right] + 2(m-\delta)\underbrace{E\!\left[\theta - m \mid \boldsymbol x\right]}_{=\,m - m\,=\,0} + (m-\delta)^2 \\
+&amp;= \underbrace{\mathrm{Var}(\theta\mid\boldsymbol x)}_{\text{后验方差}} + \big(E(\theta\mid\boldsymbol x) - \delta\big)^2 \ge \mathrm{Var}(\theta\mid\boldsymbol x).
+\end{aligned}
+\]</div>
+<p>第二项非负，等号成立当且仅当 <strong><span class="arithmatex">\(\delta = E(\theta\mid\boldsymbol x)\)</span></strong>！由此立刻记住两条推论：
+1. <strong>后验均值的 PMSE 最小，就等于后验方差</strong>；
+2. 若题目改成估计函数 <span class="arithmatex">\(g(\theta)\)</span>，同理平方损失下的最优估计是 <strong><span class="arithmatex">\(E[g(\theta)\mid\boldsymbol x]\)</span></strong>（注意一般<strong>不等于</strong> <span class="arithmatex">\(g(E[\theta\mid\boldsymbol x])\)</span>，比如 <span class="arithmatex">\(E(\theta^2\mid\boldsymbol x) = [E(\theta\mid\boldsymbol x)]^2 + \mathrm{Var}(\theta\mid\boldsymbol x)\)</span>！）。</p>
+<h3 id="1-mle-pmse">例 1：正态 + 正态（比较后验均值与 MLE 的 PMSE，课件）<a class="headerlink" href="#1-mle-pmse" title="Permanent link">&para;</a></h3>
+<p>后验 <span class="arithmatex">\(N(\mu_n,\eta_n^2)\)</span>：
+- 后验均值 <span class="arithmatex">\(\mu_n\)</span> 的 PMSE 直接等于后验方差：<span class="arithmatex">\(\mathrm{PMSE}(\mu_n) = \eta_n^2 = \dfrac{\sigma^2\tau^2}{n\tau^2+\sigma^2}\)</span>。
+- 频率 MLE <span class="arithmatex">\(\bar x\)</span> 的 PMSE：先算偏离后验均值的差 <span class="arithmatex">\(\mu_n - \bar x = \dfrac{\sigma^2/n}{\sigma^2/n+\tau^2}(\mu-\bar x)\)</span>，代入分解式得</p>
+<p>$$
+  \mathrm{PMSE}(\bar x) = \eta_n^2 + (\mu_n - \bar x)^2 = \eta_n^2 + \left(\frac{\sigma^2/n}{\sigma^2/n + \tau^2}\right)^2(\mu - \bar x)^2 \ge \eta_n^2.
+  $$</p>
+<ul>
+<li>特例（广义均匀先验 <span class="arithmatex">\(\pi(\theta)\propto 1\)</span>，等价于 <span class="arithmatex">\(\tau^2\to\infty\)</span>）：此时后验为 <span class="arithmatex">\(N(\bar x,\sigma^2/n)\)</span>，后验均值退化为 <span class="arithmatex">\(\bar x\)</span>，PMSE 为 <span class="arithmatex">\(\sigma^2/n\)</span>，与频率学派结果数值完全重合。</li>
+</ul>
+<h3 id="2_2">例 2：二项 + 均匀先验（课件）<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h3>
+<p>后验 <span class="arithmatex">\(\mathrm{Beta}(x+1,\ n-x+1)\)</span>：
+- 后验均值 <span class="arithmatex">\(\dfrac{x+1}{n+2}\)</span> 的 PMSE <span class="arithmatex">\(=\)</span> 后验方差 <span class="arithmatex">\(= \dfrac{(x+1)(n-x+1)}{(n+2)^2(n+3)}\)</span>；
+- MAP（即 MLE）<span class="arithmatex">\(\dfrac{x}{n}\)</span> 的 PMSE <span class="arithmatex">\(= \dfrac{(x+1)(n-x+1)}{(n+2)^2(n+3)} + \left(\dfrac{x+1}{n+2}-\dfrac{x}{n}\right)^2\)</span>。</p>
+<hr />
+<h2 id="4credible-interval">题型 4：可信区间（Credible Interval）<a class="headerlink" href="#4credible-interval" title="Permanent link">&para;</a></h2>
+<h3 id="_6">核心直觉：完全不需要枢轴量，直接切后验尾巴！<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(1-\alpha\)</span> <strong>可信区间</strong> <span class="arithmatex">\([L, U]\)</span> 只需满足：</p>
+<div class="arithmatex">\[
+P(L \le \theta \le U \mid \boldsymbol x) \ge 1-\alpha.
+\]</div>
+<ul>
+<li><strong>做法</strong>：直接从后验分布中切掉左右两尾各 <span class="arithmatex">\(\alpha/2\)</span>（即取后验分布的 <span class="arithmatex">\(\alpha/2\)</span> 和 <span class="arithmatex">\(1-\alpha/2\)</span> 分位点）。特别地，当后验为正态 <span class="arithmatex">\(N(m,v)\)</span> 时，固定数据后 <span class="arithmatex">\(\dfrac{\theta-m}{\sqrt{v}}\mid\boldsymbol x \sim N(0,1)\)</span>，反解直接得：</li>
+</ul>
+<p>$$
+  \big[m - z_{\alpha/2}\sqrt{v},\ m + z_{\alpha/2}\sqrt{v}\big].
+  $$</p>
+<p><em>注意</em>：这里的 <span class="arithmatex">\(\sqrt{v}\)</span> 是<strong>参数的后验标准差</strong>，既不是样本标准差，也不是新观测的预测标准差！对于偏态后验，等尾可信区间通常不等同于最短的最高后验密度（HPD）区间。
+- <strong>与频率置信区间的核心区别</strong>：拿到具体数值区间后，贝叶斯可信区间<strong>可以直接说“在给定数据的条件下，<span class="arithmatex">\(\theta\)</span> 落在这个区间里的概率是 <span class="arithmatex">\(95\%\)</span>”</strong>（因为 <span class="arithmatex">\(\theta\)</span> 本身被视作随机变量）；频率置信区间绝不能这样说！</p>
+<h3 id="iq">例：儿童 IQ 测验（课件）<a class="headerlink" href="#iq" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>某儿童一次 IQ 测验得分 <span class="arithmatex">\(X\mid\theta \sim N(\theta, 100)\)</span>（测量方差 <span class="arithmatex">\(\sigma^2=100\)</span> 已知），人群先验 <span class="arithmatex">\(\theta \sim N(100, 225)\)</span>（先验方差 <span class="arithmatex">\(\tau^2=225\)</span>）。现测得 <span class="arithmatex">\(x=115\)</span>（<span class="arithmatex">\(n=1\)</span>）。求 <span class="arithmatex">\(\theta\)</span> 的 <span class="arithmatex">\(95\%\)</span> 可信区间，并与频率 <span class="arithmatex">\(95\%\)</span> 置信区间比较。</p>
+</blockquote>
+<p><strong>解</strong>：
+1. <strong>套用题型 1 例 2 求后验参数</strong>（<span class="arithmatex">\(n=1,\ \sigma^2=100,\ \tau^2=225,\ \mu=100,\ \bar x=115\)</span>）：</p>
+<p>$$
+   \mu_1 = \frac{100}{100+225}\times 100 + \frac{225}{100+225}\times 115 = \frac{35875}{325} \approx 110.38,
+   $$</p>
+<p>$$
+   \eta_1^2 = \frac{100\times 225}{100+225} = \frac{22500}{325} \approx 69.23 \implies \eta_1 = \sqrt{69.23} \approx 8.32.
+   $$</p>
+<ol>
+<li><strong>算 <span class="arithmatex">\(95\%\)</span> 可信区间 vs 频率 <span class="arithmatex">\(95\%\)</span> 置信区间</strong>：</li>
+<li><strong>贝叶斯 <span class="arithmatex">\(95\%\)</span> 可信区间</strong>：<span class="arithmatex">\(110.38 \pm 1.96\times 8.32 = [94.08,\ 126.69]\)</span>（宽度 <span class="arithmatex">\(32.61\)</span>）；</li>
+<li><strong>频率 <span class="arithmatex">\(95\%\)</span> 置信区间</strong>：<span class="arithmatex">\(115 \pm 1.96\times 10 = [95.40,\ 134.60]\)</span>（宽度 <span class="arithmatex">\(39.20\)</span>）。</li>
+</ol>
+<p><strong>直观对比</strong>：贝叶斯区间不仅把中心从 <span class="arithmatex">\(115\)</span> 向人群均值 <span class="arithmatex">\(100\)</span> 温和“收缩”到 <span class="arithmatex">\(110.38\)</span>，而且因为融入了先验信息，区间明显更窄！</p>
+<hr />
+<h2 id="5">题型 5：贝叶斯假设检验<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="_7">核心直觉：从“最小化后验期望损失”出发<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>设 <span class="arithmatex">\(H_0:\theta\in\Theta_0\)</span> 与 <span class="arithmatex">\(H_1:\theta\in\Theta_1\)</span> 的后验概率分别为 <span class="arithmatex">\(p_0 = P(\theta\in\Theta_0\mid\boldsymbol x)\)</span> 和 <span class="arithmatex">\(p_1 = P(\theta\in\Theta_1\mid\boldsymbol x)\)</span>。
+- 若判对损失为 <span class="arithmatex">\(0\)</span>，误拒 <span class="arithmatex">\(H_0\)</span> 损失为 <span class="arithmatex">\(c_{10}\)</span>，误接受 <span class="arithmatex">\(H_0\)</span> 损失为 <span class="arithmatex">\(c_{01}\)</span>，则两个行动的后验期望损失分别为：</p>
+<p>$$
+  \rho(\text{拒绝 } H_0 \mid \boldsymbol x) = c_{10}\,p_0, \qquad \rho(\text{接受 } H_0 \mid \boldsymbol x) = c_{01}\,p_1.
+  $$</p>
+<ul>
+<li>选择后验期望损失更小的行动，即当 <strong><span class="arithmatex">\(c_{10}p_0 &lt; c_{01}p_1\)</span></strong> 时拒绝 <span class="arithmatex">\(H_0\)</span>。</li>
+<li><strong>最常见特例（<span class="arithmatex">\(0\text{–}1\)</span> 对称损失，<span class="arithmatex">\(c_{10}=c_{01}=1\)</span>）</strong>：直接比较后验概率——<strong>哪个假设的后验概率最大，就接受哪个！</strong>（可以无缝推广到 <span class="arithmatex">\(3\)</span> 个及以上互斥假设的比较。）</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">连续先验检验“点假设” <span class="arithmatex">\(H_0:\\theta=\\theta_0\)</span> 的陷阱</p>
+<p>如果先验是连续密度，单个点 <span class="arithmatex">\(\theta_0\)</span> 的先验概率为 <span class="arithmatex">\(0\)</span>，更新后后验概率依然恒为 <span class="arithmatex">\(0\)</span>！要检验精确点假设，必须事先给 <span class="arithmatex">\(\theta_0\)</span> 分配一个正的点质量先验（如 <span class="arithmatex">\(P(\theta=\theta_0)=0.5\)</span>，其余 <span class="arithmatex">\(0.5\)</span> 分配给连续密度），绝不能拿连续密度函数在 <span class="arithmatex">\(\theta_0\)</span> 处的高度当概率。</p>
+</div>
+<h3 id="1_1">例 1：二项抽样 + 均匀先验（课件）<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><span class="arithmatex">\(n=5\)</span>，均匀先验 <span class="arithmatex">\(\theta\sim U(0,1)\)</span>，等损失检验 <span class="arithmatex">\(H_0:\theta\le\frac{1}{2} \leftrightarrow H_1:\theta&gt;\frac{1}{2}\)</span>。</p>
+</blockquote>
+<p><strong>解</strong>：后验为 <span class="arithmatex">\(\mathrm{Beta}(x+1,\ 6-x)\)</span>，计算 <span class="arithmatex">\(\alpha_0 = P(\theta\le\frac{1}{2}\mid x) = \displaystyle\int_0^{1/2}\frac{6!}{x!(5-x)!}\theta^x(1-\theta)^{5-x}\,d\theta\)</span>（用分部积分恰好对应二项分布尾概率 <span class="arithmatex">\(\sum_{k=x+1}^6 \binom{6}{k}(\frac{1}{2})^6\)</span>，分母为 <span class="arithmatex">\(2^6=64\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th>观测成功数 <span class="arithmatex">\(x\)</span></th>
+<th><span class="arithmatex">\(0\)</span></th>
+<th><span class="arithmatex">\(1\)</span></th>
+<th><span class="arithmatex">\(2\)</span></th>
+<th><span class="arithmatex">\(3\)</span></th>
+<th><span class="arithmatex">\(4\)</span></th>
+<th><span class="arithmatex">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\alpha_0 = P(\theta\le\frac{1}{2}\mid x)\)</span></td>
+<td><span class="arithmatex">\(63/64\)</span></td>
+<td><span class="arithmatex">\(57/64\)</span></td>
+<td><span class="arithmatex">\(42/64\)</span></td>
+<td><span class="arithmatex">\(22/64\)</span></td>
+<td><span class="arithmatex">\(7/64\)</span></td>
+<td><span class="arithmatex">\(1/64\)</span></td>
+</tr>
+<tr>
+<td>结论（比较 <span class="arithmatex">\(\alpha_0\)</span> 与 <span class="arithmatex">\(1/2\)</span>）</td>
+<td>接受 <span class="arithmatex">\(H_0\)</span></td>
+<td>接受 <span class="arithmatex">\(H_0\)</span></td>
+<td>接受 <span class="arithmatex">\(H_0\)</span></td>
+<td>拒绝 <span class="arithmatex">\(H_0\)</span></td>
+<td>拒绝 <span class="arithmatex">\(H_0\)</span></td>
+<td>拒绝 <span class="arithmatex">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-iq">例 2：儿童 IQ（多假设也可直接比，课件）<a class="headerlink" href="#2-iq" title="Permanent link">&para;</a></h3>
+<p>接题型 4 例题，后验 <span class="arithmatex">\(\theta\mid x \sim N(110.38,\ 8.32^2)\)</span>：
+- <strong>两假设检验</strong> <span class="arithmatex">\(H_0:\theta\le 100 \leftrightarrow H_1:\theta&gt;100\)</span>：</p>
+<p>$$
+  \alpha_0 = P(\theta\le 100\mid x) = \Phi!\left(\frac{100 - 110.38}{8.32}\right) = \Phi(-1.248) \approx 0.106 &lt; \alpha_1 = 0.894 \implies \text{拒绝 } H_0.
+  $$</p>
+<ul>
+<li><strong>三假设比较</strong>（<span class="arithmatex">\(\theta\le 90\)</span> vs <span class="arithmatex">\(90&lt;\theta&lt;110\)</span> vs <span class="arithmatex">\(\theta\ge 110\)</span>）：
+  算出三个区间的后验概率分别为 <span class="arithmatex">\(0.007\)</span>、<span class="arithmatex">\(0.474\)</span>、<span class="arithmatex">\(0.518\)</span>，第三个最大，故接受 <span class="arithmatex">\(\theta\ge 110\)</span>。</li>
+</ul>
+<hr />
+<h2 id="6">题型 6：后验预测分布（预测新数据）<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h3 id="_8">核心直觉：为什么不能把后验均值直接代进抽样分布？<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>假设已观测到样本 <span class="arithmatex">\(\boldsymbol x\)</span>，现在想预测<strong>下一次独立观测</strong> <span class="arithmatex">\(Z\mid\theta \sim g(z\mid\theta)\)</span> 的分布。由全概率公式，把“给定 <span class="arithmatex">\(\theta\)</span> 时 <span class="arithmatex">\(Z\)</span> 的分布”按后验 <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x)\)</span> 对所有可能的 <span class="arithmatex">\(\theta\)</span> 加权积分：</p>
+<div class="arithmatex">\[
+p(z\mid\boldsymbol x) = \int g(z\mid\theta)\,\pi(\theta\mid\boldsymbol x)\,d\theta.
+\]</div>
+<p><strong>为什么要积分，而不直接用 <span class="arithmatex">\(g(z\mid\hat\theta)\)</span>？</strong> 因为未来观测 <span class="arithmatex">\(Z\)</span> 的不确定性来自<strong>两层</strong>：
+1. 哪怕真参数 <span class="arithmatex">\(\theta\)</span> 完全已知，新数据本身也有抽样噪声；
+2. 我们并不知道真参数 <span class="arithmatex">\(\theta\)</span>，它本身还有后验不确定性！</p>
+<p><strong>正态预测的秒懂例子</strong>：若 <span class="arithmatex">\(\theta\mid\boldsymbol x \sim N(m, v)\)</span> 且新观测 <span class="arithmatex">\(Z\mid\theta \sim N(\theta,\sigma^2)\)</span>（给定 <span class="arithmatex">\(\theta\)</span> 与 <span class="arithmatex">\(\boldsymbol x\)</span> 独立），可把新观测写成 <span class="arithmatex">\(Z = \theta + \varepsilon_{\text{new}}\)</span>（两独立正态之和），或者用全期望与全方差公式：</p>
+<div class="arithmatex">\[
+E(Z\mid\boldsymbol x) = m, \qquad
+\mathrm{Var}(Z\mid\boldsymbol x) = E[\mathrm{Var}(Z\mid\theta,\boldsymbol x)\mid\boldsymbol x] + \mathrm{Var}(E[Z\mid\theta,\boldsymbol x]\mid\boldsymbol x) = \sigma^2 + v.
+\]</div>
+<p>因此后验预测分布是 <strong><span class="arithmatex">\(N(m,\ \sigma^2 + v)\)</span></strong>！如果图省事直接把 <span class="arithmatex">\(\theta\)</span> 换成后验均值 <span class="arithmatex">\(m\)</span>，只会得到 <span class="arithmatex">\(N(m,\sigma^2)\)</span>，硬生生漏掉了参数不确定性 <span class="arithmatex">\(v\)</span>，算出的预测区间会偏窄！</p>
+<h3 id="beta">例：赌徒预测问题（Beta–二项预测分布，课件）<a class="headerlink" href="#beta" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>赌徒前 <span class="arithmatex">\(10\)</span> 局赢了 <span class="arithmatex">\(3\)</span> 局，胜率 <span class="arithmatex">\(\theta\)</span> 取均匀先验 <span class="arithmatex">\(U(0,1)\)</span>。预测接下来 <span class="arithmatex">\(5\)</span> 局赢的局数 <span class="arithmatex">\(Z\)</span> 的分布。</p>
+</blockquote>
+<p><strong>慢动作推导</strong>：
+1. <strong>先求后验</strong>：前 <span class="arithmatex">\(10\)</span> 局 <span class="arithmatex">\(n=10, x=3\)</span>，均匀先验 <span class="arithmatex">\(\mathrm{Beta}(1,1)\)</span> 更新为 <span class="arithmatex">\(\theta\mid x \sim \mathrm{Beta}(4, 8)\)</span>，密度 <span class="arithmatex">\(\dfrac{\theta^3(1-\theta)^7}{B(4,8)}\)</span>。
+2. <strong>代入预测积分并凑 Beta 函数</strong>：未来 <span class="arithmatex">\(5\)</span> 局 <span class="arithmatex">\(Z\mid\theta \sim B(5,\theta)\)</span>，于是对 <span class="arithmatex">\(z=0,1,\dots,5\)</span>：</p>
+<p>$$
+   \begin{aligned}
+   p(z\mid x) &amp;= \int_0^1 \binom{5}{z}\theta^z(1-\theta)^{5-z} \cdot \frac{\theta^3(1-\theta)^7}{B(4,8)}\,d\theta \
+   &amp;= \binom{5}{z}\frac{1}{B(4,8)}\int_0^1 \theta^{(z+4)-1}(1-\theta)^{(13-z)-1}\,d\theta
+   = \binom{5}{z}\frac{B(z+4,\ 13-z)}{B(4,8)}.
+   \end{aligned}
+   $$</p>
+<p>（以 <span class="arithmatex">\(z=5\)</span> 为例手算验证：<span class="arithmatex">\(\binom{5}{5}\frac{B(9,8)}{B(4,8)} = \frac{8!7!/16!}{3!7!/11!} = \frac{8\times 7\times 6\times 5\times 4}{16\times 15\times 14\times 13\times 12} = \frac{1}{78} \approx 0.0128\)</span>。）</p>
+<table>
+<thead>
+<tr>
+<th>未来赢局数 <span class="arithmatex">\(z\)</span></th>
+<th><span class="arithmatex">\(0\)</span></th>
+<th><span class="arithmatex">\(1\)</span></th>
+<th><span class="arithmatex">\(2\)</span></th>
+<th><span class="arithmatex">\(3\)</span></th>
+<th><span class="arithmatex">\(4\)</span></th>
+<th><span class="arithmatex">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(p(z\mid x)\)</span></td>
+<td><span class="arithmatex">\(0.1813\)</span></td>
+<td><span class="arithmatex">\(0.3022\)</span></td>
+<td><span class="arithmatex">\(0.2747\)</span></td>
+<td><span class="arithmatex">\(0.1648\)</span></td>
+<td><span class="arithmatex">\(0.0641\)</span></td>
+<td><span class="arithmatex">\(0.0128\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>最可能赢 <span class="arithmatex">\(1\)</span> 局。（注：六个概率之和恰为 <span class="arithmatex">\(1\)</span>；原课件表里 <span class="arithmatex">\(z=5\)</span> 印作 <span class="arithmatex">\(0.02128\)</span> 属笔误，正确值为 <span class="arithmatex">\(1/78\approx 0.0128\)</span>。）</p>
+<hr />
+<h2 id="7">题型 7：先验分布的构造<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>如果手头没有明确的主观先验信息，怎么客观地选一个先验 <span class="arithmatex">\(\pi(\theta)\)</span>？课程重点讲四类思路：</p>
+<h3 id="1-improper-prior">1. 均匀先验与“广义先验（Improper Prior）”的陷阱<a class="headerlink" href="#1-improper-prior" title="Permanent link">&para;</a></h3>
+<p>最朴素的无信息先验是取常函数 <span class="arithmatex">\(\pi(\theta) \propto 1\)</span>。当参数空间无界（如 <span class="arithmatex">\(\mathbb R\)</span> 或 <span class="arithmatex">\((0,\infty)\)</span>）时，<span class="arithmatex">\(\int \pi(\theta)\,d\theta = \infty\)</span>，它不是合法概率密度，称为<strong>广义先验</strong>。</p>
+<p><strong>使用广义先验的铁律：必须验证算出来的后验能否归一化（积分有限）！</strong>
+- <em>课件经典反例</em>：设 <span class="arithmatex">\(X\sim\mathrm{Exp}\)</span> 且均值参数为 <span class="arithmatex">\(\mu&gt;0\)</span>（密度 <span class="arithmatex">\(\frac{1}{\mu}e^{-x/\mu}\)</span>），但我们只观测到一个右删失事件 <span class="arithmatex">\(\{X\ge 1\}\)</span>，其似然为 <span class="arithmatex">\(P(X\ge 1\mid\mu) = e^{-1/\mu}\)</span>。若给 <span class="arithmatex">\(\mu&gt;0\)</span> 配广义均匀先验 <span class="arithmatex">\(\pi(\mu)\propto 1\)</span>，则后验核为 <span class="arithmatex">\(e^{-1/\mu}\)</span>。因为 <span class="arithmatex">\(\lim_{\mu\to\infty} e^{-1/\mu} = 1 \ne 0\)</span>，积分 <span class="arithmatex">\(\int_0^\infty e^{-1/\mu}\,d\mu = \infty\)</span> 发散！这样的后验根本不是概率分布，不能使用。</p>
+<h3 id="2-jeffreys">2. Jeffreys 先验（参数变换不变！）<a class="headerlink" href="#2-jeffreys" title="Permanent link">&para;</a></h3>
+<p>均匀先验有一个理论缺陷：<strong>换一种参数化就不均匀了</strong>（比如速率 <span class="arithmatex">\(\lambda\)</span> 均匀，平均寿命 <span class="arithmatex">\(\mu=1/\lambda\)</span> 就不均匀）。<strong>Jeffreys 先验</strong>利用 Fisher 信息 <span class="arithmatex">\(I(\theta)\)</span> 完美解决了这个问题：</p>
+<div class="arithmatex">\[
+\pi_J(\theta) \propto \sqrt{I(\theta)}.
+\]</div>
+<p><strong>慢动作证明为什么它变换不变</strong>：设 <span class="arithmatex">\(\eta = g(\theta)\)</span> 为光滑一一变换，由链式法则 <span class="arithmatex">\(\dfrac{\partial \ln f(x;\eta)}{\partial \eta} = \dfrac{\partial \ln f(x;\theta)}{\partial \theta}\cdot\dfrac{d\theta}{d\eta}\)</span>，两边平方取期望得 <span class="arithmatex">\(I_\eta(\eta) = I_\theta(\theta)\left(\dfrac{d\theta}{d\eta}\right)^2\)</span>。开根号并乘 <span class="arithmatex">\(d\eta\)</span>：</p>
+<div class="arithmatex">\[
+\sqrt{I_\eta(\eta)}\,d\eta = \sqrt{I_\theta(\theta)}\left|\frac{d\theta}{d\eta}\right|d\eta,
+\]</div>
+<p>右边正好是先验密度做变量替换时的 Jacobian 因子！因此不管先用 <span class="arithmatex">\(\theta\)</span> 算再换元，还是直接对 <span class="arithmatex">\(\eta\)</span> 套 Jeffreys 规则，得到的先验分布<strong>完全一致</strong>。</p>
+<p><em>常用算例</em>：Bernoulli 分布的 Fisher 信息为 <span class="arithmatex">\(I(\theta) = \dfrac{1}{\theta(1-\theta)}\)</span>（见 <a href="../Topic3-%E5%81%9A%E9%A2%98%E7%89%88/">Topic3-做题版</a> 题型 13），故 Jeffreys 先验为 <span class="arithmatex">\(\pi_J(\theta) \propto \theta^{-1/2}(1-\theta)^{-1/2}\)</span>，即 <strong><span class="arithmatex">\(\mathrm{Beta}\!\left(\frac{1}{2},\frac{1}{2}\right)\)</span></strong>。</p>
+<h3 id="3_1">3. 最大熵先验与层次模型<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>最大熵先验</strong>：在已知部分矩约束 <span class="arithmatex">\(E[t_j(\theta)]=c_j\)</span> 下，最大化信息熵 <span class="arithmatex">\(-\int \pi(\theta)\ln\pi(\theta)\,d\theta\)</span>，由拉格朗日乘数法解得指数形式 <span class="arithmatex">\(\pi(\theta)\propto \exp\{\sum_j \lambda_j t_j(\theta)\}\)</span>。</li>
+<li>只固定均值和方差时，最大熵先验是<strong>正态分布</strong>；</li>
+<li>只固定若干区间的概率时，最大熵先验是<strong>分段常数（直方图形）</strong>密度。</li>
+<li><strong>层次模型（Hierarchical Model）</strong>：若先验本身还含未知超参数 <span class="arithmatex">\(\psi\)</span>，再给 <span class="arithmatex">\(\psi\)</span> 配一个超先验 <span class="arithmatex">\(g(\psi)\)</span>，总先验为边缘积分 <span class="arithmatex">\(\pi(\theta)=\int \pi(\theta\mid\psi)g(\psi)\,d\psi\)</span>。</li>
+</ul>
+<hr />
+<h1 id="_9">全章总复盘：题型总览与两派对比<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h1>
+<p>学完全部 7 个题型后，现在可以把整章串成一张考场速查地图。</p>
+<h2 id="1-7">1. 全章 7 大题型速认表<a class="headerlink" href="#1-7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>题型</th>
+<th>一句话识别</th>
+<th>核心动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 求后验分布</td>
+<td>核技巧认共轭后验</td>
+<td>写支撑集 → 扔不含 <span class="arithmatex">\(\theta\)</span> 的因子 → 合并幂次或配方</td>
+</tr>
+<tr>
+<td>2 贝叶斯点估计</td>
+<td>后验均值、MAP、中位数</td>
+<td>均值看公式，MAP 对数求导并查边界</td>
+</tr>
+<tr>
+<td>3 后验均方误差 PMSE</td>
+<td>比较不同估计的后验损失</td>
+<td><span class="arithmatex">\(\mathrm{PMSE}(\delta)=\mathrm{Var}(\theta\mid\boldsymbol x)+(E[\theta\mid\boldsymbol x]-\delta)^2\)</span></td>
+</tr>
+<tr>
+<td>4 可信区间</td>
+<td>给出后验 <span class="arithmatex">\(1-\alpha\)</span> 区间</td>
+<td>直接取后验分位数，不用找枢轴量</td>
+</tr>
+<tr>
+<td>5 贝叶斯假设检验</td>
+<td>算各假设后验概率或期望损失</td>
+<td>等损失直接选后验概率最大的假设</td>
+</tr>
+<tr>
+<td>6 后验预测新数据</td>
+<td>对新观测 <span class="arithmatex">\(Z\)</span> 求预测分布</td>
+<td>对后验积分 <span class="arithmatex">\(\int g(z\mid\theta)\pi(\theta\mid\boldsymbol x)\,d\theta\)</span></td>
+</tr>
+<tr>
+<td>7 先验的构造</td>
+<td>无信息、最大熵、层次先验</td>
+<td>广义先验必查可积性；Jeffreys <span class="arithmatex">\(\propto\sqrt{I(\theta)}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-vs">2. 贝叶斯学派 vs 频率学派核心对照表<a class="headerlink" href="#2-vs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>频率学派（Topic 1–6）</th>
+<th>贝叶斯学派（Topic 7）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数 <span class="arithmatex">\(\theta\)</span> 的身份</td>
+<td>固定未知常数</td>
+<td>随机变量（有先验和后验分布）</td>
+</tr>
+<tr>
+<td>推断依据</td>
+<td>抽样分布（反复抽样的长期表现）</td>
+<td>后验分布 <span class="arithmatex">\(\pi(\theta\mid\boldsymbol x)\)</span>（固定当前数据）</td>
+</tr>
+<tr>
+<td>区间含义</td>
+<td>置信区间：方法反复使用 <span class="arithmatex">\(95\%\)</span> 盖住真值</td>
+<td>可信区间：给定数据后 <span class="arithmatex">\(\theta\)</span> 落入该区间的概率为 <span class="arithmatex">\(95\%\)</span></td>
+</tr>
+<tr>
+<td>假设检验</td>
+<td>控制第一类错误 <span class="arithmatex">\(\le\alpha\)</span>，算拒绝域 / <span class="arithmatex">\(p\)</span> 值</td>
+<td>比较各假设后验期望损失（等损失时比后验概率）</td>
+</tr>
+<tr>
+<td>是否满足似然原则</td>
+<td><span class="arithmatex">\(p\)</span> 值不满足（取决于抽样停止规则）</td>
+<td><strong>满足</strong>（只依赖似然函数本身）</td>
+</tr>
+<tr>
+<td>大样本时的关系</td>
+<td>两者殊途同归：样本量 <span class="arithmatex">\(n\to\infty\)</span> 时数据压倒先验，贝叶斯估计与可信区间渐近趋近于 MLE 与频率区间</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../Topic6-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Topic 6 做题版">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Topic 6 做题版
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%81%9A%E9%A2%98%E7%89%88/" class="md-footer__link md-footer__link--next" aria-label="下一页: 线性回归做题版">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                线性回归做题版
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      THU STAT 综合学习站 · 清华大学统计与数据科学系课程笔记整理
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../javascripts/ui-enhance.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
