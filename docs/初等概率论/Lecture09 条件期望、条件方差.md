@@ -348,7 +348,8 @@ $$EX - EX(1-p) = 1 \implies EX\cdot p = 1 \implies EX = \frac{1}{p}$$
 ---
 
 
-> [!ABSTRACT] 条件在随机变量上的条件期望与条件方差
+!!! abstract "条件在随机变量上的条件期望与条件方差"
+    
 
 ---
 
@@ -722,7 +723,8 @@ $$= E(Y)\text{var}(X_1) + [E(X_1)]^2\text{var}(Y)$$
 ---
 
 
-> [!ABSTRACT] 综合例题与方法
+!!! abstract "综合例题与方法"
+    
 
 ---
 

@@ -10,10 +10,10 @@ tags:
 
 # Lecture07 随机向量函数的分布、次序统计量、p分位数
 
-> [!ABSTRACT] 本讲概要
-> 上一讲我们会求单个随机变量函数 $g(X)$ 的分布，这一讲把问题升级为**随机向量的函数** $g(\boldsymbol{X})$：和、差、商、多对多变换（Jacobian 方法）。在此基础上引出两类极重要的"函数"：**次序统计量**（把样本从小到大排）与**分位数函数 $F^{-1}(p)$**（CDF 的"广义反函数"，是生成随机数的理论基础）。
->
-> ---
+!!! abstract "本讲概要"
+    上一讲我们会求单个随机变量函数 $g(X)$ 的分布，这一讲把问题升级为**随机向量的函数** $g(\boldsymbol{X})$：和、差、商、多对多变换（Jacobian 方法）。在此基础上引出两类极重要的"函数"：**次序统计量**（把样本从小到大排）与**分位数函数 $F^{-1}(p)$**（CDF 的"广义反函数"，是生成随机数的理论基础）。
+
+    ---
 
 ## 一、预备知识：与正态相关的三大统计分布
 
@@ -34,8 +34,8 @@ $$
 - 设有独立同分布 (i.i.d.) 的 $Z_j\sim\mathcal{N}(0,1)$，$j=1,\ldots,n$，令 $X=Z_1^2+\cdots+Z_n^2$，则 $X\sim\chi^2_n$。
 - 可以验证 $\chi^2_1=\Gamma\left(\frac{1}{2},\frac{1}{2}\right)$。于是由 Gamma 分布的性质（以后会证明）有 $\chi^2_n=\Gamma\left(\frac{n}{2},\frac{1}{2}\right)$。
 
-> [!NOTE] 备注
-> $\chi^2$ 分布由 Karl Pearson 于 1900 年提出 $\chi^2$ 检验时引入。
+!!! note "备注"
+    $\chi^2$ 分布由 Karl Pearson 于 1900 年提出 $\chi^2$ 检验时引入。
 
 ### 1.2 Student's $t_v$ 分布
 
@@ -59,8 +59,8 @@ $$
 | 大自由度极限 | 当 $v$ 很大时，$t_v$ 分布和标准正态分布很像（以后用大数定律证明） | 了解即可 |
 | 特例 | $v=1$ 时性质特殊，亦称为 **Cauchy 分布** | 常用 |
 
-> [!NOTE] 备注
-> t 分布由 William Sealy Gosset 于 1908 年以笔名 "Student" 发表。
+!!! note "备注"
+    t 分布由 William Sealy Gosset 于 1908 年以笔名 "Student" 发表。
 
 ### 1.3 F 分布 $F(m,n)$（Fisher–Snedecor distribution）
 
@@ -82,17 +82,17 @@ $$
 
 则 $F\sim F(m,n)$。
 
-> [!NOTE] 备注
-> 1924 年英国统计学家 R.A. Fisher 提出，因此命名 F 分布。在方差分析、线性回归中有重要应用。
+!!! note "备注"
+    1924 年英国统计学家 R.A. Fisher 提出，因此命名 F 分布。在方差分析、线性回归中有重要应用。
 
 ### 1.4 常见分布关系图（课件手绘图）
 
-> [!NOTE] 备注：常见分布之间的关系网
-> - $B(n,p)\xrightarrow{np\to\lambda,\ n\to+\infty}\mathcal{P}(\lambda)$（二项收敛到 Poisson）；
-> - $HG(n,M,N)\xrightarrow{M/N\to p,\ N\to+\infty}B(n,p)$（无放回 → 有放回）；$NHG(r,M,N)\xrightarrow{N\to\infty}NB(r,p)$；
-> - $B(p)$（两点分布）独立和 → $B(n,p)$；$G(p)$ 独立和 → $NB(r,p)$（Pascal 分布）；
-> - $\mathcal{E}(\lambda)$ 与 $G(p)$ 同为**无记忆 (memoryless)** 分布（连续/离散对应）；$\mathcal{E}(\lambda)$ 独立和 → $\Gamma(n,\lambda)$；
-> - $\mathcal{N}(\mu,\sigma^2)$ 派生出 $\chi^2_n$、$t_n$、$F(m,n)$；$\mathcal{U}(a,b)$ 自成一类。
+!!! note "备注：常见分布之间的关系网"
+    - $B(n,p)\xrightarrow{np\to\lambda,\ n\to+\infty}\mathcal{P}(\lambda)$（二项收敛到 Poisson）；
+    - $HG(n,M,N)\xrightarrow{M/N\to p,\ N\to+\infty}B(n,p)$（无放回 → 有放回）；$NHG(r,M,N)\xrightarrow{N\to\infty}NB(r,p)$；
+    - $B(p)$（两点分布）独立和 → $B(n,p)$；$G(p)$ 独立和 → $NB(r,p)$（Pascal 分布）；
+    - $\mathcal{E}(\lambda)$ 与 $G(p)$ 同为**无记忆 (memoryless)** 分布（连续/离散对应）；$\mathcal{E}(\lambda)$ 独立和 → $\Gamma(n,\lambda)$；
+    - $\mathcal{N}(\mu,\sigma^2)$ 派生出 $\chi^2_n$、$t_n$、$F(m,n)$；$\mathcal{U}(a,b)$ 自成一类。
 
 ---
 
@@ -110,98 +110,98 @@ $$
 
 **方法**：直接求分布函数 $F_Z(z)=\mathbb{P}(g(\vec{X})\le z)$（一个区域上的积分/求和），再根据需要求 PDF 或 PMF。（常用）
 
-> [!EXAMPLE]- 例题 1.1：单位正方形上均匀分布，求商 $Z=Y/X$ 的密度
-> 设 $(X,Y)$ 为单位正方形上的均匀分布，有联合密度 $f(x,y)$。可验证 $X,Y$ 独立。求 $Z=g(X,Y)=Y/X$ 的概率密度函数。
-> 
-> **解**：$f(x,y)=1$（$0<x<1,0<y<1$）。对固定 $z$，事件 $\{Y/X\le z\}=\{Y\le zX\}$ 是单位正方形与直线 $y=zx$ 下方区域的交集。
-> 
-> - 当 $0\le z\le 1$ 时，直线 $y=zx$ 在正方形内从 $(0,0)$ 到 $(1,z)$，下方是一个直角三角形，面积为 $\frac{1}{2}\cdot 1\cdot z$，故
-> 
-> $$
-> F_Z(z)=\mathbb{P}\left(\frac{Y}{X}\le z\right)=\frac{z}{2},\quad 0\le z\le 1.
-> $$
-> 
-> - 当 $z>1$ 时，看补集 $\{Y>zX\}$：它是直线上方的三角形，顶点 $(0,0),(0,1),(1/z,1)$，面积 $\frac{1}{2}\cdot\frac{1}{z}\cdot 1=\frac{1}{2z}$（注：此步补全了"为何是 $1-\frac{1}{2z}$"的几何理由），故
-> 
-> $$
-> F_Z(z)=\mathbb{P}\left(\frac{Y}{X}\le z\right)=1-\frac{1}{2z},\quad z>1.
-> $$
-> 
-> - $F_Z(z)=0$，$z<0$。
-> 
-> 求导即得密度（注：此步补全了课件略去的求导）：
-> 
-> $$
-> f_Z(z)=\begin{cases}\dfrac{1}{2}, & 0<z<1,\\[4pt] \dfrac{1}{2z^2}, & z>1,\\[4pt] 0, & \text{其它}.\end{cases}
-> $$
+??? example "例题 1.1：单位正方形上均匀分布，求商 $Z=Y/X$ 的密度"
+    设 $(X,Y)$ 为单位正方形上的均匀分布，有联合密度 $f(x,y)$。可验证 $X,Y$ 独立。求 $Z=g(X,Y)=Y/X$ 的概率密度函数。
 
-> [!EXAMPLE]- 例题 1.2：两个独立标准正态的模长——Rayleigh 分布
-> 设 $X,Y$ 独立且都服从 $\mathcal{N}(0,1)$，求 $Z=\sqrt{X^2+Y^2}$ 的分布。
-> 
-> **解**：$(X,Y)$ 有联合密度
-> 
-> $$
-> f(x,y)=\frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right).
-> $$
-> 
-> 对 $z\ge 0$，有
-> 
-> $$
-> F_Z(z)=\mathbb{P}\left(\sqrt{X^2+Y^2}\le z\right)=\int_{\{\sqrt{x^2+y^2}\le z\}}\frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right)dxdy.
-> $$
-> 
-> 作极坐标换元 $x=r\cos\theta$，$y=r\sin\theta$（依据：积分区域是圆盘，被积函数只依赖 $x^2+y^2=r^2$；面积元 $dxdy=r\,drd\theta$，即换元的 Jacobian 为 $r$）：
-> 
-> $$
-> F_Z(z)=\frac{1}{2\pi}\int_0^{2\pi}d\theta\int_0^z re^{-r^2/2}\,dr=\int_0^z re^{-r^2/2}\,dr.
-> $$
-> 
-> 求导可得 $Z$ 的密度函数
-> 
-> $$
-> f_Z(z)=ze^{-z^2/2},\quad z\ge 0.
-> $$
-> 
-> 此分布称为 **Rayleigh 分布**。
-> 
-> **背景**：向坐标 $(0,0)$ 射击时，弹落点 $(X,Y)$ 服从二元正态分布，$R=Z=\sqrt{X^2+Y^2}$ 为弹落点到目标的距离，被称为**脱靶量**。
+    **解**：$f(x,y)=1$（$0<x<1,0<y<1$）。对固定 $z$，事件 $\{Y/X\le z\}=\{Y\le zX\}$ 是单位正方形与直线 $y=zx$ 下方区域的交集。
+
+    - 当 $0\le z\le 1$ 时，直线 $y=zx$ 在正方形内从 $(0,0)$ 到 $(1,z)$，下方是一个直角三角形，面积为 $\frac{1}{2}\cdot 1\cdot z$，故
+
+    $$
+    F_Z(z)=\mathbb{P}\left(\frac{Y}{X}\le z\right)=\frac{z}{2},\quad 0\le z\le 1.
+    $$
+
+    - 当 $z>1$ 时，看补集 $\{Y>zX\}$：它是直线上方的三角形，顶点 $(0,0),(0,1),(1/z,1)$，面积 $\frac{1}{2}\cdot\frac{1}{z}\cdot 1=\frac{1}{2z}$（注：此步补全了"为何是 $1-\frac{1}{2z}$"的几何理由），故
+
+    $$
+    F_Z(z)=\mathbb{P}\left(\frac{Y}{X}\le z\right)=1-\frac{1}{2z},\quad z>1.
+    $$
+
+    - $F_Z(z)=0$，$z<0$。
+
+    求导即得密度（注：此步补全了课件略去的求导）：
+
+    $$
+    f_Z(z)=\begin{cases}\dfrac{1}{2}, & 0<z<1,\\[4pt] \dfrac{1}{2z^2}, & z>1,\\[4pt] 0, & \text{其它}.\end{cases}
+    $$
+
+??? example "例题 1.2：两个独立标准正态的模长——Rayleigh 分布"
+    设 $X,Y$ 独立且都服从 $\mathcal{N}(0,1)$，求 $Z=\sqrt{X^2+Y^2}$ 的分布。
+
+    **解**：$(X,Y)$ 有联合密度
+
+    $$
+    f(x,y)=\frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right).
+    $$
+
+    对 $z\ge 0$，有
+
+    $$
+    F_Z(z)=\mathbb{P}\left(\sqrt{X^2+Y^2}\le z\right)=\int_{\{\sqrt{x^2+y^2}\le z\}}\frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right)dxdy.
+    $$
+
+    作极坐标换元 $x=r\cos\theta$，$y=r\sin\theta$（依据：积分区域是圆盘，被积函数只依赖 $x^2+y^2=r^2$；面积元 $dxdy=r\,drd\theta$，即换元的 Jacobian 为 $r$）：
+
+    $$
+    F_Z(z)=\frac{1}{2\pi}\int_0^{2\pi}d\theta\int_0^z re^{-r^2/2}\,dr=\int_0^z re^{-r^2/2}\,dr.
+    $$
+
+    求导可得 $Z$ 的密度函数
+
+    $$
+    f_Z(z)=ze^{-z^2/2},\quad z\ge 0.
+    $$
+
+    此分布称为 **Rayleigh 分布**。
+
+    **背景**：向坐标 $(0,0)$ 射击时，弹落点 $(X,Y)$ 服从二元正态分布，$R=Z=\sqrt{X^2+Y^2}$ 为弹落点到目标的距离，被称为**脱靶量**。
 
 ### 2.3 特殊情形 (i)：和 $Z=X+Y$（卷积）
 
-> [!EXAMPLE]- 例题 1.3：离散情形——分布列的卷积
-> 设 $(X,Y)$ 有联合分布列，求 $Z=X+Y$ 的分布列。
-> 
-> **解**：把事件 $\{X+Y=z\}$ 按 $X$ 的取值分拆（全概率分解，互斥并）：
-> 
-> $$
-> P_Z(z)=\mathbb{P}(X+Y=z)=\sum_x\mathbb{P}(X=x,Y=z-x).
-> $$
-> 
-> 特别地，当 $X,Y$ 独立时，$Z=X+Y$ 有分布列
-> 
-> $$
-> P_Z(z)=\sum_x\mathbb{P}(X=x)\mathbb{P}(Y=z-x)=\sum_x P_X(x)P_Y(z-x),
-> $$
-> 
-> 此时 $Z$ 的分布列为 $X$ 和 $Y$ 的分布列的**卷积 (convolution)**。
-> 
-> **Review**：$X\sim B(n,p)$，$Y\sim B(m,p)$，独立 $\Rightarrow X+Y\sim B(m+n,p)$（直观：$n$ 次试验加 $m$ 次试验就是 $m+n$ 次试验）。
+??? example "例题 1.3：离散情形——分布列的卷积"
+    设 $(X,Y)$ 有联合分布列，求 $Z=X+Y$ 的分布列。
 
-> [!NOTE] 备注
-> 课件冷笑话：此卷 (convolution) 非彼卷 (involution)。
+    **解**：把事件 $\{X+Y=z\}$ 按 $X$ 的取值分拆（全概率分解，互斥并）：
 
-> [!IMPORTANT] 例 1.4（卷积公式，连续情形）（常用）
-> 设 $(X,Y)$ 有联合密度 $f(x,y)$，则 $Z=X+Y$ 有密度函数
-> 
-> $$
-> f_Z(z)=\int_{-\infty}^{\infty}f(x,z-x)\,dx.
-> $$
-> 
-> 特别地，当 $X,Y$ 独立时，$Z=X+Y$ 有密度函数
-> 
-> $$
-> f_Z(z)=\int_{-\infty}^{\infty}f_X(x)f_Y(z-x)\,dx.
-> $$
+    $$
+    P_Z(z)=\mathbb{P}(X+Y=z)=\sum_x\mathbb{P}(X=x,Y=z-x).
+    $$
+
+    特别地，当 $X,Y$ 独立时，$Z=X+Y$ 有分布列
+
+    $$
+    P_Z(z)=\sum_x\mathbb{P}(X=x)\mathbb{P}(Y=z-x)=\sum_x P_X(x)P_Y(z-x),
+    $$
+
+    此时 $Z$ 的分布列为 $X$ 和 $Y$ 的分布列的**卷积 (convolution)**。
+
+    **Review**：$X\sim B(n,p)$，$Y\sim B(m,p)$，独立 $\Rightarrow X+Y\sim B(m+n,p)$（直观：$n$ 次试验加 $m$ 次试验就是 $m+n$ 次试验）。
+
+!!! note "备注"
+    课件冷笑话：此卷 (convolution) 非彼卷 (involution)。
+
+!!! important "例 1.4（卷积公式，连续情形）（常用）"
+    设 $(X,Y)$ 有联合密度 $f(x,y)$，则 $Z=X+Y$ 有密度函数
+
+    $$
+    f_Z(z)=\int_{-\infty}^{\infty}f(x,z-x)\,dx.
+    $$
+
+    特别地，当 $X,Y$ 独立时，$Z=X+Y$ 有密度函数
+
+    $$
+    f_Z(z)=\int_{-\infty}^{\infty}f_X(x)f_Y(z-x)\,dx.
+    $$
 
 **证明**：对任意 $a<b$，有
 
@@ -221,110 +221,110 @@ $$
 f_Z(z)=\int_{-\infty}^{\infty}f(z-y,y)\,dy.
 $$
 
-> [!EXAMPLE]- 例题 1.5：两个独立 $\mathcal{U}(0,1)$ 之和——三角分布
-> 设 $X,Y$ 独立，且服从 $\mathcal{U}(0,1)$。求 $Z=X+Y$ 的概率密度。
-> 
-> **解**：显然 $Z\in(0,2)$，且
-> 
-> $$
-> f_X(x)=f_Y(y)=I_{\{0<x<1\}}.
-> $$
-> 
-> 于是由卷积公式
-> 
-> $$
-> f_Z(z)=\int_{-\infty}^{\infty}f_X(x)f_Y(z-x)\,dx=\int_0^1 I_{\{0<z-x<1\}}\,dx.
-> $$
-> 
-> 作换元 $t=z-x$（依据：$dt=-dx$，$x$ 从 $0$ 到 $1$ 时 $t$ 从 $z$ 降到 $z-1$，交换上下限消去负号）：
-> 
-> $$
-> f_Z(z)=\int_{z-1}^{z}I_{\{0<t<1\}}\,dt=\text{区间}(z-1,z)\cap(0,1)\text{的长度}.
-> $$
-> 
-> 分段讨论（注：此步补全了区间交集长度的计算）：当 $z\in[0,1)$ 时交集为 $(0,z)$，长度 $z$；当 $z\in[1,2]$ 时交集为 $(z-1,1)$，长度 $2-z$；其余为 0。故
-> 
-> $$
-> f_Z(z)=\begin{cases}z, & \text{if } z\in[0,1),\\ 2-z, & \text{if } z\in[1,2],\\ 0, & \text{others}.\end{cases}
-> $$
-> 
-> 密度图像是 $[0,2]$ 上以 $z=1$ 为顶点的三角形（课件"例2.5 结论图"）。
+??? example "例题 1.5：两个独立 $\\mathcal{U}(0,1)$ 之和——三角分布"
+    设 $X,Y$ 独立，且服从 $\mathcal{U}(0,1)$。求 $Z=X+Y$ 的概率密度。
 
-> [!EXAMPLE]- 例题 1.6：$n$ 个独立 $\mathcal{U}(-1,1)$ 之和
-> 设 $X_1,X_2,\ldots,X_n$ 独立同分布，且服从 $\mathcal{U}(-1,1)$。则
-> 
-> 1) $X_1+X_2$ 的密度函数为
-> 
-> $$
-> f_{X_1+X_2}(x)=\begin{cases}\dfrac{2-|x|}{4}, & \text{if } |x|\le 2,\\[4pt] 0, & \text{if } |x|>2.\end{cases}
-> $$
-> 
-> （注：此步补全推导——$f_{X_i}(x)=\frac{1}{2}I_{\{|x|<1\}}$，卷积 $f_{X_1+X_2}(x)=\int\frac{1}{4}I_{\{|t|<1\}}I_{\{|x-t|<1\}}dt=\frac{1}{4}\times$区间 $(-1,1)\cap(x-1,x+1)$ 的长度 $=\frac{2-|x|}{4}$。）
-> 
-> 2) $X_1+X_2+X_3$ 的密度函数为（对 1) 的结果再卷一次 $\mathcal{U}(-1,1)$，分段积分可得）
-> 
-> $$
-> f_{X_1+X_2+X_3}(x)=\begin{cases}\dfrac{(3-|x|)^2}{16}, & \text{if } 1\le|x|\le 3,\\[4pt] \dfrac{3-x^2}{8}, & \text{if } 0\le|x|\le 1,\\[4pt] 0, & \text{if } |x|>3.\end{cases}
-> $$
-> 
-> 3) $S_n=X_1+X_2+\cdots+X_n$ 的密度函数为（归纳卷积的一般公式，了解即可）
-> 
-> $$
-> f_{S_n}(x)=\begin{cases}\dfrac{1}{2^n(n-1)!}\displaystyle\sum_{k=0}^{[\frac{n+x}{2}]}(-1)^k\binom{n}{k}(n+x-2k)^{n-1}, & \text{if } |x|\le n,\\[4pt] 0, & \text{if } |x|>n,\end{cases}
-> $$
-> 
-> 此处 $[a]$ 表示 $a$ 的整数部分。
-> 
-> **观察**（课件"例2.6 结论图"）：把 $f_{S_n}$ 与对应的正态密度（approximation）画在一起，$n=2$ 时已接近，$n\ge 5$ 后几乎重合——**多个独立变量叠加趋近正态**，这是中心极限定理的直观预览。
+    **解**：显然 $Z\in(0,2)$，且
+
+    $$
+    f_X(x)=f_Y(y)=I_{\{0<x<1\}}.
+    $$
+
+    于是由卷积公式
+
+    $$
+    f_Z(z)=\int_{-\infty}^{\infty}f_X(x)f_Y(z-x)\,dx=\int_0^1 I_{\{0<z-x<1\}}\,dx.
+    $$
+
+    作换元 $t=z-x$（依据：$dt=-dx$，$x$ 从 $0$ 到 $1$ 时 $t$ 从 $z$ 降到 $z-1$，交换上下限消去负号）：
+
+    $$
+    f_Z(z)=\int_{z-1}^{z}I_{\{0<t<1\}}\,dt=\text{区间}(z-1,z)\cap(0,1)\text{的长度}.
+    $$
+
+    分段讨论（注：此步补全了区间交集长度的计算）：当 $z\in[0,1)$ 时交集为 $(0,z)$，长度 $z$；当 $z\in[1,2]$ 时交集为 $(z-1,1)$，长度 $2-z$；其余为 0。故
+
+    $$
+    f_Z(z)=\begin{cases}z, & \text{if } z\in[0,1),\\ 2-z, & \text{if } z\in[1,2],\\ 0, & \text{others}.\end{cases}
+    $$
+
+    密度图像是 $[0,2]$ 上以 $z=1$ 为顶点的三角形（课件"例2.5 结论图"）。
+
+??? example "例题 1.6：$n$ 个独立 $\\mathcal{U}(-1,1)$ 之和"
+    设 $X_1,X_2,\ldots,X_n$ 独立同分布，且服从 $\mathcal{U}(-1,1)$。则
+
+    1) $X_1+X_2$ 的密度函数为
+
+    $$
+    f_{X_1+X_2}(x)=\begin{cases}\dfrac{2-|x|}{4}, & \text{if } |x|\le 2,\\[4pt] 0, & \text{if } |x|>2.\end{cases}
+    $$
+
+    （注：此步补全推导——$f_{X_i}(x)=\frac{1}{2}I_{\{|x|<1\}}$，卷积 $f_{X_1+X_2}(x)=\int\frac{1}{4}I_{\{|t|<1\}}I_{\{|x-t|<1\}}dt=\frac{1}{4}\times$区间 $(-1,1)\cap(x-1,x+1)$ 的长度 $=\frac{2-|x|}{4}$。）
+
+    2) $X_1+X_2+X_3$ 的密度函数为（对 1) 的结果再卷一次 $\mathcal{U}(-1,1)$，分段积分可得）
+
+    $$
+    f_{X_1+X_2+X_3}(x)=\begin{cases}\dfrac{(3-|x|)^2}{16}, & \text{if } 1\le|x|\le 3,\\[4pt] \dfrac{3-x^2}{8}, & \text{if } 0\le|x|\le 1,\\[4pt] 0, & \text{if } |x|>3.\end{cases}
+    $$
+
+    3) $S_n=X_1+X_2+\cdots+X_n$ 的密度函数为（归纳卷积的一般公式，了解即可）
+
+    $$
+    f_{S_n}(x)=\begin{cases}\dfrac{1}{2^n(n-1)!}\displaystyle\sum_{k=0}^{[\frac{n+x}{2}]}(-1)^k\binom{n}{k}(n+x-2k)^{n-1}, & \text{if } |x|\le n,\\[4pt] 0, & \text{if } |x|>n,\end{cases}
+    $$
+
+    此处 $[a]$ 表示 $a$ 的整数部分。
+
+    **观察**（课件"例2.6 结论图"）：把 $f_{S_n}$ 与对应的正态密度（approximation）画在一起，$n=2$ 时已接近，$n\ge 5$ 后几乎重合——**多个独立变量叠加趋近正态**，这是中心极限定理的直观预览。
 
 ### 2.4 特殊情形 (ii)：差 $V=X-Y$（类似 (i)）
 
-> [!EXAMPLE]- 例题 1.7：差的密度公式
-> 设 $(X,Y)$ 有联合密度 $f(x,y)$，则 $V=X-Y$ 有密度函数
-> 
-> $$
-> f_V(v)=\int_{-\infty}^{\infty}f(x,x-v)\,dx.
-> $$
-> 
-> 特别地，当 $X,Y$ 独立时，$V=X-Y$ 有密度函数
-> 
-> $$
-> f_V(v)=\int_{-\infty}^{\infty}f_X(x)f_Y(x-v)\,dx.
-> $$
-> 
-> **解（思路）**：与例 1.4 同法。$\mathbb{P}(a<V\le b)=\int_{\mathbb{R}^2}I_{\{a<x-y\le b\}}f(x,y)dxdy$，固定 $x$ 对 $y$ 作换元 $v=x-y$（即 $y=x-v$，$|dy|=|dv|$），再用 Fubini 交换次序即得（注：此步补全了换元依据；也可把减法转化为加法 $V=X+(-Y)$ 套用卷积公式）。
+??? example "例题 1.7：差的密度公式"
+    设 $(X,Y)$ 有联合密度 $f(x,y)$，则 $V=X-Y$ 有密度函数
 
-> [!WARNING] 易错
-> 差的公式里第二个密度的宗量是 $f_Y(x-v)$（即 $y=x-v$），**不是** $f_Y(v-x)$。和的卷积是 $f_Y(z-x)$。两者来源都是"解出另一变量"：$X+Y=z\Rightarrow y=z-x$；$X-Y=v\Rightarrow y=x-v$。死记容易混，建议每次现场解方程。
+    $$
+    f_V(v)=\int_{-\infty}^{\infty}f(x,x-v)\,dx.
+    $$
+
+    特别地，当 $X,Y$ 独立时，$V=X-Y$ 有密度函数
+
+    $$
+    f_V(v)=\int_{-\infty}^{\infty}f_X(x)f_Y(x-v)\,dx.
+    $$
+
+    **解（思路）**：与例 1.4 同法。$\mathbb{P}(a<V\le b)=\int_{\mathbb{R}^2}I_{\{a<x-y\le b\}}f(x,y)dxdy$，固定 $x$ 对 $y$ 作换元 $v=x-y$（即 $y=x-v$，$|dy|=|dv|$），再用 Fubini 交换次序即得（注：此步补全了换元依据；也可把减法转化为加法 $V=X+(-Y)$ 套用卷积公式）。
+
+!!! warning "易错"
+    差的公式里第二个密度的宗量是 $f_Y(x-v)$（即 $y=x-v$），**不是** $f_Y(v-x)$。和的卷积是 $f_Y(z-x)$。两者来源都是"解出另一变量"：$X+Y=z\Rightarrow y=z-x$；$X-Y=v\Rightarrow y=x-v$。死记容易混，建议每次现场解方程。
 
 ### 2.5 多个函数的联合密度（Jacobian 变换法）
 
 设 $\vec{X}=(X_1,X_2,\ldots,X_n)$ 有联合密度 $f(\vec{x})$，$Y_1=g_1(\vec{X}),\ldots,Y_n=g_n(\vec{X})$ 是 $n$ 个 $\vec{X}$ 的函数。$\vec{Y}=(Y_1,Y_2,\ldots,Y_n)$ 的联合密度是什么？
 
-> [!NOTE] 回忆（Lecture05/06 定理 2.1：一维随机变量函数的密度）
-> 设 $X$ 有概率密度 $f(x)$，$D\subset\mathbb{R}$，$Y=g(X)$，$\mathbb{P}(Y\in D)=1$。如果
-> 1. 对 $y\in D$，$\{Y=y\}=\bigcup_{i=1}^{n}\{X=h_i(y)\}$；
-> 2. 每个 $h_i(y)$ 在 $D$ 上有连续导数，且诸 $h_i(D)$ 互不相交（各反函数分支的值域内有连续的导数）；
-> 
-> 则 $Y$ 有密度
-> 
-> $$
-> g_Y(y)=\begin{cases}\displaystyle\sum_{i=1}^{n}f(h_i(y))\,|h_i'(y)|, & y\in D,\\ 0, & y\in D^c.\end{cases}
-> $$
-> 
-> 本节的定理就是它的多维版本：$|h_i'(y)|$ 升级为 Jacobian 行列式的绝对值。
+!!! note "回忆（Lecture05/06 定理 2.1：一维随机变量函数的密度）"
+    设 $X$ 有概率密度 $f(x)$，$D\subset\mathbb{R}$，$Y=g(X)$，$\mathbb{P}(Y\in D)=1$。如果
+    1. 对 $y\in D$，$\{Y=y\}=\bigcup_{i=1}^{n}\{X=h_i(y)\}$；
+    2. 每个 $h_i(y)$ 在 $D$ 上有连续导数，且诸 $h_i(D)$ 互不相交（各反函数分支的值域内有连续的导数）；
 
-> [!IMPORTANT] 定理 1.1（2 维变量变换，2-dim）（常用）
-> 设 $(X,Y)$ 有联合密度 $f(x,y)$，$U=u(X,Y)$，$V=v(X,Y)$ 是 $(X,Y)$ 的函数，$D$ 是平面上的区域使得 $\mathbb{P}((U,V)\in D)=1$。如果存在 $D$ 上的函数 $x_i=x_i(u,v)$，$y_i=y_i(u,v)$，$i=1,2,\ldots,n$，使得
-> 1. 对 $(u,v)\in D$，有 $\{U=u,V=v\}=\bigcup_{i=1}^{n}\{X=x_i,Y=y_i\}$（反解出全部分支）；
-> 2. $\Delta_i:x_i=x_i(u,v),\ y_i=y_i(u,v)$ 是 $D$ 到其值域 $D_i$ 的可逆映射，有连续的偏导数，并且雅克比 (Jacobian) 行列式的绝对值 $\left|\frac{\partial(x_i,y_i)}{\partial(u,v)}\right|\neq 0$，$(u,v)\in D$，$i=1,\ldots,n$；
-> 3. $D_1,\ldots,D_n$ 互不相交；
-> 
-> 则 $(U,V)$ 有联合密度
-> 
-> $$
-> g(u,v)=\begin{cases}\displaystyle\sum_{i=1}^{n}f\big(x_i(u,v),y_i(u,v)\big)\left|\frac{\partial(x_i,y_i)}{\partial(u,v)}\right|, & (u,v)\in D,\\ 0, & (u,v)\in D^c.\end{cases}
-> $$
+    则 $Y$ 有密度
+
+    $$
+    g_Y(y)=\begin{cases}\displaystyle\sum_{i=1}^{n}f(h_i(y))\,|h_i'(y)|, & y\in D,\\ 0, & y\in D^c.\end{cases}
+    $$
+
+    本节的定理就是它的多维版本：$|h_i'(y)|$ 升级为 Jacobian 行列式的绝对值。
+
+!!! important "定理 1.1（2 维变量变换，2-dim）（常用）"
+    设 $(X,Y)$ 有联合密度 $f(x,y)$，$U=u(X,Y)$，$V=v(X,Y)$ 是 $(X,Y)$ 的函数，$D$ 是平面上的区域使得 $\mathbb{P}((U,V)\in D)=1$。如果存在 $D$ 上的函数 $x_i=x_i(u,v)$，$y_i=y_i(u,v)$，$i=1,2,\ldots,n$，使得
+    1. 对 $(u,v)\in D$，有 $\{U=u,V=v\}=\bigcup_{i=1}^{n}\{X=x_i,Y=y_i\}$（反解出全部分支）；
+    2. $\Delta_i:x_i=x_i(u,v),\ y_i=y_i(u,v)$ 是 $D$ 到其值域 $D_i$ 的可逆映射，有连续的偏导数，并且雅克比 (Jacobian) 行列式的绝对值 $\left|\frac{\partial(x_i,y_i)}{\partial(u,v)}\right|\neq 0$，$(u,v)\in D$，$i=1,\ldots,n$；
+    3. $D_1,\ldots,D_n$ 互不相交；
+
+    则 $(U,V)$ 有联合密度
+
+    $$
+    g(u,v)=\begin{cases}\displaystyle\sum_{i=1}^{n}f\big(x_i(u,v),y_i(u,v)\big)\left|\frac{\partial(x_i,y_i)}{\partial(u,v)}\right|, & (u,v)\in D,\\ 0, & (u,v)\in D^c.\end{cases}
+    $$
 
 **直觉**：新密度 = 旧密度在原像点的值 × 面积缩放因子（Jacobian 绝对值），多个反解分支则把各分支的贡献加起来。**定理 1.1 可以直接从 2 维推广到 n 维**。
 
@@ -346,100 +346,100 @@ $$
 
 相应地，$\frac{\partial(x,y)}{\partial u}=\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u}\right)'$（一列），$\frac{\partial x}{\partial(u,v)}=\left(\frac{\partial x}{\partial u},\frac{\partial x}{\partial v}\right)'$。
 
-> [!NOTE] 备注
-> 由于矩阵转置不改变行列式，$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ 在两种布局下相同——所以定理 1.1 中的 Jacobian 绝对值不依赖布局约定，放心算。
+!!! note "备注"
+    由于矩阵转置不改变行列式，$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ 在两种布局下相同——所以定理 1.1 中的 Jacobian 绝对值不依赖布局约定，放心算。
 
-> [!EXAMPLE]- 例题 1.8：极坐标变换——$(R,\Theta)$ 的联合密度
-> 设 $X,Y$ 独立，$X,Y\sim\mathcal{N}(0,1)$，$(R,\Theta)$ 由极坐标变换
-> 
-> $$
-> \begin{cases}X=R\cos\Theta\\ Y=R\sin\Theta\end{cases}
-> $$
-> 
-> 决定，求 $(R,\Theta)$ 的联合密度。
-> 
-> **解**：$(X,Y)$ 有联合密度
-> 
-> $$
-> f(x,y)=\frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right).
-> $$
-> 
-> 定义 $D=\{(r,\theta)\mid r>0,\ \theta\in[0,2\pi)\}$，则 $\mathbb{P}((R,\Theta)\in D)=1$。变换
-> 
-> $$
-> \Delta:\begin{cases}x=r\cos\theta\\ y=r\sin\theta\end{cases}
-> $$
-> 
-> 建立了 $D$ 到 $D_1=\{(x,y)\mid(x,y)\neq 0\}$ 的可逆变换（单分支，$n=1$）。对 $(r,\theta)\in D$，利用
-> 
-> $$
-> \{R=r,\Theta=\theta\}=\{X=x,Y=y\},\qquad \frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{pmatrix}=r>0,
-> $$
-> 
-> （注：此步补全了 Jacobian 行列式的展开：$r\cos^2\theta+r\sin^2\theta=r$。）由定理 1.1 得 $(R,\Theta)$ 的联合密度
-> 
-> $$
-> g(r,\theta)=f(r\cos\theta,r\sin\theta)\cdot r=\frac{1}{2\pi}\cdot r\cdot\exp\left(-\frac{r^2}{2}\right),\quad(r,\theta)\in D.
-> $$
-> 
-> 从中可以看出 $R$ 和 $\Theta$ **独立**（联合密度可分离变量为 $r$ 的函数乘 $\theta$ 的函数，且定义域是乘积形），分别有概率密度
-> 
-> $$
-> g_R(r)=r\exp\left(-\frac{r^2}{2}\right),\ r\ge 0;\qquad g_\Theta(\theta)=\frac{1}{2\pi}I_{[0,2\pi)}(\theta).
-> $$
-> 
-> 即 $R$ 是 Rayleigh 分布（脱靶量，呼应例 1.2），$\Theta\sim\mathcal{U}[0,2\pi)$。
+??? example "例题 1.8：极坐标变换——$(R,\\Theta)$ 的联合密度"
+    设 $X,Y$ 独立，$X,Y\sim\mathcal{N}(0,1)$，$(R,\Theta)$ 由极坐标变换
 
-> [!TIP] 方法：蕴含独立性的联合密度快速拆解（归一化）
-> 若联合密度 $g(u,v)=h_1(u)h_2(v)$ 在矩形（乘积型）区域上成立，则 $U,V$ 独立，且各自密度正比于 $h_1,h_2$——把每个因子各自归一化（乘常数使积分为 1）即得边缘密度，无需再积分求边缘。例 1.8、例 1.10 都用了这一招。
+    $$
+    \begin{cases}X=R\cos\Theta\\ Y=R\sin\Theta\end{cases}
+    $$
 
-> [!IMPORTANT] 定理 1.2（同分布经函数映射仍同分布）
-> 设 $n$ 维随机向量 $\boldsymbol{X}$ 和 $\boldsymbol{Y}$ 有相同的分布，$g:\mathbb{R}^n\to\mathbb{R}^m$ 是可测的，则 $g(\boldsymbol{X})$ 与 $g(\boldsymbol{Y})$ 有相同的分布。
-> 
-> **直觉**：分布只由"取值的概率规律"决定，对同分布的输入做同一个加工，输出的概率规律当然也一样。
+    决定，求 $(R,\Theta)$ 的联合密度。
 
-> [!EXAMPLE]- 例题 1.9：Box–Muller 正态随机数（不要求掌握，仅用于展示定理 1.2 的功能）
-> 设 $U,V$ 独立，$U,V\sim\mathcal{U}(0,1)$，定义
-> 
-> $$
-> \begin{cases}X=\sqrt{-2\ln U}\cos(2\pi V)\\ Y=\sqrt{-2\ln U}\sin(2\pi V)\end{cases}
-> $$
-> 
-> 则 $X,Y$ 独立，且服从 $\mathcal{N}(0,1)$。【用来产生正态随机变量】
-> 
-> **证明**：$R=\sqrt{-2\ln U}\sim$ Rayleigh 分布（注：补全验证——$\mathbb{P}(R\le r)=\mathbb{P}(U\ge e^{-r^2/2})=1-e^{-r^2/2}$，求导得密度 $re^{-r^2/2}$，正是 Rayleigh），$\Theta=2\pi V\sim\mathcal{U}[0,2\pi)$，且 $R$ 与 $\Theta$ 独立。由例 1.8，"Rayleigh × 独立均匀角度"经过 $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$ 映射后得到两个独立 $\mathcal{N}(0,1)$；由定理 1.2（同分布输入 → 同分布输出）易得结论成立。
+    **解**：$(X,Y)$ 有联合密度
 
-> [!EXAMPLE]- 例题 1.10：$U=X/Y$ 与 $V=X^2+Y^2$ 的联合密度
-> 设 $X,Y$ 独立，$X,Y\sim\mathcal{N}(0,1)$，求 $U=X/Y$ 和 $V=X^2+Y^2$ 的联合密度。
-> 
-> **解**（课件只给了结果，以下推导为补全）：取 $D=\{(u,v)\mid u\in\mathbb{R},v>0\}$。由 $x=uy$ 及 $x^2+y^2=v$ 得 $y^2(1+u^2)=v$，于是反解有**两个分支**（$y$ 取正负）：
-> 
-> $$
-> \Delta_{\pm}:\quad y_{\pm}=\pm\sqrt{\frac{v}{1+u^2}},\qquad x_{\pm}=u\,y_{\pm}.
-> $$
-> 
-> 计算分支 $\Delta_+$ 的 Jacobian（依据：对 $u,v$ 分别求偏导）：
-> 
-> $$
-> \frac{\partial y}{\partial u}=-\frac{u\sqrt{v}}{(1+u^2)^{3/2}},\quad \frac{\partial y}{\partial v}=\frac{1}{2\sqrt{v}\sqrt{1+u^2}},\quad \frac{\partial x}{\partial u}=y+u\frac{\partial y}{\partial u},\quad \frac{\partial x}{\partial v}=u\frac{\partial y}{\partial v},
-> $$
-> 
-> $$
-> \frac{\partial(x,y)}{\partial(u,v)}=\frac{\partial x}{\partial u}\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\frac{\partial y}{\partial u}=y\frac{\partial y}{\partial v}=\sqrt{\frac{v}{1+u^2}}\cdot\frac{1}{2\sqrt{v}\sqrt{1+u^2}}=\frac{1}{2(1+u^2)}.
-> $$
-> 
-> 分支 $\Delta_-$ 同理，Jacobian 绝对值也是 $\frac{1}{2(1+u^2)}$。而两个分支上 $x^2+y^2=v$ 都成立，故 $f(x_{\pm},y_{\pm})=\frac{1}{2\pi}e^{-v/2}$。由定理 1.1 把两支贡献相加：
-> 
-> $$
-> g(u,v)=2\cdot\frac{1}{2\pi}e^{-\frac{v}{2}}\cdot\frac{1}{2(1+u^2)}=\frac{1}{\pi(1+u^2)}\cdot\frac{1}{2}e^{-\frac{v}{2}},\quad v\ge 0,\ u\in\mathbb{R}.
-> $$
-> 
-> 即 $U,V$ **独立**（密度可分离），且 $U$ 服从 **Cauchy 分布**（密度 $\frac{1}{\pi(1+u^2)}$），$V$ 服从**指数分布** $\mathcal{E}(\frac{1}{2})$（也就是 $\chi^2_2$）。
-> 
-> **附带收获**：两个独立标准正态之商是 Cauchy 分布——这就是"曲线救国"求出 Cauchy 密度的经典办法。
+    $$
+    f(x,y)=\frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right).
+    $$
 
-> [!NOTE] 思考题（课件小结页）
-> 乘法 $Z=XY$、除法 $Z=X/Y$ 的特殊情形公式该如何做？（提示：增补变量法——补一个变量如 $W=X$ 凑成二维可逆变换，用定理 1.1 求联合密度后再积分掉 $W$；或仿照例 1.4 用 CDF+换元直接推。）
+    定义 $D=\{(r,\theta)\mid r>0,\ \theta\in[0,2\pi)\}$，则 $\mathbb{P}((R,\Theta)\in D)=1$。变换
+
+    $$
+    \Delta:\begin{cases}x=r\cos\theta\\ y=r\sin\theta\end{cases}
+    $$
+
+    建立了 $D$ 到 $D_1=\{(x,y)\mid(x,y)\neq 0\}$ 的可逆变换（单分支，$n=1$）。对 $(r,\theta)\in D$，利用
+
+    $$
+    \{R=r,\Theta=\theta\}=\{X=x,Y=y\},\qquad \frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{pmatrix}=r>0,
+    $$
+
+    （注：此步补全了 Jacobian 行列式的展开：$r\cos^2\theta+r\sin^2\theta=r$。）由定理 1.1 得 $(R,\Theta)$ 的联合密度
+
+    $$
+    g(r,\theta)=f(r\cos\theta,r\sin\theta)\cdot r=\frac{1}{2\pi}\cdot r\cdot\exp\left(-\frac{r^2}{2}\right),\quad(r,\theta)\in D.
+    $$
+
+    从中可以看出 $R$ 和 $\Theta$ **独立**（联合密度可分离变量为 $r$ 的函数乘 $\theta$ 的函数，且定义域是乘积形），分别有概率密度
+
+    $$
+    g_R(r)=r\exp\left(-\frac{r^2}{2}\right),\ r\ge 0;\qquad g_\Theta(\theta)=\frac{1}{2\pi}I_{[0,2\pi)}(\theta).
+    $$
+
+    即 $R$ 是 Rayleigh 分布（脱靶量，呼应例 1.2），$\Theta\sim\mathcal{U}[0,2\pi)$。
+
+!!! tip "方法：蕴含独立性的联合密度快速拆解（归一化）"
+    若联合密度 $g(u,v)=h_1(u)h_2(v)$ 在矩形（乘积型）区域上成立，则 $U,V$ 独立，且各自密度正比于 $h_1,h_2$——把每个因子各自归一化（乘常数使积分为 1）即得边缘密度，无需再积分求边缘。例 1.8、例 1.10 都用了这一招。
+
+!!! important "定理 1.2（同分布经函数映射仍同分布）"
+    设 $n$ 维随机向量 $\boldsymbol{X}$ 和 $\boldsymbol{Y}$ 有相同的分布，$g:\mathbb{R}^n\to\mathbb{R}^m$ 是可测的，则 $g(\boldsymbol{X})$ 与 $g(\boldsymbol{Y})$ 有相同的分布。
+
+    **直觉**：分布只由"取值的概率规律"决定，对同分布的输入做同一个加工，输出的概率规律当然也一样。
+
+??? example "例题 1.9：Box–Muller 正态随机数（不要求掌握，仅用于展示定理 1.2 的功能）"
+    设 $U,V$ 独立，$U,V\sim\mathcal{U}(0,1)$，定义
+
+    $$
+    \begin{cases}X=\sqrt{-2\ln U}\cos(2\pi V)\\ Y=\sqrt{-2\ln U}\sin(2\pi V)\end{cases}
+    $$
+
+    则 $X,Y$ 独立，且服从 $\mathcal{N}(0,1)$。【用来产生正态随机变量】
+
+    **证明**：$R=\sqrt{-2\ln U}\sim$ Rayleigh 分布（注：补全验证——$\mathbb{P}(R\le r)=\mathbb{P}(U\ge e^{-r^2/2})=1-e^{-r^2/2}$，求导得密度 $re^{-r^2/2}$，正是 Rayleigh），$\Theta=2\pi V\sim\mathcal{U}[0,2\pi)$，且 $R$ 与 $\Theta$ 独立。由例 1.8，"Rayleigh × 独立均匀角度"经过 $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$ 映射后得到两个独立 $\mathcal{N}(0,1)$；由定理 1.2（同分布输入 → 同分布输出）易得结论成立。
+
+??? example "例题 1.10：$U=X/Y$ 与 $V=X^2+Y^2$ 的联合密度"
+    设 $X,Y$ 独立，$X,Y\sim\mathcal{N}(0,1)$，求 $U=X/Y$ 和 $V=X^2+Y^2$ 的联合密度。
+
+    **解**（课件只给了结果，以下推导为补全）：取 $D=\{(u,v)\mid u\in\mathbb{R},v>0\}$。由 $x=uy$ 及 $x^2+y^2=v$ 得 $y^2(1+u^2)=v$，于是反解有**两个分支**（$y$ 取正负）：
+
+    $$
+    \Delta_{\pm}:\quad y_{\pm}=\pm\sqrt{\frac{v}{1+u^2}},\qquad x_{\pm}=u\,y_{\pm}.
+    $$
+
+    计算分支 $\Delta_+$ 的 Jacobian（依据：对 $u,v$ 分别求偏导）：
+
+    $$
+    \frac{\partial y}{\partial u}=-\frac{u\sqrt{v}}{(1+u^2)^{3/2}},\quad \frac{\partial y}{\partial v}=\frac{1}{2\sqrt{v}\sqrt{1+u^2}},\quad \frac{\partial x}{\partial u}=y+u\frac{\partial y}{\partial u},\quad \frac{\partial x}{\partial v}=u\frac{\partial y}{\partial v},
+    $$
+
+    $$
+    \frac{\partial(x,y)}{\partial(u,v)}=\frac{\partial x}{\partial u}\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\frac{\partial y}{\partial u}=y\frac{\partial y}{\partial v}=\sqrt{\frac{v}{1+u^2}}\cdot\frac{1}{2\sqrt{v}\sqrt{1+u^2}}=\frac{1}{2(1+u^2)}.
+    $$
+
+    分支 $\Delta_-$ 同理，Jacobian 绝对值也是 $\frac{1}{2(1+u^2)}$。而两个分支上 $x^2+y^2=v$ 都成立，故 $f(x_{\pm},y_{\pm})=\frac{1}{2\pi}e^{-v/2}$。由定理 1.1 把两支贡献相加：
+
+    $$
+    g(u,v)=2\cdot\frac{1}{2\pi}e^{-\frac{v}{2}}\cdot\frac{1}{2(1+u^2)}=\frac{1}{\pi(1+u^2)}\cdot\frac{1}{2}e^{-\frac{v}{2}},\quad v\ge 0,\ u\in\mathbb{R}.
+    $$
+
+    即 $U,V$ **独立**（密度可分离），且 $U$ 服从 **Cauchy 分布**（密度 $\frac{1}{\pi(1+u^2)}$），$V$ 服从**指数分布** $\mathcal{E}(\frac{1}{2})$（也就是 $\chi^2_2$）。
+
+    **附带收获**：两个独立标准正态之商是 Cauchy 分布——这就是"曲线救国"求出 Cauchy 密度的经典办法。
+
+!!! note "思考题（课件小结页）"
+    乘法 $Z=XY$、除法 $Z=X/Y$ 的特殊情形公式该如何做？（提示：增补变量法——补一个变量如 $W=X$ 凑成二维可逆变换，用定理 1.1 求联合密度后再积分掉 $W$；或仿照例 1.4 用 CDF+换元直接推。）
 
 ---
 
@@ -447,29 +447,29 @@ $$
 
 ### 3.1 定义
 
-> [!IMPORTANT] 定义 2.1（次序统计量）
-> 设 $X_1,X_2,\ldots,X_n$ 是概率空间 $(\Omega,\mathcal{F},\mathbb{P})$ 上的随机变量，对 $\omega\in\Omega$，将 $X_1(\omega),X_2(\omega),\ldots,X_n(\omega)$ 从小到大排列得到
-> 
-> $$
-> X_{(1)}(\omega)\le X_{(2)}(\omega)\le\cdots\le X_{(n)}(\omega),
-> $$
-> 
-> 称 $X_{(1)},X_{(2)},\ldots,X_{(n)}$ 为 $X_1,X_2,\ldots,X_n$ 的**次序统计量 (order statistics)**。
+!!! important "定义 2.1（次序统计量）"
+    设 $X_1,X_2,\ldots,X_n$ 是概率空间 $(\Omega,\mathcal{F},\mathbb{P})$ 上的随机变量，对 $\omega\in\Omega$，将 $X_1(\omega),X_2(\omega),\ldots,X_n(\omega)$ 从小到大排列得到
+
+    $$
+    X_{(1)}(\omega)\le X_{(2)}(\omega)\le\cdots\le X_{(n)}(\omega),
+    $$
+
+    称 $X_{(1)},X_{(2)},\ldots,X_{(n)}$ 为 $X_1,X_2,\ldots,X_n$ 的**次序统计量 (order statistics)**。
 
 **直觉**：对每个样本点 $\omega$ 都把这组数"现场排序"，$X_{(k)}$ 就是"第 $k$ 小"这个名次上的值；名次是固定的，占据名次的人随 $\omega$ 变化。特别地 $X_{(1)}=\min$，$X_{(n)}=\max$。
 
-> [!EXAMPLE]- 例题 2.1：三位百米运动员
-> 设某省有 3 位百米运动员，用 $X_i$ 表示第 $i$ 个运动员的成绩。设 $X_i$ 都是样本空间 $\Omega=\{\omega_1,\omega_2,\omega_3\}$ 上的随机变量，其中 $\omega_i=$ 第 $i$ 次训练的成绩（单位：秒）。记 $X_{(i)}$ 为第 $i$ 名次运动员的成绩。
-> 
-> **解**：
-> 
-> | 第几次训练 | $X_1$ | $X_2$ | $X_3$ | $X_{(1)}$ | $X_{(2)}$ | $X_{(3)}$ |
-> | --- | --- | --- | --- | --- | --- | --- |
-> | $\omega_1$ | 11.3 | 11.6 | 11.0 | 11.0 | 11.3 | 11.6 |
-> | $\omega_2$ | 11.0 | 11.5 | 11.8 | 11.0 | 11.5 | 11.8 |
-> | $\omega_3$ | 12.0 | 11.9 | 12.2 | 11.9 | 12.0 | 12.2 |
-> 
-> $X_{(1)},X_{(2)},X_{(3)}$ 即为 $X_1,X_2,X_3$ 的次序统计量。注意每行排序后"第 1 名"可能来自不同的 $X_i$。
+??? example "例题 2.1：三位百米运动员"
+    设某省有 3 位百米运动员，用 $X_i$ 表示第 $i$ 个运动员的成绩。设 $X_i$ 都是样本空间 $\Omega=\{\omega_1,\omega_2,\omega_3\}$ 上的随机变量，其中 $\omega_i=$ 第 $i$ 次训练的成绩（单位：秒）。记 $X_{(i)}$ 为第 $i$ 名次运动员的成绩。
+
+    **解**：
+
+    | 第几次训练 | $X_1$ | $X_2$ | $X_3$ | $X_{(1)}$ | $X_{(2)}$ | $X_{(3)}$ |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | $\omega_1$ | 11.3 | 11.6 | 11.0 | 11.0 | 11.3 | 11.6 |
+    | $\omega_2$ | 11.0 | 11.5 | 11.8 | 11.0 | 11.5 | 11.8 |
+    | $\omega_3$ | 12.0 | 11.9 | 12.2 | 11.9 | 12.0 | 12.2 |
+
+    $X_{(1)},X_{(2)},X_{(3)}$ 即为 $X_1,X_2,X_3$ 的次序统计量。注意每行排序后"第 1 名"可能来自不同的 $X_i$。
 
 ### 3.2 次序统计量的分布密度
 
@@ -483,21 +483,21 @@ $$
 | 性质 2.4 | 两个次序统计量的联合密度 | 见下 | 了解即可 |
 | 性质 2.5 | $(X_{(1)},\ldots,X_{(n)})$ 的联合分布函数连续 | 见附录 | 了解即可 |
 
-> [!IMPORTANT] 性质 2.1（联合密度）
-> $(X_{(1)},X_{(2)},\ldots,X_{(n)})$ 有联合密度
-> 
-> $$
-> g(x_1,\ldots,x_n)=\begin{cases}n!\displaystyle\prod_{i=1}^{n}f(x_i), & \text{if } x_1<\cdots<x_n,\\ 0, & \text{others}.\end{cases}
-> $$
+!!! important "性质 2.1（联合密度）"
+    $(X_{(1)},X_{(2)},\ldots,X_{(n)})$ 有联合密度
+
+    $$
+    g(x_1,\ldots,x_n)=\begin{cases}n!\displaystyle\prod_{i=1}^{n}f(x_i), & \text{if } x_1<\cdots<x_n,\\ 0, & \text{others}.\end{cases}
+    $$
 
 **证明思路（微元法）**：对 $x_1<\cdots<x_n$，事件"诸 $X_{(i)}$ 分别落在 $x_i$ 附近的小区间"等价于"$n$ 个原始变量以**某种排列**一一落入这些小区间"。排列共 $n!$ 种且互斥，每种的概率约为 $\prod_i f(x_i)dx_i$，故密度为 $n!\prod_i f(x_i)$。这就是为何比独立情形多了因子 $n!$。
 
-> [!IMPORTANT] 性质 2.3（有序区域积分引理）
-> 对于 $-\infty\le a<x_1<x_2<\cdots<x_k<b\le\infty$，有
-> 
-> $$
-> \int_{a<x_1<\cdots<x_k<b}f(x_1)\cdots f(x_k)\,dx_1\cdots dx_k=\frac{(F(b)-F(a))^k}{k!}.
-> $$
+!!! important "性质 2.3（有序区域积分引理）"
+    对于 $-\infty\le a<x_1<x_2<\cdots<x_k<b\le\infty$，有
+
+    $$
+    \int_{a<x_1<\cdots<x_k<b}f(x_1)\cdots f(x_k)\,dx_1\cdots dx_k=\frac{(F(b)-F(a))^k}{k!}.
+    $$
 
 **证明（归纳法）**：$k=1$ 时即 $\int_a^b f=F(b)-F(a)$，结论成立。假设结论对 $k-1$ 成立，对于 $k$，用 Fubini 定理先固定最外层的 $x_k$：
 
@@ -511,12 +511,12 @@ $$
 
 （注：最后一步补全依据——令 $G(x)=F(x)-F(a)$，则 $G'=f$，被积函数是 $\frac{G^{k-1}G'}{(k-1)!}$，原函数为 $\frac{G^k}{k!}$。）
 
-> [!IMPORTANT] 性质 2.2（$X_{(k)}$ 的边缘密度）
-> $X_{(k)}$ 有密度
-> 
-> $$
-> g_k(x_k)=n\binom{n-1}{k-1}[F(x_k)]^{k-1}[1-F(x_k)]^{n-k}f(x_k).
-> $$
+!!! important "性质 2.2（$X_{(k)}$ 的边缘密度）"
+    $X_{(k)}$ 有密度
+
+    $$
+    g_k(x_k)=n\binom{n-1}{k-1}[F(x_k)]^{k-1}[1-F(x_k)]^{n-k}f(x_k).
+    $$
 
 **证明（课件 Thinking 页）**：从性质 2.1 的联合密度出发，把除 $x_k$ 外的变量都积分掉。记 $c=x_k$：
 
@@ -542,68 +542,68 @@ $$
 - 最小值 $X_{(1)}$：$g_1(x)=n[1-F(x)]^{n-1}f(x)$，等价地 $\mathbb{P}(X_{(1)}>x)=[1-F(x)]^n$；
 - 最大值 $X_{(n)}$：$g_n(x)=n[F(x)]^{n-1}f(x)$，等价地 $\mathbb{P}(X_{(n)}\le x)=[F(x)]^n$。
 
-> [!IMPORTANT] 性质 2.4（两个次序统计量的联合密度）（了解即可）
-> 对 $k_1<k_2$，$(X_{(k_1)},X_{(k_2)})$ 有联合密度
-> 
-> $$
-> \begin{align}
-> g(x_{k_1},x_{k_2})&=\frac{n!}{(k_1-1)!\,(k_2-k_1-1)!\,(n-k_2)!}\\
-> &\quad\times[F(x_{k_1})]^{k_1-1}\,[F(x_{k_2})-F(x_{k_1})]^{k_2-k_1-1}\\
-> &\quad\times[1-F(x_{k_2})]^{n-k_2}\,f(x_{k_1})f(x_{k_2}),\qquad x_{k_1}<x_{k_2}.
-> \end{align}
-> $$
+!!! important "性质 2.4（两个次序统计量的联合密度）（了解即可）"
+    对 $k_1<k_2$，$(X_{(k_1)},X_{(k_2)})$ 有联合密度
+
+    $$
+    \begin{align}
+    g(x_{k_1},x_{k_2})&=\frac{n!}{(k_1-1)!\,(k_2-k_1-1)!\,(n-k_2)!}\\
+    &\quad\times[F(x_{k_1})]^{k_1-1}\,[F(x_{k_2})-F(x_{k_1})]^{k_2-k_1-1}\\
+    &\quad\times[1-F(x_{k_2})]^{n-k_2}\,f(x_{k_1})f(x_{k_2}),\qquad x_{k_1}<x_{k_2}.
+    \end{align}
+    $$
 
 **证明思路**：与性质 2.2 同法——从联合密度积分掉其余变量，按"小于 $x_{k_1}$ / 介于两者之间 / 大于 $x_{k_2}$"三块分别用性质 2.3，三块人数分别为 $k_1-1$、$k_2-k_1-1$、$n-k_2$，多项式系数即前面的阶乘比。
 
-> [!WARNING] 辨析：$X_{(k)}$ 与 $X_k$
-> - $X_1,\ldots,X_n$ i.i.d.，但 $X_{(1)},\ldots,X_{(n)}$ **既不独立也不同分布**（联合密度只在 $x_1<\cdots<x_n$ 上非零，天然耦合）；
-> - $X_{(k)}$ 的密度不是 $f$，而是被 $F^{k-1}(1-F)^{n-k}$ 加权扭曲后的 $f$；
-> - 不要把 $\mathbb{P}(X_{(n)}\le x)=[F(x)]^n$（最大值，全部 $\le x$）与 $\mathbb{P}(X_{(1)}>x)=[1-F(x)]^n$（最小值，全部 $>x$）混淆。
+!!! warning "辨析：$X_{(k)}$ 与 $X_k$"
+    - $X_1,\ldots,X_n$ i.i.d.，但 $X_{(1)},\ldots,X_{(n)}$ **既不独立也不同分布**（联合密度只在 $x_1<\cdots<x_n$ 上非零，天然耦合）；
+    - $X_{(k)}$ 的密度不是 $f$，而是被 $F^{k-1}(1-F)^{n-k}$ 加权扭曲后的 $f$；
+    - 不要把 $\mathbb{P}(X_{(n)}\le x)=[F(x)]^n$（最大值，全部 $\le x$）与 $\mathbb{P}(X_{(1)}>x)=[1-F(x)]^n$（最小值，全部 $>x$）混淆。
 
-> [!EXAMPLE]- 例题 2.2：教室灯泡——最小值的分布
-> 某教学楼原来每个教室有 4 只灯泡用于室内照明，新装修后每个教室有 24 只灯泡用于室内照明。装修后教室管理员总认为灯泡更容易坏了，试解释其中的原因。
-> 
-> **解**：设所有灯泡的使用寿命相互独立，且服从 $\mathcal{E}(\lambda)$。用 $X_i$ 表示第 $i$ 只灯泡的使用寿命，则装修前等待第一只灯泡烧坏的时间长度 $X$ 为
-> 
-> $$
-> X=\min\{X_1,X_2,X_3,X_4\},
-> $$
-> 
-> 装修后等待第一只灯泡烧坏的时间长度 $Y$ 为
-> 
-> $$
-> Y=\min\{X_1,X_2,\ldots,X_{24}\}.
-> $$
-> 
-> 利用性质 2.2（取 $k=1$）的结论分别得到 $X$ 和 $Y$ 的密度函数（注：此步补全代入过程——指数分布 $F(t)=1-e^{-\lambda t}$，$f(t)=\lambda e^{-\lambda t}$，故 $g_1(t)=n[1-F(t)]^{n-1}f(t)=n\lambda e^{-n\lambda t}$）：
-> 
-> $$
-> f_X(t)=4\lambda e^{-4\lambda t},\qquad f_Y(t)=24\lambda e^{-24\lambda t},\qquad t>0,
-> $$
-> 
-> 即 $X\sim\mathcal{E}(4\lambda)$，$Y\sim\mathcal{E}(24\lambda)$。于是有 $\mathbb{P}(X>t)=e^{-4\lambda t}$ 和 $\mathbb{P}(Y>t)=e^{-24\lambda t}$。
-> 
-> 当 $\lambda=1/6000$（小时）时（比如 Philips 牌 5W LED 球泡），
-> 
-> $$
-> \mathbb{P}(X>400)=0.7659,\quad\mathbb{P}(X>200)=0.8752;\qquad\mathbb{P}(Y>400)=0.2019,\quad\mathbb{P}(Y>200)=0.4493.
-> $$
-> 
-> 从中可以看到 $Y$ 要比 $X$ **随机地小很多**——灯泡本身没变，只是"24 个里最早坏的那个"自然比"4 个里最早坏的那个"来得早。
+??? example "例题 2.2：教室灯泡——最小值的分布"
+    某教学楼原来每个教室有 4 只灯泡用于室内照明，新装修后每个教室有 24 只灯泡用于室内照明。装修后教室管理员总认为灯泡更容易坏了，试解释其中的原因。
 
-> [!NOTE] 备注
-> 顺带得到一个常用结论：$n$ 个独立 $\mathcal{E}(\lambda)$ 的最小值服从 $\mathcal{E}(n\lambda)$。
+    **解**：设所有灯泡的使用寿命相互独立，且服从 $\mathcal{E}(\lambda)$。用 $X_i$ 表示第 $i$ 只灯泡的使用寿命，则装修前等待第一只灯泡烧坏的时间长度 $X$ 为
+
+    $$
+    X=\min\{X_1,X_2,X_3,X_4\},
+    $$
+
+    装修后等待第一只灯泡烧坏的时间长度 $Y$ 为
+
+    $$
+    Y=\min\{X_1,X_2,\ldots,X_{24}\}.
+    $$
+
+    利用性质 2.2（取 $k=1$）的结论分别得到 $X$ 和 $Y$ 的密度函数（注：此步补全代入过程——指数分布 $F(t)=1-e^{-\lambda t}$，$f(t)=\lambda e^{-\lambda t}$，故 $g_1(t)=n[1-F(t)]^{n-1}f(t)=n\lambda e^{-n\lambda t}$）：
+
+    $$
+    f_X(t)=4\lambda e^{-4\lambda t},\qquad f_Y(t)=24\lambda e^{-24\lambda t},\qquad t>0,
+    $$
+
+    即 $X\sim\mathcal{E}(4\lambda)$，$Y\sim\mathcal{E}(24\lambda)$。于是有 $\mathbb{P}(X>t)=e^{-4\lambda t}$ 和 $\mathbb{P}(Y>t)=e^{-24\lambda t}$。
+
+    当 $\lambda=1/6000$（小时）时（比如 Philips 牌 5W LED 球泡），
+
+    $$
+    \mathbb{P}(X>400)=0.7659,\quad\mathbb{P}(X>200)=0.8752;\qquad\mathbb{P}(Y>400)=0.2019,\quad\mathbb{P}(Y>200)=0.4493.
+    $$
+
+    从中可以看到 $Y$ 要比 $X$ **随机地小很多**——灯泡本身没变，只是"24 个里最早坏的那个"自然比"4 个里最早坏的那个"来得早。
+
+!!! note "备注"
+    顺带得到一个常用结论：$n$ 个独立 $\mathcal{E}(\lambda)$ 的最小值服从 $\mathcal{E}(n\lambda)$。
 
 ### 3.3 Beta 分布
 
-> [!IMPORTANT] 定义（Beta 分布 $\text{Beta}(\alpha,\beta)$）
-> 设 $\alpha,\beta$ 是正常数，如果 $X$ 的密度是
-> 
-> $$
-> f(x)=\frac{1}{B(\alpha,\beta)}x^{\alpha-1}(1-x)^{\beta-1},\quad 0<x<1,
-> $$
-> 
-> 其中 $B(\alpha,\beta)=\dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}$，则称 $X$ 服从参数为 $(\alpha,\beta)$ 的 Beta 分布，记作 $X\sim\text{Beta}(\alpha,\beta)$。
+!!! important "定义（Beta 分布 $\\text{Beta}(\\alpha,\\beta)$）"
+    设 $\alpha,\beta$ 是正常数，如果 $X$ 的密度是
+
+    $$
+    f(x)=\frac{1}{B(\alpha,\beta)}x^{\alpha-1}(1-x)^{\beta-1},\quad 0<x<1,
+    $$
+
+    其中 $B(\alpha,\beta)=\dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}$，则称 $X$ 服从参数为 $(\alpha,\beta)$ 的 Beta 分布，记作 $X\sim\text{Beta}(\alpha,\beta)$。
 
 **直觉**：Beta 分布是"取值限制在 $(0,1)$ 上的万能形状分布"，常用来描述一个**概率/比例**本身的不确定性。
 
@@ -613,9 +613,9 @@ $$
 - 当 $\alpha=\beta=1/2$ 时，密度函数呈上 U 型（两端高中间低）；
 - 当 $\alpha=\beta=2$ 时，密度函数呈下 U 型（中间高两端低）。
 
-> [!NOTE] 备注：Beta 分布的两个身份
-> 1. **贝叶斯统计中的先验分布**：它是二项分布的**共轭分布**。若 $X\mid p\sim\text{Binomial}(n,p)$，参数 $p$ 的先验取 $\text{Beta}(\alpha,\beta)$，观测 $X$ 后得到后验 $p\mid X\sim\text{Beta}(\alpha+X,\beta+n-X)$（直观解释：$\alpha,\beta$ 像"虚拟的成功/失败次数"；学习条件分布后将可以证明）。
-> 2. **均匀分布的次序统计量**：Beta 分布可看作是均匀分布 $\mathcal{U}(0,1)$ 的次序统计量。（注：此步补全对应关系——设 $U_1,\ldots,U_n$ i.i.d. $\sim\mathcal{U}(0,1)$，则 $F(x)=x$，$f(x)=1$，由性质 2.2，$U_{(k)}$ 的密度为 $n\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}$，恰为 $\text{Beta}(k,\ n-k+1)$。）
+!!! note "备注：Beta 分布的两个身份"
+    1. **贝叶斯统计中的先验分布**：它是二项分布的**共轭分布**。若 $X\mid p\sim\text{Binomial}(n,p)$，参数 $p$ 的先验取 $\text{Beta}(\alpha,\beta)$，观测 $X$ 后得到后验 $p\mid X\sim\text{Beta}(\alpha+X,\beta+n-X)$（直观解释：$\alpha,\beta$ 像"虚拟的成功/失败次数"；学习条件分布后将可以证明）。
+    2. **均匀分布的次序统计量**：Beta 分布可看作是均匀分布 $\mathcal{U}(0,1)$ 的次序统计量。（注：此步补全对应关系——设 $U_1,\ldots,U_n$ i.i.d. $\sim\mathcal{U}(0,1)$，则 $F(x)=x$，$f(x)=1$，由性质 2.2，$U_{(k)}$ 的密度为 $n\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}$，恰为 $\text{Beta}(k,\ n-k+1)$。）
 
 ---
 
@@ -625,51 +625,51 @@ $$
 
 ### 4.1 定义
 
-> [!IMPORTANT] 直观定义（随机变量的 p 分位数, p-quantile）
-> 对 $p\in(0,1)$，如果
-> 
-> $$
-> \mathbb{P}(X\le x)\ge p,\qquad\mathbb{P}(X\ge x)\ge 1-p,
-> $$
-> 
-> 称 $x$ 为 $X$ 的 **p-分位数**。
+!!! important "直观定义（随机变量的 p 分位数, p-quantile）"
+    对 $p\in(0,1)$，如果
+
+    $$
+    \mathbb{P}(X\le x)\ge p,\qquad\mathbb{P}(X\ge x)\ge 1-p,
+    $$
+
+    称 $x$ 为 $X$ 的 **p-分位数**。
 
 **直觉**：$x$ 把分布"按概率 $p:(1-p)$ 切开"——左边至少占 $p$，右边至少占 $1-p$。**上述定义方式所确定的 p-分位数不一定唯一**（如 CDF 有平台段时，一整段都满足）。
 
-> [!IMPORTANT] 正式定义（满足唯一性）
-> 对 $p\in(0,1)$，定义
-> 
-> $$
-> F^{-1}(p)=\inf\{x\mid F(x)\ge p\}.
-> $$
-> 
-> 称 $F^{-1}(p)$ 为 $F$ 的或者 $X$ 的 p 分位数，通常用 $\xi_p$ 表示。特别地，称 $\xi_{\frac{1}{2}}$ 为 $F$ 或 $X$ 的**中位数**。
+!!! important "正式定义（满足唯一性）"
+    对 $p\in(0,1)$，定义
+
+    $$
+    F^{-1}(p)=\inf\{x\mid F(x)\ge p\}.
+    $$
+
+    称 $F^{-1}(p)$ 为 $F$ 的或者 $X$ 的 p 分位数，通常用 $\xi_p$ 表示。特别地，称 $\xi_{\frac{1}{2}}$ 为 $F$ 或 $X$ 的**中位数**。
 
 **直觉**：在所有"CDF 已经爬到 $p$ 以上"的位置里取最左边那个，强行选出唯一代表。$F^{-1}$ 称为**广义反函数/分位数函数**——即使 $F$ 不严格单调、不连续，它也总有定义。
 
-> [!NOTE] 备注：其它等价定义
-> 对 $p\in(0,1)$，
-> 
-> $$
-> F^{-1}(p)=\sup\{x\mid F(x)<p\}.
-> $$
-> 
-> （从右逼近平台/跳跃点，与 $\inf$ 定义给出同一个值。）
+!!! note "备注：其它等价定义"
+    对 $p\in(0,1)$，
 
-> [!EXAMPLE]- 例题：$\mathcal{N}(0,1)$ 的分位数（查表 $p\mapsto x=F^{-1}(p)$）
-> **解**：标准正态 CDF 连续且严格递增，$F^{-1}$ 就是普通反函数。常用值：
-> 
-> | $p$（area from $-\infty$ to $x$） | $x=F^{-1}(p)$ |
-> | --- | --- |
-> | 0.999 | 3.090232 |
-> | 0.998 | 2.878162 |
-> | 0.995 | 2.575829 |
-> | 0.99 | 2.326348 |
-> | 0.98 | 2.053749 |
-> | 0.95 | 1.644854 |
-> | 0.90 | 1.281552 |
-> | 0.80 | 0.841621 |
-> | 0.50 | 0.000000 |
+    $$
+    F^{-1}(p)=\sup\{x\mid F(x)<p\}.
+    $$
+
+    （从右逼近平台/跳跃点，与 $\inf$ 定义给出同一个值。）
+
+??? example "例题：$\\mathcal{N}(0,1)$ 的分位数（查表 $p\\mapsto x=F^{-1}(p)$）"
+    **解**：标准正态 CDF 连续且严格递增，$F^{-1}$ 就是普通反函数。常用值：
+
+    | $p$（area from $-\infty$ to $x$） | $x=F^{-1}(p)$ |
+    | --- | --- |
+    | 0.999 | 3.090232 |
+    | 0.998 | 2.878162 |
+    | 0.995 | 2.575829 |
+    | 0.99 | 2.326348 |
+    | 0.98 | 2.053749 |
+    | 0.95 | 1.644854 |
+    | 0.90 | 1.281552 |
+    | 0.80 | 0.841621 |
+    | 0.50 | 0.000000 |
 
 ### 4.2 常见应用简介
 
@@ -678,28 +678,28 @@ $$
 
 ### 4.3 p 分位数的性质
 
-> [!IMPORTANT] p 分位数的性质（设 $F^{-1}(p)=\inf\{x\mid F(x)\ge p\}$）
-> 
-> | 编号 | 性质 | 标注 |
-> | --- | --- | --- |
-> | 1 | $F^{-1}(p)$ 单调非降 | 常用 |
-> | 2 | $F^{-1}(F(x))\le x$，$\forall x\in\mathbb{R}$ | 常用 |
-> | 3 | $F\big(F^{-1}(p)\big)\ge p$，$\forall p\in(0,1)$ | 常用 |
-> | 4 | $F^{-1}(p)\le t\Leftrightarrow p\le F(t)$ | 常用（生成随机数的关键） |
-> | 5 | $F^{-1}(p)$ 是左连续的 | 了解即可 |
-> | 6 | 如果 $F$ 是连续的，则 $F\big(F^{-1}(p)\big)=p$，$\forall p\in(0,1)$ | 常用 |
-> 
-> 性质的证明依赖于 CDF 的性质（单调非降、右连续），详见附录（第六部分）。
+!!! important "p 分位数的性质（设 $F^{-1}(p)=\\inf\\{x\\mid F(x)\\ge p\\}$）"
 
-> [!WARNING] 辨析：$F^{-1}$ 不是普通的反函数
-> - 一般只有不等式：$F^{-1}(F(x))\le x$（$F$ 在平台段上"压缩信息"，反推回去只能到平台左端）与 $F(F^{-1}(p))\ge p$（$F$ 有跳跃时会"跳过" $p$）；
-> - 仅当 $F$ 连续时才有 $F(F^{-1}(p))=p$（性质 6）；仅当 $F$ 严格递增时才有 $F^{-1}(F(x))=x$；
-> - 最常用的桥梁是性质 4 的等价关系 $F^{-1}(p)\le t\Leftrightarrow p\le F(t)$，它无条件成立，很多证明（如定理 3.1）靠它"搬运"不等号。
+    | 编号 | 性质 | 标注 |
+    | --- | --- | --- |
+    | 1 | $F^{-1}(p)$ 单调非降 | 常用 |
+    | 2 | $F^{-1}(F(x))\le x$，$\forall x\in\mathbb{R}$ | 常用 |
+    | 3 | $F\big(F^{-1}(p)\big)\ge p$，$\forall p\in(0,1)$ | 常用 |
+    | 4 | $F^{-1}(p)\le t\Leftrightarrow p\le F(t)$ | 常用（生成随机数的关键） |
+    | 5 | $F^{-1}(p)$ 是左连续的 | 了解即可 |
+    | 6 | 如果 $F$ 是连续的，则 $F\big(F^{-1}(p)\big)=p$，$\forall p\in(0,1)$ | 常用 |
+
+    性质的证明依赖于 CDF 的性质（单调非降、右连续），详见附录（第六部分）。
+
+!!! warning "辨析：$F^{-1}$ 不是普通的反函数"
+    - 一般只有不等式：$F^{-1}(F(x))\le x$（$F$ 在平台段上"压缩信息"，反推回去只能到平台左端）与 $F(F^{-1}(p))\ge p$（$F$ 有跳跃时会"跳过" $p$）；
+    - 仅当 $F$ 连续时才有 $F(F^{-1}(p))=p$（性质 6）；仅当 $F$ 严格递增时才有 $F^{-1}(F(x))=x$；
+    - 最常用的桥梁是性质 4 的等价关系 $F^{-1}(p)\le t\Leftrightarrow p\le F(t)$，它无条件成立，很多证明（如定理 3.1）靠它"搬运"不等号。
 
 ### 4.4 随机变量的生成
 
-> [!IMPORTANT] 定理 3.1（产生服从分布函数 $F(x)$ 的随机变量）
-> 设 $X\sim\mathcal{U}(0,1)$，$F(x)$ 是连续分布函数，则 $Y=F^{-1}(X)\sim F$。
+!!! important "定理 3.1（产生服从分布函数 $F(x)$ 的随机变量）"
+    设 $X\sim\mathcal{U}(0,1)$，$F(x)$ 是连续分布函数，则 $Y=F^{-1}(X)\sim F$。
 
 **证明**：显然（利用性质 4：$F^{-1}(X)\le y\Leftrightarrow X\le F(y)$，以及 $X\sim\mathcal{U}(0,1)$ 时 $\mathbb{P}(X\le u)=u$）
 
@@ -711,44 +711,44 @@ $$
 
 **直觉**：均匀随机数 $U$ 落在 $[0,p]$ 的概率恰好是 $p$，把它通过 $F^{-1}$ "搬"到 $x$ 轴上，落在 $(-\infty,x]$ 的概率就恰好是 $F(x)$——这就是**逆变换采样法 (inverse transform sampling)**。
 
-> [!EXAMPLE]- 例题：直观理解随机变量的生成——两点分布 $B(0.8)$
-> **解**：目标：生成 $\mathbb{P}(X=1)=0.8$，$\mathbb{P}(X=0)=0.2$ 的随机数。流程：
-> 
-> $$
-> B(0.8)\ \to\ F(x)\ \to\ F^{-1}(x)\ \to\ F^{-1}(U)\ \to\ F^{-1}(u_1),F^{-1}(u_2),\ldots
-> $$
-> 
-> 这里 $F(x)$ 在 $0$ 处跳到 $0.2$、在 $1$ 处跳到 $1$，故（注：此步补全分位数函数的显式形式）
-> 
-> $$
-> F^{-1}(u)=\begin{cases}0, & 0<u\le 0.2,\\ 1, & 0.2<u<1.\end{cases}
-> $$
-> 
-> e.g. $F^{-1}(0.12)=0$，$F^{-1}(0.91)=1$，……多次 i.i.d. 实现后，0 与 1 的频数比例约为 $0.2:0.8$（课件直方图所示）。可见**离散分布也能用 $F^{-1}(U)$ 生成**（定理 3.1 的"连续"假设是为了证明 $Y$ 的 CDF 恰为 $F$；对离散情形按上式分段定义同样可行）。
+??? example "例题：直观理解随机变量的生成——两点分布 $B(0.8)$"
+    **解**：目标：生成 $\mathbb{P}(X=1)=0.8$，$\mathbb{P}(X=0)=0.2$ 的随机数。流程：
 
-> [!EXAMPLE]- 例题 3.1：用均匀随机数生成 $\mathcal{E}(\lambda)$、Cauchy、$\mathcal{N}(0,1)$
-> 设易生成服从均匀分布的随机变量，如何生成服从下列分布函数的随机变量：(1) $\mathcal{E}(\lambda)$，(2) Cauchy 分布，(3) $\mathcal{N}(0,1)$。
-> 
-> **解**：设 $U,V\sim\mathcal{U}(0,1)$。
-> 
-> (1) $X=-\lambda^{-1}\log(1-U)$。
-> 
-> （注：此步补全推导——$\mathcal{E}(\lambda)$ 的 CDF 为 $F(x)=1-e^{-\lambda x}$，$x>0$。解 $F(x)=u$：$e^{-\lambda x}=1-u\Rightarrow x=-\lambda^{-1}\log(1-u)$，即 $F^{-1}(u)=-\lambda^{-1}\log(1-u)$，套用定理 3.1。课件演示了 R 代码 `u = runif(1); x = -log(1-u)/lambda` 及生成 Exp(3.5) 直方图。）
-> 
-> (2) $Z=X/Y$，其中 $X,Y$ 是独立的且服从 $\mathcal{N}(0,1)$。
-> 
-> （由例 1.10，两独立标准正态之商服从 Cauchy 分布；而 $X,Y$ 可由 (3) 生成。这是"殊途同归/曲线救国"：不用 Cauchy 的 $F^{-1}(u)=\tan(\pi(u-\frac{1}{2}))$ 也能生成。）
-> 
-> (3) 令 $\theta=2\pi U$，$R=\sqrt{-2\log V}$，则 $X=R\cos\theta$ 和 $Y=R\sin\theta$ 独立，都服从 $\mathcal{N}(0,1)$。
-> 
-> 【这里巧妙使用了坐标变换（Box–Muller，见例 1.8、例 1.9），具体推导**不要求掌握**。背景：$\mathcal{N}(0,1)$ 的 CDF 没有初等闭式反函数，直接用定理 3.1 不便，于是借助极坐标"曲线救国"。】
+    $$
+    B(0.8)\ \to\ F(x)\ \to\ F^{-1}(x)\ \to\ F^{-1}(U)\ \to\ F^{-1}(u_1),F^{-1}(u_2),\ldots
+    $$
 
-> [!NOTE] 总结：随机变量的 p 分位数（课件要求）
-> - **掌握**定义（直观定义；满足唯一性的正式定义）。
-> - **能够应用**：
->   - 统计推断——确定取值范围：给定分布和 $p$ 值下，能计算对应的 p-分位数；
->   - 统计计算——生成随机数：掌握理论，例如 $F^{-1}(U)\sim F(x)$；了解如何模拟生成随机数。
-> - **建议**：连续型随机变量一定掌握（本质就是 CDF 的反函数）；例题中正态分布、Cauchy 分布的生成属于较复杂情形，不做硬性要求；离散型随机变量根据自己情况酌情掌握。
+    这里 $F(x)$ 在 $0$ 处跳到 $0.2$、在 $1$ 处跳到 $1$，故（注：此步补全分位数函数的显式形式）
+
+    $$
+    F^{-1}(u)=\begin{cases}0, & 0<u\le 0.2,\\ 1, & 0.2<u<1.\end{cases}
+    $$
+
+    e.g. $F^{-1}(0.12)=0$，$F^{-1}(0.91)=1$，……多次 i.i.d. 实现后，0 与 1 的频数比例约为 $0.2:0.8$（课件直方图所示）。可见**离散分布也能用 $F^{-1}(U)$ 生成**（定理 3.1 的"连续"假设是为了证明 $Y$ 的 CDF 恰为 $F$；对离散情形按上式分段定义同样可行）。
+
+??? example "例题 3.1：用均匀随机数生成 $\\mathcal{E}(\\lambda)$、Cauchy、$\\mathcal{N}(0,1)$"
+    设易生成服从均匀分布的随机变量，如何生成服从下列分布函数的随机变量：(1) $\mathcal{E}(\lambda)$，(2) Cauchy 分布，(3) $\mathcal{N}(0,1)$。
+
+    **解**：设 $U,V\sim\mathcal{U}(0,1)$。
+
+    (1) $X=-\lambda^{-1}\log(1-U)$。
+
+    （注：此步补全推导——$\mathcal{E}(\lambda)$ 的 CDF 为 $F(x)=1-e^{-\lambda x}$，$x>0$。解 $F(x)=u$：$e^{-\lambda x}=1-u\Rightarrow x=-\lambda^{-1}\log(1-u)$，即 $F^{-1}(u)=-\lambda^{-1}\log(1-u)$，套用定理 3.1。课件演示了 R 代码 `u = runif(1); x = -log(1-u)/lambda` 及生成 Exp(3.5) 直方图。）
+
+    (2) $Z=X/Y$，其中 $X,Y$ 是独立的且服从 $\mathcal{N}(0,1)$。
+
+    （由例 1.10，两独立标准正态之商服从 Cauchy 分布；而 $X,Y$ 可由 (3) 生成。这是"殊途同归/曲线救国"：不用 Cauchy 的 $F^{-1}(u)=\tan(\pi(u-\frac{1}{2}))$ 也能生成。）
+
+    (3) 令 $\theta=2\pi U$，$R=\sqrt{-2\log V}$，则 $X=R\cos\theta$ 和 $Y=R\sin\theta$ 独立，都服从 $\mathcal{N}(0,1)$。
+
+    【这里巧妙使用了坐标变换（Box–Muller，见例 1.8、例 1.9），具体推导**不要求掌握**。背景：$\mathcal{N}(0,1)$ 的 CDF 没有初等闭式反函数，直接用定理 3.1 不便，于是借助极坐标"曲线救国"。】
+
+!!! note "总结：随机变量的 p 分位数（课件要求）"
+    - **掌握**定义（直观定义；满足唯一性的正式定义）。
+    - **能够应用**：
+      - 统计推断——确定取值范围：给定分布和 $p$ 值下，能计算对应的 p-分位数；
+      - 统计计算——生成随机数：掌握理论，例如 $F^{-1}(U)\sim F(x)$；了解如何模拟生成随机数。
+    - **建议**：连续型随机变量一定掌握（本质就是 CDF 的反函数）；例题中正态分布、Cauchy 分布的生成属于较复杂情形，不做硬性要求；离散型随机变量根据自己情况酌情掌握。
 
 ---
 
@@ -782,8 +782,8 @@ $$
 
 ### 6.1 性质 2.5 及证明
 
-> [!IMPORTANT] 性质 2.5
-> $(X_{(1)},X_{(2)},\ldots,X_{(n)})$ 的联合分布 $F_n(x_1,x_2,\ldots,x_n)$ 是连续函数。
+!!! important "性质 2.5"
+    $(X_{(1)},X_{(2)},\ldots,X_{(n)})$ 的联合分布 $F_n(x_1,x_2,\ldots,x_n)$ 是连续函数。
 
 **证明**：只须证明每个 $X_{(k)}$ 的分布函数连续，即单点概率为零。利用 $\mathbb{P}(X_1=x)=0$（$X_1$ 连续型），得
 
@@ -827,14 +827,14 @@ $$
 F\big(F^{-1}(p)\big)=F(a)=\lim_{n\to\infty}F(a+n^{-1})\ge p.
 $$
 
-> [!NOTE] 注
-> 上述证明中，$a=F^{-1}(p)\in\{t:F(t)\ge p\}$，因此有
-> 
-> $$
-> \{t:F(t)\ge p\}=[a,\infty)=[F^{-1}(p),\infty),
-> $$
-> 
-> 故 $F^{-1}(p)=\inf\{t:F(t)\ge p\}=\min\{t:F(t)\ge p\}$（下确界可以取到）。
+!!! note "注"
+    上述证明中，$a=F^{-1}(p)\in\{t:F(t)\ge p\}$，因此有
+
+    $$
+    \{t:F(t)\ge p\}=[a,\infty)=[F^{-1}(p),\infty),
+    $$
+
+    故 $F^{-1}(p)=\inf\{t:F(t)\ge p\}=\min\{t:F(t)\ge p\}$（下确界可以取到）。
 
 **性质 4：$F^{-1}(p)\le t\Leftrightarrow p\le F(t)$。**
 
@@ -885,7 +885,8 @@ $$
 ---
 
 
-> [!ABSTRACT] 补充笔记：p 分位数（p-quantile）
+!!! abstract "补充笔记：p 分位数（p-quantile）"
+    
 
 ---
 
@@ -893,11 +894,11 @@ $$
 
 ### 1.1 直观定义（非正式）
 
-> [!INFO] 定义（直观版）
-> 
-> 设 X 是概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 上的随机变量，$F(x)$ 是其分布函数。
-> 
-> 对 $p \in (0, 1)$，如果实数 x 满足： $$\mathbb{P}(X \leq x) \geq p \quad \text{且} \quad \mathbb{P}(X \geq x) \geq 1-p$$ 则称 x 为 X 的 **p 分位数（p-quantile）**。
+!!! info "定义（直观版）"
+
+    设 X 是概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 上的随机变量，$F(x)$ 是其分布函数。
+
+    对 $p \in (0, 1)$，如果实数 x 满足： $$\mathbb{P}(X \leq x) \geq p \quad \text{且} \quad \mathbb{P}(X \geq x) \geq 1-p$$ 则称 x 为 X 的 **p 分位数（p-quantile）**。
 
 **解读这个定义**：
 
@@ -931,11 +932,11 @@ $$
 
 由于不唯一性在某些应用场合（特别是统计计算，如模拟）很麻烦，我们需要一个能给出唯一答案的定义。
 
-> [!INFO] 定义（正式版）
-> 
-> 对 $p \in (0, 1)$，定义： $$F^{-1}(p) = \inf{x \mid F(x) \geq p}$$ 称 $F^{-1}(p)$ 为 F 或 X 的 **p 分位数**，通常用 $\xi_p$ 表示。
-> 
-> 特别地，称 $\xi_{1/2}$（即 $p = 0.5$ 时的分位数）为 F 或 X 的**中位数（median）**。
+!!! info "定义（正式版）"
+
+    对 $p \in (0, 1)$，定义： $$F^{-1}(p) = \inf{x \mid F(x) \geq p}$$ 称 $F^{-1}(p)$ 为 F 或 X 的 **p 分位数**，通常用 $\xi_p$ 表示。
+
+    特别地，称 $\xi_{1/2}$（即 $p = 0.5$ 时的分位数）为 F 或 X 的**中位数（median）**。
 
 **解读这个定义**：
 
@@ -1084,13 +1085,13 @@ $$F^{-1}(p) = \sup{x \mid F(x) < p}$$
 
 ### 5.1 核心定理
 
-> [!NOTE] 定理 3.1（概率积分变换的逆）
-> 
-> 设 $X \sim \mathcal{U}(0,1)$（X 服从 [0,1] 上的均匀分布），F(x) 是某个**连续**分布函数，则：
-> 
-> $$Y = F^{-1}(X) \sim F$$
-> 
-> 即 Y 服从分布函数为 F 的分布。
+!!! note "定理 3.1（概率积分变换的逆）"
+
+    设 $X \sim \mathcal{U}(0,1)$（X 服从 [0,1] 上的均匀分布），F(x) 是某个**连续**分布函数，则：
+
+    $$Y = F^{-1}(X) \sim F$$
+
+    即 Y 服从分布函数为 F 的分布。
 
 **证明**（很简洁，建议理解）：
 

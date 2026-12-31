@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stat Hub · 本地笔记可视化管理台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1219;
+      --bg-panel: #161b26;
+      --bg-elev: #1e2536;
+      --bg-hover: #252e42;
+      --border: #2a3349;
+      --text: #e6eaf2;
+      --text-dim: #929eb8;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-hover: #818cf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+      --radius: 10px;
+      --mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text); font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    /* Layout */
+    .app { display: flex; flex-direction: column; height: 100vh; }
+
+    .topbar {
+      height: 56px; padding: 0 18px; background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .brand-sub { color: var(--text-dim); font-weight: 400; font-size: 12px; margin-left: 4px; }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-dim);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); }
+    .dot.green { background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,0.6); }
+    .dot.amber { background: var(--amber); }
+
+    button, .btn {
+      font-family: inherit; font-size: 13px; cursor: pointer;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--text);
+      padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease; text-decoration: none;
+    }
+    button:hover, .btn:hover { background: var(--bg-hover); border-color: #3b4868; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-success { background: #16a34a; border-color: #16a34a; color: #fff; font-weight: 600; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+    .btn-danger:hover { background: rgba(239,68,68,0.18); }
+    .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+
+    .workspace { display: flex; flex: 1; min-height: 0; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 310px; min-width: 260px; background: var(--bg-panel);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border); padding: 6px; gap: 4px;
+    }
+    .stab {
+      padding: 7px 6px; text-align: center; border-radius: 7px; font-size: 12px;
+      color: var(--text-dim); cursor: pointer; border: none; background: transparent;
+      justify-content: center;
+    }
+    .stab.active { background: var(--accent-soft); color: #c7d2fe; font-weight: 600; }
+
+    .sidebar-body { flex: 1; overflow-y: auto; padding: 10px; }
+
+    .search-box {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 13px; margin-bottom: 10px; outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .tree-actions { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tree-actions button { flex: 1; justify-content: center; font-size: 12px; padding: 6px; }
+
+    .course-block { margin-bottom: 8px; }
+    .course-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 8px; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 13px; color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.08);
+    }
+    .course-header:hover { background: rgba(99, 102, 241, 0.16); }
+
+    .group-header {
+      padding: 5px 8px 3px 14px; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-dim); font-weight: 600; margin-top: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 8px 6px 18px; border-radius: 7px; cursor: pointer;
+      color: var(--text); font-size: 13px; margin: 1px 0;
+    }
+    .nav-item:hover { background: var(--bg-hover); }
+    .nav-item.active { background: var(--accent-soft); color: #fff; font-weight: 600; }
+    .nav-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .nav-item-ops { display: none; gap: 2px; flex-shrink: 0; }
+    .nav-item:hover .nav-item-ops { display: flex; }
+    .icon-btn {
+      padding: 2px 5px; font-size: 11px; border: none; background: transparent; color: var(--text-dim);
+      border-radius: 4px;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    /* Main Editor Area */
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+
+    .editor-toolbar {
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg-panel);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .doc-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .doc-path {
+      font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 420px;
+    }
+    .unsaved-badge {
+      font-size: 11px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18); color: #fcd34d; display: none;
+    }
+    .unsaved-badge.show { display: inline-block; }
+
+    .editor-panes { flex: 1; display: flex; min-height: 0; }
+    .pane-editor { flex: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border); min-width: 0; }
+    .pane-preview { flex: 1; overflow-y: auto; padding: 24px 32px; min-width: 0; background: #121620; }
+
+    .editor-panes.mode-edit .pane-preview { display: none; }
+    .editor-panes.mode-edit .pane-editor { border-right: none; }
+    .editor-panes.mode-preview .pane-editor { display: none; }
+
+    textarea#mdEditor {
+      flex: 1; width: 100%; border: none; outline: none; resize: none;
+      background: #0d1017; color: #e2e8f0; padding: 18px 20px;
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.7;
+      tab-size: 2;
+    }
+
+    /* Preview typography */
+    .preview-body { max-width: 860px; margin: 0 auto; line-height: 1.8; color: #e2e8f0; }
+    .preview-body h1 { font-size: 1.75em; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+    .preview-body h2 { font-size: 1.38em; border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 0.25em; margin-top: 1.6em; }
+    .preview-body h3 { font-size: 1.15em; margin-top: 1.3em; color: #c7d2fe; }
+    .preview-body a { color: #818cf8; }
+    .preview-body code { background: #1e2536; padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: 0.88em; }
+    .preview-body pre { background: #0a0d14; border: 1px solid var(--border); padding: 14px; border-radius: 8px; overflow-x: auto; }
+    .preview-body pre code { background: none; padding: 0; }
+    .preview-body table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13px; }
+    .preview-body th, .preview-body td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .preview-body th { background: var(--bg-elev); }
+    .preview-body img { max-width: 100%; border-radius: 8px; margin: 10px auto; display: block; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+    .preview-body blockquote { border-left: 3px solid var(--accent); margin: 12px 0; padding: 4px 14px; color: var(--text-dim); background: rgba(99,102,241,0.06); border-radius: 0 6px 6px 0; }
+
+    /* Admonition preview styles */
+    .admon {
+      border: 1px solid var(--accent); border-left-width: 4px; border-radius: 8px;
+      margin: 14px 0; background: rgba(99,102,241,0.07); overflow: hidden;
+    }
+    .admon-title {
+      padding: 8px 12px; font-weight: 600; font-size: 13px;
+      background: rgba(99,102,241,0.14); color: #e0e7ff;
+    }
+    .admon-body { padding: 10px 14px; }
+    .admon.warning, .admon.danger { border-color: var(--amber); background: rgba(245,158,11,0.07); }
+    .admon.warning .admon-title, .admon.danger .admon-title { background: rgba(245,158,11,0.16); color: #fde68a; }
+    .admon.tip, .admon.success { border-color: #14b8a6; background: rgba(20,184,166,0.07); }
+    .admon.tip .admon-title, .admon.success .admon-title { background: rgba(20,184,166,0.15); color: #99f6e4; }
+    .admon.important, .admon.example { border-color: var(--purple); background: rgba(167,139,250,0.08); }
+    .admon.important .admon-title, .admon.example .admon-title { background: rgba(167,139,250,0.16); color: #ede9fe; }
+    details.admon > summary { cursor: pointer; list-style: none; }
+
+    /* Side Panels (Sync / Git) */
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
+    }
+    .card h4 { margin: 0 0 8px 0; font-size: 13px; color: #c7d2fe; }
+    .field-label { display: block; font-size: 12px; color: var(--text-dim); margin: 8px 0 4px; }
+    .input {
+      width: 100%; padding: 7px 9px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 12.5px; font-family: var(--mono); outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .log-box {
+      background: #090c12; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-family: var(--mono); font-size: 11.5px;
+      max-height: 220px; overflow-y: auto; white-space: pre-wrap; color: #cbd5e1;
+      margin-top: 8px;
+    }
+    .change-row {
+      display: flex; align-items: center; gap: 8px; padding: 4px 0;
+      font-size: 12px; font-family: var(--mono); border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .badge { padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
+    .badge-M { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-A, .badge-U { background: rgba(34,197,94,0.2); color: #86efac; }
+    .badge-D { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+    /* Empty / Dashboard state */
+    .welcome { padding: 36px; max-width: 900px; margin: 0 auto; overflow-y: auto; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+    .stat-box {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .stat-num { font-size: 26px; font-weight: 700; color: #c7d2fe; }
+    .stat-lbl { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center; z-index: 99;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 460px; max-width: 92vw; background: var(--bg-panel);
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal h3 { margin: 0 0 12px 0; font-size: 16px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 120;
+      background: #1e293b; border: 1px solid var(--accent); color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45); display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">∑</div>
+        <div>
+          Stat Hub 笔记管理台
+          <span class="brand-sub">清华统计系综合学习站</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="pill" id="gitPill"><span class="dot" id="gitDot"></span><span id="gitPillText">检查 Git...</span></div>
+        <div class="pill" id="previewPill"><span class="dot" id="previewDot"></span><span id="previewPillText">本地预览未启动</span></div>
+        <button onclick="quickSyncAll()" id="btnQuickSync">🔄 一键同步讲义</button>
+        <button onclick="togglePreview()" id="btnPreview">👁️ 启动本地预览</button>
+        <a class="btn" id="btnOpenPreview" href="http://127.0.0.1:8000" target="_blank" style="display:none;">↗ 打开 :8000</a>
+        <button class="btn-primary" onclick="openDeployModal()">🚀 发布到 GitHub</button>
+        <a class="btn" href="https://Sonnette51.github.io/stat_notes_sonnette/" target="_blank">🌐 线上网页</a>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-tabs">
+          <button class="stab active" data-tab="tree" onclick="switchTab('tree')">📚 课程导航</button>
+          <button class="stab" data-tab="sync" onclick="switchTab('sync')">🔗 源同步</button>
+          <button class="stab" data-tab="git" onclick="switchTab('git')">🚀 发布历史</button>
+        </div>
+
+        <!-- Tab 1: Course & Nav Tree -->
+        <div class="sidebar-body" id="tab-tree">
+          <input class="search-box" id="navSearch" placeholder="🔍 搜索课程或讲义..." oninput="renderTree()" />
+          <div class="tree-actions">
+            <button onclick="openNewPageModal()">＋ 新建讲义</button>
+            <button onclick="document.getElementById('importMdInput').click()">📥 导入 .md</button>
+            <input type="file" id="importMdInput" accept=".md,.markdown" style="display:none" onchange="handleImportMd(event)" />
+          </div>
+          <div id="navTree"></div>
+        </div>
+
+        <!-- Tab 2: Source Sync -->
+        <div class="sidebar-body" id="tab-sync" style="display:none;">
+          <div class="card">
+            <h4>本地源目录配置</h4>
+            <label class="field-label">线性回归分析 源文件夹</label>
+            <input class="input" id="srcLra" />
+            <div id="srcLraStatus" style="font-size:11px;margin-top:3px;color:var(--text-dim);"></div>
+
+            <label class="field-label">统计推断讲义 源文件夹</label>
+            <input class="input" id="srcSi" />
+            <div id="srcSiStatus" style="font-size:11px;margin-top:3px;color:var(--text-dim);"></div>
+
+            <div style="margin-top:10px;display:flex;gap:6px;">
+              <button class="btn-sm" onclick="saveSources()">保存路径</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>自动同步与格式统一</h4>
+            <p style="font-size:12px;color:var(--text-dim);margin:0 0 10px;line-height:1.6;">
+              自动将 Obsidian Callout 折叠块、<code>[[双链]]</code> 和公式间距转换为 MkDocs Material 格式，并只同步引用图片（自动压缩）。
+            </p>
+            <div style="display:grid;gap:6px;">
+              <button class="btn-primary" onclick="runSync('all')">🔄 同步全部课程</button>
+              <button onclick="runSync('lra')">仅同步《线性回归分析》</button>
+              <button onclick="runSync('stat_inference')">仅同步《统计推断》</button>
+              <button onclick="runSync('probability')">仅规范化《初等概率论》</button>
+            </div>
+            <div class="log-box" id="syncLog">等待同步操作...</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Git & Preview Logs -->
+        <div class="sidebar-body" id="tab-git" style="display:none;">
+          <div class="card">
+            <h4>当前工作区变更</h4>
+            <div id="gitChangesList" style="max-height:200px;overflow-y:auto;">加载中...</div>
+            <div style="margin-top:10px;display:flex;gap:6px;">
+              <button class="btn-sm" onclick="refreshGit()">刷新状态</button>
+              <button class="btn-sm btn-primary" onclick="openDeployModal()">去提交发布</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>最近提交记录</h4>
+            <div id="gitLogList" style="font-size:12px;"></div>
+          </div>
+          <div class="card">
+            <h4>本地预览服务日志</h4>
+            <div class="log-box" id="previewLogBox">尚未启动预览服务。</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <main class="main">
+        <!-- Welcome Dashboard -->
+        <div class="welcome" id="welcomeView">
+          <h2 style="margin-top:0;">欢迎使用 Stat Hub 本地可视化管理台</h2>
+          <p style="color:var(--text-dim);line-height:1.7;">
+            在左侧点击任意讲义即可进入 <strong>Markdown + KaTeX 公式 + 折叠块实时双栏编辑</strong>；你也可以在左侧调整侧边栏排序、导入新讲义、一键从桌面 Obsidian 目录同步最新修订，或一键验证并发布到 GitHub Pages。
+          </p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num" id="statCourses">4</div><div class="stat-lbl">统计系课程</div></div>
+            <div class="stat-box"><div class="stat-num" id="statMd">-</div><div class="stat-lbl">Markdown 讲义页</div></div>
+            <div class="stat-box"><div class="stat-num" id="statImg">-</div><div class="stat-lbl">讲义配图</div></div>
+            <div class="stat-box"><div class="stat-num" id="statPdf">-</div><div class="stat-lbl">附带原版 PDF</div></div>
+          </div>
+          <div class="card">
+            <h4>常用工作流</h4>
+            <ol style="color:var(--text-dim);line-height:1.9;padding-left:18px;margin:6px 0;">
+              <li>在桌面 Obsidian 修改《线性回归分析》或《统计推断讲义》后，点右上角 <strong>🔄 一键同步讲义</strong>。</li>
+              <li>或直接在本管理台编辑任意讲义（支持 <code>⌘S</code> 保存、拖拽/按钮插入图片、一键转换 Obsidian Callout）。</li>
+              <li>点右上角 <strong>👁️ 启动本地预览</strong> 实时查看 MkDocs 渲染效果（<code>http://127.0.0.1:8000</code>）。</li>
+              <li>确认无误后点 <strong>🚀 发布到 GitHub</strong>，约 1–2 分钟后线上网站自动更新。</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Editor View -->
+        <div id="editorView" style="display:none;flex:1;flex-direction:column;min-height:0;">
+          <div class="editor-toolbar">
+            <div class="doc-meta">
+              <strong id="editorTitle">-</strong>
+              <span class="doc-path" id="editorPath"></span>
+              <span class="unsaved-badge" id="unsavedBadge">● 未保存</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button class="btn-sm" onclick="transformCurrentMd()" title="将 Obsidian Callout 和公式块转为 MkDocs 标准格式">✨ 转标准格式</button>
+              <button class="btn-sm" onclick="document.getElementById('imgUploadInput').click()">🖼️ 插入图片</button>
+              <input type="file" id="imgUploadInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+              <div style="display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;">
+                <button class="btn-sm" style="border:none;border-radius:0;" onclick="setEditorMode('split')">分栏</button>
+                <button class="btn-sm" style="border:none;border-radius:0;" onclick="setEditorMode('edit')">编辑</button>
+                <button class="btn-sm" style="border:none;border-radius:0;" onclick="setEditorMode('preview')">预览</button>
+              </div>
+              <button class="btn-sm btn-primary" onclick="saveCurrentFile()">💾 保存 (⌘S)</button>
+            </div>
+          </div>
+
+          <div class="editor-panes" id="editorPanes">
+            <div class="pane-editor">
+              <textarea id="mdEditor" spellcheck="false" oninput="onEditorInput()"></textarea>
+            </div>
+            <div class="pane-preview">
+              <div class="preview-body" id="mdPreview"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: New Page -->
+  <div class="modal-backdrop" id="newPageModal">
+    <div class="modal">
+      <h3>新建讲义页面</h3>
+      <label class="field-label">所属课程（或新建课程名）</label>
+      <input class="input" id="newCourseInput" list="courseSuggestions" placeholder="例如：线性回归分析 或 应用随机过程" />
+      <datalist id="courseSuggestions"></datalist>
+
+      <label class="field-label">子分组（可选，留空直接放课程下）</label>
+      <input class="input" id="newGroupInput" placeholder="例如：核心讲义 / 补充推导 / 专题复习" />
+
+      <label class="field-label">导航显示名称</label>
+      <input class="input" id="newTitleInput" placeholder="例如：P15 广义线性模型简介" />
+
+      <label class="field-label">文件名（.md）</label>
+      <input class="input" id="newFileInput" placeholder="例如：P15_广义线性模型.md" />
+
+      <div class="modal-footer">
+        <button onclick="closeModal('newPageModal')">取消</button>
+        <button class="btn-primary" onclick="confirmNewPage()">创建并打开</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Deploy -->
+  <div class="modal-backdrop" id="deployModal">
+    <div class="modal" style="width:540px;">
+      <h3>🚀 发布到 GitHub Pages</h3>
+      <p style="font-size:12.5px;color:var(--text-dim);margin:0 0 10px;">
+        将当前所有改动提交并推送到 <code>Sonnette51/stat_notes_sonnette</code> 的 <code>main</code> 分支，GitHub Actions 将自动构建并上线。
+      </p>
+      <div id="deployChangeSummary" style="font-size:12px;margin-bottom:10px;color:#fcd34d;"></div>
+      <label class="field-label">提交说明（Commit Message）</label>
+      <input class="input" id="commitMsgInput" value="更新统计系课程讲义" />
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer;">
+        <input type="checkbox" id="chkRunBuild" checked />
+        推送前先在本地运行 <code>mkdocs build</code> 验证（推荐）
+      </label>
+      <div class="log-box" id="deployLog" style="display:none;"></div>
+      <div class="modal-footer">
+        <a class="btn" href="https://github.com/Sonnette51/stat_notes_sonnette/actions" target="_blank">查看 GitHub Actions</a>
+        <button onclick="closeModal('deployModal')">关闭</button>
+        <button class="btn-success" id="btnConfirmDeploy" onclick="confirmDeploy()">确认提交并推送</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let siteData = { nav: [], meta: {}, files: [], stats: {} };
+    let currentDoc = null; // { path, title, savedContent }
+    let collapsedCourses = new Set();
+    let previewTimer = null;
+
+    function toast(msg, ms = 2600) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), ms);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".stab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      ["tree", "sync", "git"].forEach((t) => {
+        document.getElementById("tab-" + t).style.display = t === tab ? "block" : "none";
+      });
+      if (tab === "sync") loadSources();
+      if (tab === "git") { refreshGit(); refreshPreviewStatus(); }
+    }
+
+    async function loadSite() {
+      siteData = await api("/api/site");
+      document.getElementById("statMd").textContent = siteData.stats.mdCount;
+      document.getElementById("statImg").textContent = siteData.stats.imageCount;
+      document.getElementById("statPdf").textContent = siteData.stats.pdfCount;
+      const courses = siteData.nav.filter((x) => typeof Object.values(x)[0] !== "string");
+      document.getElementById("statCourses").textContent = courses.length;
+
+      // Populate course suggestions
+      const dl = document.getElementById("courseSuggestions");
+      dl.innerHTML = courses.map((c) => `<option value="${Object.keys(c)[0]}"></option>`).join("");
+
+      renderTree();
+      refreshPreviewStatus();
+    }
+
+    function renderTree() {
+      const q = (document.getElementById("navSearch").value || "").trim().toLowerCase();
+      const container = document.getElementById("navTree");
+      container.innerHTML = "";
+
+      siteData.nav.forEach((entry, topIdx) => {
+        const title = Object.keys(entry)[0];
+        const val = entry[title];
+
+        if (typeof val === "string") {
+          if (q && !title.toLowerCase().includes(q) && !val.toLowerCase().includes(q)) return;
+          container.appendChild(makeLeafEl(title, val, [topIdx], siteData.nav.length));
+          return;
+        }
+
+        // Course section
+        const block = document.createElement("div");
+        block.className = "course-block";
+
+        const header = document.createElement("div");
+        header.className = "course-header";
+        const isCollapsed = collapsedCourses.has(title) && !q;
+        header.innerHTML = `<span>${isCollapsed ? "▸" : "▾"} ${escapeHtml(title)}</span>`;
+        header.onclick = () => {
+          if (collapsedCourses.has(title)) collapsedCourses.delete(title);
+          else collapsedCourses.add(title);
+          renderTree();
+        };
+        block.appendChild(header);
+
+        if (!isCollapsed) {
+          const listWrap = document.createElement("div");
+          let matchedAny = false;
+
+          val.forEach((child, cIdx) => {
+            if (typeof child === "string") {
+              // Index page
+              const lbl = "📌 课程首页";
+              if (!q || title.toLowerCase().includes(q) || lbl.includes(q) || child.toLowerCase().includes(q)) {
+                matchedAny = true;
+                listWrap.appendChild(makeLeafEl(lbl, child, [topIdx, cIdx], val.length, true));
+              }
+            } else {
+              const k = Object.keys(child)[0];
+              const v = child[k];
+              if (typeof v === "string") {
+                if (!q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q) || title.toLowerCase().includes(q)) {
+                  matchedAny = true;
+                  listWrap.appendChild(makeLeafEl(k, v, [topIdx, cIdx], val.length));
+                }
+              } else if (Array.isArray(v)) {
+                // Sub-group
+                const subItems = [];
+                v.forEach((sub, sIdx) => {
+                  const sk = Object.keys(sub)[0];
+                  const sv = sub[sk];
+                  if (!q || sk.toLowerCase().includes(q) || sv.toLowerCase().includes(q) || k.toLowerCase().includes(q) || title.toLowerCase().includes(q)) {
+                    subItems.push({ sk, sv, sIdx });
+                  }
+                });
+                if (subItems.length) {
+                  matchedAny = true;
+                  const gh = document.createElement("div");
+                  gh.className = "group-header";
+                  gh.textContent = k;
+                  listWrap.appendChild(gh);
+                  subItems.forEach(({ sk, sv, sIdx }) => {
+                    listWrap.appendChild(makeLeafEl(sk, sv, [topIdx, cIdx, sIdx], v.length));
+                  });
+                }
+              }
+            }
+          });
+
+          if (!matchedAny && q) return;
+          block.appendChild(listWrap);
+        }
+
+        container.appendChild(block);
+      });
+    }
+
+    function makeLeafEl(label, docPath, indices, siblingLen, isIndex = false) {
+      const div = document.createElement("div");
+      div.className = "nav-item" + (currentDoc && currentDoc.path === docPath ? " active" : "");
+
+      const span = document.createElement("span");
+      span.className = "nav-item-label";
+      span.textContent = label;
+      span.title = `${label}\n${docPath}`;
+      div.appendChild(span);
+
+      if (!isIndex && indices.length > 1) {
+        const ops = document.createElement("div");
+        ops.className = "nav-item-ops";
+        ops.innerHTML = `
+          <button class="icon-btn" title="上移" onclick="event.stopPropagation(); moveNavItem(${JSON.stringify(indices)}, -1)">↑</button>
+          <button class="icon-btn" title="下移" onclick="event.stopPropagation(); moveNavItem(${JSON.stringify(indices)}, 1)">↓</button>
+          <button class="icon-btn" title="重命名导航标题" onclick="event.stopPropagation(); renameNavItem(${JSON.stringify(indices)})">✎</button>
+          <button class="icon-btn" title="删除此页" onclick="event.stopPropagation(); deleteNavItem(${JSON.stringify(indices)}, '${escapeAttr(docPath)}')">✕</button>
+        `;
+        div.appendChild(ops);
+      }
+
+      div.onclick = () => openDoc(docPath, label);
+      return div;
+    }
+
+    function getParentArray(indices) {
+      let arr = siteData.nav;
+      for (let i = 0; i < indices.length - 1; i++) {
+        const item = arr[indices[i]];
+        const val = Object.values(item)[0];
+        arr = val;
+      }
+      return arr;
+    }
+
+    async function moveNavItem(indices, delta) {
+      const arr = getParentArray(indices);
+      const idx = indices[indices.length - 1];
+      const target = idx + delta;
+      if (target < 0 || target >= arr.length) return;
+      if (typeof arr[target] === "string") return; // keep index.md at top
+      const [item] = arr.splice(idx, 1);
+      arr.splice(target, 0, item);
+      await saveNavToServer();
+    }
+
+    async function renameNavItem(indices) {
+      const arr = getParentArray(indices);
+      const idx = indices[indices.length - 1];
+      const oldKey = Object.keys(arr[idx])[0];
+      const oldVal = arr[idx][oldKey];
+      const newKey = prompt("输入新的导航标题：", oldKey);
+      if (!newKey || newKey.trim() === oldKey) return;
+      arr[idx] = { [newKey.trim()]: oldVal };
+      await saveNavToServer();
+    }
+
+    async function deleteNavItem(indices, docPath) {
+      if (!confirm(`确定要从导航中移除并删除文件吗？\n${docPath}`)) return;
+      const arr = getParentArray(indices);
+      const idx = indices[indices.length - 1];
+      arr.splice(idx, 1);
+      await api("/api/file?path=" + encodeURIComponent(docPath), { method: "DELETE" });
+      await saveNavToServer();
+      if (currentDoc && currentDoc.path === docPath) {
+        currentDoc = null;
+        document.getElementById("editorView").style.display = "none";
+        document.getElementById("welcomeView").style.display = "block";
+      }
+      refreshGit();
+    }
+
+    async function saveNavToServer() {
+      await api("/api/nav", { method: "PUT", body: JSON.stringify({ nav: siteData.nav }) });
+      renderTree();
+      refreshGit();
+      toast("已更新 mkdocs.yml 导航顺序");
+    }
+
+    async function openDoc(docPath, label) {
+      if (currentDoc && isDirty() && !confirm("当前文档有未保存修改，确定切换吗？")) return;
+      const data = await api("/api/file?path=" + encodeURIComponent(docPath));
+      currentDoc = { path: docPath, title: label, savedContent: data.content };
+      document.getElementById("welcomeView").style.display = "none";
+      document.getElementById("editorView").style.display = "flex";
+      document.getElementById("editorTitle").textContent = label;
+      document.getElementById("editorPath").textContent = docPath;
+      document.getElementById("mdEditor").value = data.content;
+      updateDirtyUI();
+      renderTree();
+      renderPreview();
+    }
+
+    function isDirty() {
+      if (!currentDoc) return false;
+      return document.getElementById("mdEditor").value !== currentDoc.savedContent;
+    }
+
+    function updateDirtyUI() {
+      document.getElementById("unsavedBadge").classList.toggle("show", isDirty());
+    }
+
+    function onEditorInput() {
+      updateDirtyUI();
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(renderPreview, 180);
+    }
+
+    function setEditorMode(mode) {
+      const el = document.getElementById("editorPanes");
+      el.classList.remove("mode-edit", "mode-preview");
+      if (mode === "edit") el.classList.add("mode-edit");
+      if (mode === "preview") el.classList.add("mode-preview");
+    }
+
+    async function saveCurrentFile() {
+      if (!currentDoc) return;
+      const content = document.getElementById("mdEditor").value;
+      await api("/api/file", { method: "PUT", body: JSON.stringify({ path: currentDoc.path, content }) });
+      currentDoc.savedContent = content;
+      updateDirtyUI();
+      refreshGit();
+      toast("已保存 " + currentDoc.path);
+    }
+
+    async function transformCurrentMd() {
+      if (!currentDoc) return;
+      const content = document.getElementById("mdEditor").value;
+      const res = await api("/api/transform", { method: "POST", body: JSON.stringify({ content }) });
+      document.getElementById("mdEditor").value = res.content;
+      updateDirtyUI();
+      renderPreview();
+      toast("已转换为 MkDocs 标准格式（请按 ⌘S 保存）");
+    }
+
+    async function handleImageUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file || !currentDoc) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const res = await api("/api/upload-image", {
+            method: "POST",
+            body: JSON.stringify({
+              docPath: currentDoc.path,
+              fileName: file.name,
+              dataBase64: reader.result,
+            }),
+          });
+          const ta = document.getElementById("mdEditor");
+          const snippet = `\n![${file.name.replace(/\.[^.]+$/, "")}](${res.markdownPath})\n`;
+          const start = ta.selectionStart;
+          ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(ta.selectionEnd);
+          updateDirtyUI();
+          renderPreview();
+          toast("图片已上传并插入 Markdown");
+        } catch (err) {
+          alert("图片上传失败: " + err.message);
+        }
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = "";
+    }
+
+    // Markdown + Admonitions + KaTeX Preview Renderer
+    function preprocessAdmonitions(md) {
+      // Strip YAML frontmatter
+      md = md.replace(/^---\n[\s\S]*?\n---\n*/, "");
+      const lines = md.split("\n");
+      const out = [];
+      let i = 0;
+      while (i < lines.length) {
+        const m = lines[i].match(/^(\!{3}|\?{3}\+?)\s+([a-zA-Z0-9_-]+)(?:\s+"([^"]*)")?\s*$/);
+        if (m) {
+          const [, kind, type, title] = m;
+          const body = [];
+          i++;
+          while (i < lines.length && (lines[i].startsWith("    ") || lines[i].trim() === "")) {
+            body.push(lines[i].startsWith("    ") ? lines[i].slice(4) : "");
+            i++;
+          }
+          const innerHtml = window.marked ? marked.parse(body.join("\n")) : escapeHtml(body.join("\n"));
+          const label = title || type.toUpperCase();
+          if (kind.startsWith("???")) {
+            const openAttr = kind === "???+" ? " open" : "";
+            out.push(`<details class="admon ${type}"${openAttr}><summary class="admon-title">▸ ${escapeHtml(label)}</summary><div class="admon-body">${innerHtml}</div></details>\n`);
+          } else {
+            out.push(`<div class="admon ${type}"><div class="admon-title">${escapeHtml(label)}</div><div class="admon-body">${innerHtml}</div></div>\n`);
+          }
+        } else {
+          out.push(lines[i]);
+          i++;
+        }
+      }
+      return out.join("\n");
+    }
+
+    function resolveRelPath(baseFile, rel) {
+      if (/^(https?:|data:|\/)/i.test(rel)) return rel;
+      const parts = baseFile.split("/");
+      parts.pop();
+      for (const seg of rel.split("/")) {
+        if (seg === "." || seg === "") continue;
+        if (seg === "..") parts.pop();
+        else parts.push(seg);
+      }
+      return "/docs-static/" + parts.map(encodeURIComponent).join("/");
+    }
+
+    function renderPreview() {
+      const container = document.getElementById("mdPreview");
+      if (!currentDoc) return;
+      const raw = document.getElementById("mdEditor").value;
+
+      // Protect math blocks from marked parsing underscores/backslashes
+      const mathStore = [];
+      let protectedMd = raw.replace(/\$\$([\s\S]*?)\$\$/g, (m) => {
+        mathStore.push(m);
+        return `@@MATH_BLOCK_${mathStore.length - 1}@@`;
+      });
+      protectedMd = protectedMd.replace(/(?<!\\)\$([^\n$]+?)\$/g, (m) => {
+        mathStore.push(m);
+        return `@@MATH_INLINE_${mathStore.length - 1}@@`;
+      });
+
+      const withAdmon = preprocessAdmonitions(protectedMd);
+      let html = window.marked ? marked.parse(withAdmon) : `<pre>${escapeHtml(raw)}</pre>`;
+
+      html = html.replace(/@@MATH_(?:BLOCK|INLINE)_(\d+)@@/g, (_, idx) => mathStore[Number(idx)]);
+      container.innerHTML = html;
+
+      // Fix relative image src
+      container.querySelectorAll("img").forEach((img) => {
+        const src = img.getAttribute("src");
+        if (src) img.setAttribute("src", resolveRelPath(currentDoc.path, src));
+      });
+
+      // Render KaTeX
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(container, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false },
+            ],
+            throwOnError: false,
+          });
+        } catch {}
+      }
+    }
+
+    // New page & Import
+    function openNewPageModal() {
+      document.getElementById("newPageModal").classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    async function confirmNewPage() {
+      const course = document.getElementById("newCourseInput").value.trim();
+      const group = document.getElementById("newGroupInput").value.trim();
+      const title = document.getElementById("newTitleInput").value.trim();
+      let file = document.getElementById("newFileInput").value.trim();
+      if (!course || !title) return alert("请填写课程名和导航标题");
+      if (!file) file = title.replace(/\s+/g, "_") + ".md";
+      if (!file.endsWith(".md")) file += ".md";
+
+      const relPath = group ? `${course}/${file}` : `${course}/${file}`;
+      const template = `---\ntitle: "${title}"\ntags:\n  - ${course}\n---\n\n# ${title}\n\n!!! abstract "本讲概要"\n    在此填写本讲核心内容。\n\n## 一、核心概念\n\n`;
+
+      await api("/api/file", { method: "PUT", body: JSON.stringify({ path: relPath, content: template }) });
+      addEntryToNav(course, group, title, relPath);
+      await saveNavToServer();
+      closeModal("newPageModal");
+      await loadSite();
+      openDoc(relPath, title);
+    }
+
+    function addEntryToNav(course, group, title, relPath) {
+      let courseObj = siteData.nav.find((x) => Object.keys(x)[0] === course);
+      if (!courseObj) {
+        courseObj = { [course]: [] };
+        siteData.nav.push(courseObj);
+      }
+      const list = courseObj[course];
+      if (group) {
+        let gObj = list.find((x) => typeof x === "object" && Object.keys(x)[0] === group && Array.isArray(x[group]));
+        if (!gObj) {
+          gObj = { [group]: [] };
+          list.push(gObj);
+        }
+        gObj[group].push({ [title]: relPath });
+      } else {
+        list.push({ [title]: relPath });
+      }
+    }
+
+    async function handleImportMd(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const course = prompt("导入到哪门课程？", "线性回归分析");
+      if (!course) return;
+      const title = prompt("导航显示标题：", file.name.replace(/\.md$/i, ""));
+      if (!title) return;
+      const converted = await api("/api/transform", { method: "POST", body: JSON.stringify({ content: text }) });
+      const relPath = `${course}/${file.name}`;
+      await api("/api/file", { method: "PUT", body: JSON.stringify({ path: relPath, content: converted.content }) });
+      addEntryToNav(course, "", title, relPath);
+      await saveNavToServer();
+      await loadSite();
+      openDoc(relPath, title);
+      ev.target.value = "";
+    }
+
+    // Sources & Sync
+    async function loadSources() {
+      const res = await api("/api/sources");
+      const lra = res.sources.lra || { path: "", exists: false };
+      const si = res.sources.stat_inference || { path: "", exists: false };
+      document.getElementById("srcLra").value = lra.path;
+      document.getElementById("srcLraStatus").textContent = lra.exists ? "✅ 目录存在" : "⚠️ 目录不存在";
+      document.getElementById("srcSi").value = si.path;
+      document.getElementById("srcSiStatus").textContent = si.exists ? "✅ 目录存在" : "⚠️ 目录不存在";
+    }
+
+    async function saveSources() {
+      await api("/api/sources", {
+        method: "PUT",
+        body: JSON.stringify({
+          sources: {
+            lra: document.getElementById("srcLra").value.trim(),
+            stat_inference: document.getElementById("srcSi").value.trim(),
+          },
+        }),
+      });
+      await loadSources();
+      toast("源目录配置已保存");
+    }
+
+    async function runSync(target) {
+      const box = document.getElementById("syncLog");
+      box.textContent = "正在同步与转换格式，请稍候...";
+      try {
+        const res = await api("/api/sync", { method: "POST", body: JSON.stringify({ target }) });
+        box.textContent = JSON.stringify(res.results, null, 2);
+        await loadSite();
+        await refreshGit();
+        toast("同步完成！");
+      } catch (err) {
+        box.textContent = "同步失败：" + err.message;
+      }
+    }
+
+    async function quickSyncAll() {
+      const btn = document.getElementById("btnQuickSync");
+      btn.disabled = true;
+      btn.textContent = "⏳ 同步中...";
+      try {
+        const res = await api("/api/sync", { method: "POST", body: JSON.stringify({ target: "all" }) });
+        document.getElementById("syncLog").textContent = JSON.stringify(res.results, null, 2);
+        await loadSite();
+        await refreshGit();
+        toast("全部课程已同步并统一格式！");
+      } catch (err) {
+        alert("同步失败: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 一键同步讲义";
+      }
+    }
+
+    // Preview server
+    async function refreshPreviewStatus() {
+      const st = await api("/api/preview/status");
+      const dot = document.getElementById("previewDot");
+      const txt = document.getElementById("previewPillText");
+      const btn = document.getElementById("btnPreview");
+      const openBtn = document.getElementById("btnOpenPreview");
+      dot.className = "dot" + (st.running ? " green" : "");
+      txt.textContent = st.running ? "本地预览运行中 (:8000)" : "本地预览未启动";
+      btn.textContent = st.running ? "⏹ 停止预览" : "👁️ 启动本地预览";
+      openBtn.style.display = st.running ? "inline-flex" : "none";
+      if (st.logs && st.logs.length) {
+        document.getElementById("previewLogBox").textContent = st.logs.join("\n");
+      }
+      return st.running;
+    }
+
+    async function togglePreview() {
+      const running = await refreshPreviewStatus();
+      if (running) {
+        await api("/api/preview/stop", { method: "POST" });
+        toast("已停止本地预览服务");
+      } else {
+        await api("/api/preview/start", { method: "POST" });
+        toast("正在启动 MkDocs 本地预览（约 3 秒后可打开）");
+        setTimeout(() => {
+          refreshPreviewStatus();
+          window.open("http://127.0.0.1:8000", "_blank");
+        }, 3200);
+      }
+      await refreshPreviewStatus();
+    }
+
+    // Git & Deploy
+    async function refreshGit() {
+      try {
+        const g = await api("/api/git/status");
+        const n = g.changes.length;
+        document.getElementById("gitDot").className = "dot " + (n ? "amber" : "green");
+        document.getElementById("gitPillText").textContent = n ? `${n} 项待发布变更` : "Git 已同步";
+
+        const list = document.getElementById("gitChangesList");
+        if (!n) {
+          list.innerHTML = `<div style="color:var(--green);font-size:12px;">✨ 工作区干净，暂无未提交改动。</div>`;
+        } else {
+          list.innerHTML = g.changes.map((c) => {
+            const cls = c.status.includes("D") ? "D" : c.status.includes("?") || c.status.includes("A") ? "A" : "M";
+            return `<div class="change-row"><span class="badge badge-${cls}">${escapeHtml(c.status)}</span><span>${escapeHtml(c.file)}</span></div>`;
+          }).join("");
+        }
+
+        document.getElementById("gitLogList").innerHTML = g.commits
+          .map((c) => `<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <code style="color:#818cf8;">${escapeHtml(c.hash)}</code>
+            <span style="color:var(--text-dim);margin-left:6px;font-size:11px;">${escapeHtml(c.date)}</span>
+            <div style="margin-top:2px;">${escapeHtml(c.message)}</div>
+          </div>`)
+          .join("");
+
+        return g;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function openDeployModal() {
+      const g = await refreshGit();
+      const n = g ? g.changes.length : 0;
+      document.getElementById("deployChangeSummary").textContent = n
+        ? `当前检测到 ${n} 个文件变更，将一并提交并推送。`
+        : "当前无新的本地文件变更，仍可执行推送检查。";
+      document.getElementById("deployLog").style.display = "none";
+      document.getElementById("deployModal").classList.add("open");
+    }
+
+    async function confirmDeploy() {
+      const btn = document.getElementById("btnConfirmDeploy");
+      const logEl = document.getElementById("deployLog");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在构建与推送...";
+      logEl.style.display = "block";
+      logEl.textContent = "开始执行发布流程...\n";
+
+      try {
+        const res = await api("/api/git/deploy", {
+          method: "POST",
+          body: JSON.stringify({
+            message: document.getElementById("commitMsgInput").value.trim(),
+            runBuild: document.getElementById("chkRunBuild").checked,
+          }),
+        });
+        logEl.textContent = res.steps
+          .map((s) => `[${s.ok ? "OK" : "FAIL"}] ${s.step}\n${s.output}`)
+          .join("\n\n");
+        await refreshGit();
+        toast("🎉 已成功推送至 GitHub，网页即将自动更新！", 4000);
+      } catch (err) {
+        logEl.textContent += "\n❌ 错误：" + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "确认提交并推送";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/'/g, "\\'");
+    }
+
+    // Keyboard shortcut Cmd+S / Ctrl+S
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveCurrentFile();
+      }
+    });
+
+    // Init
+    loadSite();
+    refreshGit();
+  </script>
+</body>
+</html>

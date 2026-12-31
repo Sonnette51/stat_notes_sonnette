@@ -60,15 +60,15 @@ $$(\Omega, \mathcal{F}, P) \longrightarrow X / \vec{X} \longrightarrow EX \longr
 
 ### 2.1 定理内容
 
-> [!NOTE] 定理 1.1（弱大数定律，Weak Law of Large Numbers，WLLN）
-> 
-> 设 ${X_n}$ 是**独立同分布**的随机变量序列，且 $\mathrm{Var}(X_1) < \infty$（方差有限），则对任意给定的 $\varepsilon > 0$，
-> 
-> $$\lim_{n \to \infty} \mathbb{P}\left(\left|\frac{1}{n}\sum_{i=1}^{n} X_i - EX_1\right| \geq \varepsilon\right) = 0$$
-> 
-> 也称 $\dfrac{1}{n}\displaystyle\sum_{k=1}^{n} X_k$ **依概率收敛**到 $EX_1$，记作
-> 
-> $$\frac{1}{n}\sum_{k=1}^{n} X_k \xrightarrow{p} EX_1$$
+!!! note "定理 1.1（弱大数定律，Weak Law of Large Numbers，WLLN）"
+
+    设 ${X_n}$ 是**独立同分布**的随机变量序列，且 $\mathrm{Var}(X_1) < \infty$（方差有限），则对任意给定的 $\varepsilon > 0$，
+
+    $$\lim_{n \to \infty} \mathbb{P}\left(\left|\frac{1}{n}\sum_{i=1}^{n} X_i - EX_1\right| \geq \varepsilon\right) = 0$$
+
+    也称 $\dfrac{1}{n}\displaystyle\sum_{k=1}^{n} X_k$ **依概率收敛**到 $EX_1$，记作
+
+    $$\frac{1}{n}\sum_{k=1}^{n} X_k \xrightarrow{p} EX_1$$
 
 **白话解读**：当 $n$ 很大时，我们有很大的把握（但非 100%）断言样本均值 $\dfrac{1}{n}\sum X_i$ 与总体均值 $EX_1$ 之差的绝对值小于任意小的 $\varepsilon$。换言之，样本均值偏离总体均值很多的概率趋于零。
 
@@ -148,15 +148,15 @@ $$\mathrm{Var}(X_1) < \infty \implies E|X_1| < \infty \implies n\mathbb{P}(|X_1|
 
 因此，在 i.i.d. 条件下：
 
-> [!NOTE] 定理 1.1 扩展版 a（辛钦大数定律，Khinchin LLN）
-> 
-> 设 ${X_n}$ 是 i.i.d.，且 $E|X_1| < \infty$（期望存在有限），则 $$\frac{1}{n}\sum_{k=1}^n X_k \xrightarrow{p} EX_1$$
+!!! note "定理 1.1 扩展版 a（辛钦大数定律，Khinchin LLN）"
+
+    设 ${X_n}$ 是 i.i.d.，且 $E|X_1| < \infty$（期望存在有限），则 $$\frac{1}{n}\sum_{k=1}^n X_k \xrightarrow{p} EX_1$$
 
 辛钦（Khinchin，1894–1959，苏联数学家）将条件从"方差有限"减弱到"期望有限"。
 
-> [!NOTE] 定理 1.1 扩展版 b（最一般的 WLLN）　（不要求掌握）
-> 
-> 设 ${X_n}$ 是 i.i.d.，则存在实数列 ${a_n}$ 使得 $\dfrac{1}{n}\sum X_k - a_n \xrightarrow{p} 0$ 的**充要条件**是 $n\mathbb{P}(|X_1| \geq n) \to 0$。此时可取 $a_n = E(X_1 I_{{|X_1| < n}})$。
+!!! note "定理 1.1 扩展版 b（最一般的 WLLN）　（不要求掌握）"
+
+    设 ${X_n}$ 是 i.i.d.，则存在实数列 ${a_n}$ 使得 $\dfrac{1}{n}\sum X_k - a_n \xrightarrow{p} 0$ 的**充要条件**是 $n\mathbb{P}(|X_1| \geq n) \to 0$。此时可取 $a_n = E(X_1 I_{{|X_1| < n}})$。
 
 ---
 
@@ -196,15 +196,15 @@ $$\mathbb{P}(\liminf_{n\to\infty} A_n) = \mathbb{P}\left(\lim_{n\to\infty}\bigca
 
 ### 4.4 强大数定律的内容
 
-> [!NOTE] 定理 1.2（强大数定律，Strong Law of Large Numbers，SLLN）
-> 
-> 设 ${X_n}$ 是**独立同分布**的随机变量序列：
-> 
-> **(1)** 若 $E|X_1| < \infty$，则 $$\frac{1}{n}\sum_{k=1}^n X_k \xrightarrow{a.s.} EX_1 \quad \text{（几乎处处收敛）}$$
-> 
-> **(2)** 反之，若 $\dfrac{1}{n}\sum_{k=1}^n X_k \xrightarrow{a.s.} C$ 几乎处处收敛，则 $E|X_1| < \infty$ 且 $C = EX_1$。
-> 
-> 即：**$E|X_1| < \infty$ 是 ${X_n}$ i.i.d. 下大数定律（a.s. 收敛）成立的充要条件。**
+!!! note "定理 1.2（强大数定律，Strong Law of Large Numbers，SLLN）"
+
+    设 ${X_n}$ 是**独立同分布**的随机变量序列：
+
+    **(1)** 若 $E|X_1| < \infty$，则 $$\frac{1}{n}\sum_{k=1}^n X_k \xrightarrow{a.s.} EX_1 \quad \text{（几乎处处收敛）}$$
+
+    **(2)** 反之，若 $\dfrac{1}{n}\sum_{k=1}^n X_k \xrightarrow{a.s.} C$ 几乎处处收敛，则 $E|X_1| < \infty$ 且 $C = EX_1$。
+
+    即：**$E|X_1| < \infty$ 是 ${X_n}$ i.i.d. 下大数定律（a.s. 收敛）成立的充要条件。**
 
 几乎处处收敛的直观含义： $$\mathbb{P}\left(\lim_{n\to\infty} \frac{1}{n}\sum_{k=1}^n X_k = EX_1\right) = 1$$
 

@@ -206,7 +206,8 @@ $$\boxed{\text{cov}(X_1, X_2) = n \cdot (-p_1 p_2) = -np_1 p_2}$$
 ---
 
 
-> [!ABSTRACT] 深入理解相关系数
+!!! abstract "深入理解相关系数"
+    
 
 ---
 
@@ -220,7 +221,8 @@ $$ \operatorname{corr}(X, Y) = \operatorname{cov}\left(\frac{X - \mu_X}{\sqrt{\o
 
 $$ \operatorname{cov}\left(\frac{X}{\sqrt{\operatorname{var}(X)}},\ \frac{Y}{\sqrt{\operatorname{var}(Y)}}\right) = \operatorname{corr}(X, Y)\  $$
 
-> [!tip] 答案 **是**。协方差对常数平移不变：$\operatorname{cov}(X + c,\ Y) = \operatorname{cov}(X, Y)$，故减去均值不影响协方差，两式相等。
+!!! tip "答案 **是**。协方差对常数平移不变：$\\operatorname{cov}(X + c,\\ Y) = \\operatorname{cov}(X, Y)$，故减去均值不影响协方差，两式相等。"
+    
 
 ---
 
@@ -228,7 +230,8 @@ $$ \operatorname{cov}\left(\frac{X}{\sqrt{\operatorname{var}(X)}},\ \frac{Y}{\sq
 
 ### 2.1 独立 ⟹ 不相关
 
-> [!theorem] 定理 1.1 设 $X, Y$ 相互独立，则 $X, Y$ 不相关，即 $\operatorname{cov}(X, Y) = 0$。
+!!! note "定理 1.1 设 $X, Y$ 相互独立，则 $X, Y$ 不相关，即 $\\operatorname{cov}(X, Y) = 0$。"
+    
 
 **证明：**
 
@@ -242,7 +245,8 @@ $$ \boxed{\text{若独立，则不相关}} $$
 
 ### 2.3 特例：二元正态分布
 
-> [!theorem] 二元正态的等价性 设 $(X, Y) \sim \mathcal{N}(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, \rho)$，则 $$\rho_{XY} = \rho, \quad \text{且}\ X, Y \text{ 独立} \iff X, Y \text{ 不相关}$$
+!!! note "二元正态的等价性 设 $(X, Y) \\sim \\mathcal{N}(\\mu_1, \\mu_2, \\sigma_1^2, \\sigma_2^2, \\rho)$，则 $$\\rho_{XY} = \\rho, \\quad \\text{且}\\ X, Y \\text{ 独立} \\iff X, Y \\text{ 不相关}$$"
+    
 
 **证明思路（以标准联合正态为例）：**
 
@@ -258,6 +262,7 @@ $$ \operatorname{cov}(X, Y) = E(XY) = \iint_{\mathbb{R}^2} xy, f(x,y), dx, dy = 
 - **(⟸)** 当 $\rho = 0$ 时，联合密度分解为：
 
 $$f(x, y) = \frac{1}{2\pi}\exp\!\left\{-\frac{x^2 + y^2}{2}\right\} = \underbrace{\frac{1}{\sqrt{2\pi}}e^{-x^2/2}}_{f_X(x)} \cdot \underbrace{\frac{1}{\sqrt{2\pi}}e^{-y^2/2}}_{f_Y(y)}$$
+
 联合密度 = 边缘密度之积 ⟹ $X, Y$ 独立。$\blacksquare$
 
 ---
@@ -277,7 +282,9 @@ $$f(x, y) = \frac{1}{2\pi}\exp\!\left\{-\frac{x^2 + y^2}{2}\right\} = \underbrac
 |                           $\dfrac{E[(X-EX)(Y-EY)]}{\sqrt{\operatorname{var}(X)}\sqrt{\operatorname{var}(Y)}}$                           |
 |                                                                  夹角余弦                                                                   |
 | 拟合直线中的最佳预测：$\rho\sqrt{\dfrac{\operatorname{var}(Y)}{\operatorname{var}(X)}} = \underset{b\in\mathbb{R}}{\arg\min}\ E[(Y-EY)-b(X-EX)]^2$ |
-> [!note] 关键观察 令 $\tilde{X} = X - EX,\ \tilde{Y} = Y - EY$，则 $E\tilde{X} = E\tilde{Y} = 0$，且： $$\operatorname{corr}(X,Y) = \operatorname{corr}(\tilde{X}, \tilde{Y})$$ 即相关系数在均值平移下不变。
+
+!!! note "关键观察 令 $\\tilde{X} = X - EX,\\ \\tilde{Y} = Y - EY$，则 $E\\tilde{X} = E\\tilde{Y} = 0$，且： $$\\operatorname{corr}(X,Y) = \\operatorname{corr}(\\tilde{X}, \\tilde{Y})$$ 即相关系数在均值平移下不变。"
+    
 
 ---
 
@@ -297,7 +304,8 @@ $$ \operatorname{corr}(X, Y) = \operatorname{corr}(\tilde{X}, \tilde{Y}) = \frac
 
 其中 $\varphi$ 是两个"向量"之间的夹角。
 
-> [!important] 重要推论（Cauchy-Schwarz 不等式） $$|\operatorname{corr}(X, Y)| \leq 1$$ 等号成立当且仅当 $X, Y$ **线性相关**（即 $\exists$ 常数 $a, b, c$ 使得 $aX + bY = c\ \text{a.s.}$）
+!!! important "重要推论（Cauchy-Schwarz 不等式） $$|\\operatorname{corr}(X, Y)| \\leq 1$$ 等号成立当且仅当 $X, Y$ **线性相关**（即 $\\exists$ 常数 $a, b, c$ 使得 $aX + bY = c\\ \\text{a.s.}$）"
+    
 
 ---
 
@@ -305,7 +313,8 @@ $$ \operatorname{corr}(X, Y) = \operatorname{corr}(\tilde{X}, \tilde{Y}) = \frac
 
 ### 5.1 反例：单位圆上的均匀分布（例 1.4）
 
-> [!example] 例 1.4 设 $(X, Y)$ 在单位圆 $D = {(x,y) \mid x^2 + y^2 \leq 1}$ 内均匀分布，则 $X, Y$ **不相关，但也不独立**。
+!!! example "例 1.4 设 $(X, Y)$ 在单位圆 $D = {(x,y) \\mid x^2 + y^2 \\leq 1}$ 内均匀分布，则 $X, Y$ **不相关，但也不独立**。"
+    
 
 **证明：**
 
@@ -328,14 +337,15 @@ $$ \operatorname{cov}(X, Y) = \frac{1}{\pi}\int_{-1}^{1} y \int_{-\sqrt{1-y^2}}^
                └─ 非线性关联 → Spearman 相关系数 / 互信息(MI) / …
 ```
 
-> [!caution] 核心结论 $$\text{独立} \Longrightarrow \text{不相关} \qquad \text{不相关} \not\Longrightarrow \text{独立}$$
+!!! warning "核心结论 $$\\text{独立} \\Longrightarrow \\text{不相关} \\qquad \\text{不相关} \\not\\Longrightarrow \\text{独立}$$"
+    
 
 ### 5.3 定理 1.2（相关系数的界）
 
-> [!theorem] 定理 1.2 设 $\operatorname{corr}(X, Y)$ 为 $X, Y$ 的相关系数，则：
-> 
-> 1. $|\operatorname{corr}(X,Y)| \leq 1$
-> 2. $|\operatorname{corr}(X,Y)| = 1 \iff \exists$ 不全为零的常数 $a, b, c$ 使得 $aX + bY = c\ \text{a.s.}$（此时称 $X, Y$ **线性相关**）
+!!! note "定理 1.2 设 $\\operatorname{corr}(X, Y)$ 为 $X, Y$ 的相关系数，则："
+
+    1. $|\operatorname{corr}(X,Y)| \leq 1$
+    2. $|\operatorname{corr}(X,Y)| = 1 \iff \exists$ 不全为零的常数 $a, b, c$ 使得 $aX + bY = c\ \text{a.s.}$（此时称 $X, Y$ **线性相关**）
 
 **证明工具：内积不等式（Cauchy-Schwarz）**
 
@@ -347,7 +357,8 @@ $$ |E(XY)| \leq \sqrt{EX^2 \cdot EY^2} $$
 
 ## 六、协方差与条件期望
 
-> [!example] 例 1.5 设 $(X, Y)$ 服从二元正态分布，当 $E(X|Y) = \mu$（常数）时，证明 $X, Y$ 独立。
+!!! example "例 1.5 设 $(X, Y)$ 服从二元正态分布，当 $E(X|Y) = \\mu$（常数）时，证明 $X, Y$ 独立。"
+    
 
 **证明：**
 
@@ -355,29 +366,33 @@ $$ |E(XY)| \leq \sqrt{EX^2 \cdot EY^2} $$
 2. 计算 $E[(X-\mu)Y]$：
 
 $$ E[(X-\mu)Y] = E\left[E[(X-\mu)Y \mid Y]\right] = E\left[Y \cdot E[X-\mu \mid Y]\right] = E\left[Y(\mu - \mu)\right] = 0 $$
-> [!NOTE]
-> **条件期望的提取已知量性质**
-> 
-> 在计算 $E[\,\cdot\mid Y]$ 时，$Y$ 本身视为已知常数，因此可以提到期望外面：
-> 
-> $$E[g(Y)\cdot h(X)\mid Y] = g(Y)\cdot E[h(X)\mid Y]$$
-> 
-> **例：**
-> $$E[(X-\mu)Y\mid Y] = Y\cdot E[X-\mu\mid Y]$$
 
-> [!NOTE]
-> **条件期望的线性性**
->
-> $$E[aX + bZ \mid Y] = a\,E[X\mid Y] + b\,E[Z\mid Y]$$
->
-> 与普通期望的线性性完全类比，只是每项都多了条件 $\mid Y$。
+!!! note
+    **条件期望的提取已知量性质**
+
+    在计算 $E[\,\cdot\mid Y]$ 时，$Y$ 本身视为已知常数，因此可以提到期望外面：
+
+    $$E[g(Y)\cdot h(X)\mid Y] = g(Y)\cdot E[h(X)\mid Y]$$
+
+    **例：**
+
+    $$E[(X-\mu)Y\mid Y] = Y\cdot E[X-\mu\mid Y]$$
+
+!!! note
+    **条件期望的线性性**
+
+    $$E[aX + bZ \mid Y] = a\,E[X\mid Y] + b\,E[Z\mid Y]$$
+
+    与普通期望的线性性完全类比，只是每项都多了条件 $\mid Y$。
+
 3. 计算协方差：
 
 $$ \operatorname{cov}(X,Y) = E[(X-\mu)(Y-EY)] = \underbrace{E[(X-\mu)Y]}_{=0} - E[(X-\mu)] \cdot EY = 0 $$
 
 故 $X, Y$ 不相关。又因为二元正态分布下独立等价于不相关，所以 $X, Y$ **独立**。$\blacksquare$
 
-> [!question] 思考题 对一般随机向量 $(X, Y)$，若 $E(Y \mid X)$ 为常数，是否意味着 $X, Y$ 相互独立？
+!!! question "思考题 对一般随机向量 $(X, Y)$，若 $E(Y \\mid X)$ 为常数，是否意味着 $X, Y$ 相互独立？"
+    
 
 ---
 
@@ -385,7 +400,8 @@ $$ \operatorname{cov}(X,Y) = E[(X-\mu)(Y-EY)] = \underbrace{E[(X-\mu)Y]}_{=0} - 
 
 ### 7.1 相关 ≠ 因果
 
-> [!warning] 经典误区 **公鸡不打鸣，太阳照常升起。** 相关系数衡量的是**线性关联强度**，不蕴含因果方向。
+!!! warning "经典误区 **公鸡不打鸣，太阳照常升起。** 相关系数衡量的是**线性关联强度**，不蕴含因果方向。"
+    
 
 - 相关 ⟹ 关联，但**不蕴含**因果
 - 因果 ⟹ 关联，但**不蕴含**线性相关

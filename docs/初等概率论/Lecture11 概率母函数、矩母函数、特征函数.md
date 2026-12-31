@@ -10,9 +10,9 @@ tags:
 
 # Lecture11 概率母函数、矩母函数、特征函数
 
-> [!ABSTRACT] 本讲概要
-> - **概率母函数**：把概率分布"打包"进一个多项式，使得求和、求矩等操作变成简单的代数运算。
-> - **矩母函数**：把所有的矩 $$E[X],E[X^2], E[X^3], \ldots $$ 按顺序打包进一个函数。
+!!! abstract "本讲概要"
+    - **概率母函数**：把概率分布"打包"进一个多项式，使得求和、求矩等操作变成简单的代数运算。
+    - **矩母函数**：把所有的矩 $$E[X],E[X^2], E[X^3], \ldots $$ 按顺序打包进一个函数。
 
 ## 一、概率母函数
 
@@ -495,7 +495,8 @@ $$E(e^{sX}) = \int_{-\infty}^{+\infty} \frac{e^{sx}}{\pi(1+x^2)}, dx$$
 ---
 
 
-> [!ABSTRACT] 特征函数（Characteristic Function）
+!!! abstract "特征函数（Characteristic Function）"
+    
 
 ---
 
@@ -515,7 +516,8 @@ $$\varphi_X(t) = E\left[e^{itX}\right] = \int_{-\infty}^{+\infty} e^{itx} f(x) \
 
 即 $\varphi_X(t)$ 是密度函数 $f(x)$ 的 **Fourier 变换**（参数取 $-t$）。
 
-> [!note] 与 MGF 的比较 MGF 为 $M(s)=E(e^{sX})$，$s\in\mathbb{R}$（不一定存在）； C.F. 为 $\phi(t)=E(e^{itX})$，$t\in\mathbb{R}$，**对任意随机变量均存在**（因为 $|e^{itX}|=1$）。
+!!! note "与 MGF 的比较 MGF 为 $M(s)=E(e^{sX})$，$s\\in\\mathbb{R}$（不一定存在）； C.F. 为 $\\phi(t)=E(e^{itX})$，$t\\in\\mathbb{R}$，**对任意随机变量均存在**（因为 $|e^{itX}|=1$）。"
+    
 
 ---
 
@@ -531,13 +533,16 @@ $$\varphi_X(t) = E\left[e^{itX}\right] = \int_{-\infty}^{+\infty} e^{itx} f(x) \
 | 4   | $\phi_{aX+b}(t) = e^{itb}\phi_X(at)$                                                      | 线性变换                                       |
 | 5   | 若 $X_1,\ldots,X_n$ **相互独立**，则 $\phi_{X_1+\cdots+X_n}(t) = \prod_{k=1}^n \phi_k(t)$        | 独立和的特征函数 = 乘积                              |
 
-> [!important] 性质 5 的关键用途 独立随机变量之和的特征函数等于各自特征函数之积，这是证明正态分布的再生性等结论的核心工具。
+!!! important "性质 5 的关键用途 独立随机变量之和的特征函数等于各自特征函数之积，这是证明正态分布的再生性等结论的核心工具。"
+    
 
 ---
 
 ## 二、常见分布的特征函数
 
-> [!important] 从前面的替换就行：s替换成e^it（矩母）或it（概率母）
+!!! important "从前面的替换就行：s替换成e^it（矩母）或it（概率母）"
+    
+
 ### 例 3.1：二项分布 $B(n,p)$
 
 $$\phi(t) = E(e^{itX}) = \sum_{j=0}^{n} e^{itj}\binom{n}{j}p^j q^{n-j} = \left(q + pe^{it}\right)^n$$
@@ -560,7 +565,8 @@ $$\phi(t) = \frac{e^{itb} - e^{ita}}{it(b-a)}$$
 
 $$\phi(t) = \left(1 - \frac{it}{\lambda}\right)^{-1}$$
 
-> [!tip] 推导思路 类比 MGF：$M(s) = \left(1-\dfrac{s}{\lambda}\right)^{-1}$（$s<\lambda$），将 $s$ 替换为 $it$ 即得。
+!!! tip "推导思路 类比 MGF：$M(s) = \\left(1-\\dfrac{s}{\\lambda}\\right)^{-1}$（$s<\\lambda$），将 $s$ 替换为 $it$ 即得。"
+    
 
 ### 例 3.6：正态分布 $\mathcal{N}(\mu, \sigma^2)$
 
@@ -599,6 +605,7 @@ $$\phi(t) = e^{-|t|}$$
 密度 $f(x) = \dfrac{1}{2}e^{-|x|}$，特征函数：
 
 $$\phi(t) = \frac{1}{1+t^2}$$
+
 ---
 
 ## 三、三种母函数对比（PGF / MGF / C.F.）
@@ -625,13 +632,15 @@ $$\phi(t) = \frac{1}{1+t^2}$$
 | $\mathcal{N}(\mu,\sigma^2)$ | —                  | $\exp\left(\mu s+\dfrac{\sigma^2 s^2}{2}\right)$ | $\exp\left(i\mu t-\dfrac{\sigma^2 t^2}{2}\right)$ |
 | Cauchy                      | —                  | 不存在                                              | $e^{-\|t\|}$                                      |
 
-> [!warning] Cauchy 分布没有 MGF Cauchy 分布的矩不存在（期望也不存在），因此 MGF 无法定义，但 C.F. 仍然存在。这正是 C.F. 比 MGF 更一般的体现。
+!!! warning "Cauchy 分布没有 MGF Cauchy 分布的矩不存在（期望也不存在），因此 MGF 无法定义，但 C.F. 仍然存在。这正是 C.F. 比 MGF 更一般的体现。"
+    
 
 ---
 
 ## 四、特征函数与分布函数
 
-> [!note] 本节不要求掌握细节
+!!! note "本节不要求掌握细节"
+    
 
 **核心结论：随机变量的特征函数和分布函数相互唯一决定。**
 
@@ -647,13 +656,15 @@ $$\frac{1}{2\pi}\lim_{T\to\infty}\int_{-T}^{T} \frac{e^{-ita}-e^{-itb}}{it}\phi(
 
 $$f(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{-itx}\phi(t)dt$$
 
-> [!tip] 直觉理解 这本质上是 Fourier 变换：$\phi(t)$ 是 $f(x)$ 的 Fourier 变换，$f(x)$ 是 $\phi(t)$ 的逆 Fourier 变换。
+!!! tip "直觉理解 这本质上是 Fourier 变换：$\\phi(t)$ 是 $f(x)$ 的 Fourier 变换，$f(x)$ 是 $\\phi(t)$ 的逆 Fourier 变换。"
+    
 
 ---
 
 ## 五、特征函数与矩
 
-> [!note] 本节不要求掌握细节
+!!! note "本节不要求掌握细节"
+    
 
 **注意：** 矩不一定存在（如 Cauchy 分布），但特征函数始终存在。
 
@@ -667,7 +678,8 @@ $$\phi(t) = \sum_{m=0}^{n} \frac{E[(itX)^m]}{m!} + o(t^n)$$
 
 $$\phi(t) = 1 + itE(X) - \frac{1}{2}t^2 E(X^2) + o(t^2)$$
 
-> [!important] 思考题 **高阶矩存在，低阶矩一定存在。** （因为 $E|X|^k \le (E|X|^n)^{k/n}$ 由 Jensen 不等式，$k\le n$。）
+!!! important "思考题 **高阶矩存在，低阶矩一定存在。** （因为 $E|X|^k \\le (E|X|^n)^{k/n}$ 由 Jensen 不等式，$k\\le n$。）"
+    
 
 ---
 
@@ -679,7 +691,8 @@ $$\phi(t) = 1 + itE(X) - \frac{1}{2}t^2 E(X^2) + o(t^2)$$
 
 $$\sum_{k=1}^m \lambda_k \phi_k(t)$$
 
-> [!warning] 混合分布 $\ne$ 线性组合 $Y = \sum_{k=1}^m \lambda_k F_k$ 表示 $Y$ 以概率 $\lambda_k$ 服从 $F_k$，与 $\sum_{k=1}^m \lambda_k X_k$ 是**不同的**概念，对 $X_k$ 之间的独立性也无要求。
+!!! warning "混合分布 $\\ne$ 线性组合 $Y = \\sum_{k=1}^m \\lambda_k F_k$ 表示 $Y$ 以概率 $\\lambda_k$ 服从 $F_k$，与 $\\sum_{k=1}^m \\lambda_k X_k$ 是**不同的**概念，对 $X_k$ 之间的独立性也无要求。"
+    
 
 ---
 
@@ -705,9 +718,9 @@ $$\phi(\boldsymbol{t}) = \phi_1(t_1)\phi_2(t_2)\cdots\phi_n(t_n)$$
 
 $$\phi_Y(t) = e^{-a|t|}, \quad \phi_{X+Y}(t) = e^{-(1+a)|t|} = \phi_X(t)\cdot\phi_Y(t)$$
 
-> [!warning] 重要反例 尽管 $\phi_{X+Y}(t) = \phi_X(t)\phi_Y(t)$，但 **不能** 推出 $X$ 与 $Y$ 相互独立（因为 $Y=aX$ 是 $X$ 的函数，显然不独立）。
-> 
-> 即：联合特征函数分解 $\ne$ 独立。定理 3.5 中需要的是**联合**特征函数等于边际特征函数之积，而非仅仅 $\phi_{X+Y}=\phi_X\phi_Y$。
+!!! warning "重要反例 尽管 $\\phi_{X+Y}(t) = \\phi_X(t)\\phi_Y(t)$，但 **不能** 推出 $X$ 与 $Y$ 相互独立（因为 $Y=aX$ 是 $X$ 的函数，显然不独立）。"
+
+    即：联合特征函数分解 $\ne$ 独立。定理 3.5 中需要的是**联合**特征函数等于边际特征函数之积，而非仅仅 $\phi_{X+Y}=\phi_X\phi_Y$。
 
 ---
 
@@ -727,7 +740,8 @@ $$\lim_{n\to\infty} F_n(x) = F(x)$$
 
 $$X_n \xrightarrow{d} X \iff \lim_{n\to\infty}\phi_n(t) = \phi(t), \quad \forall, t\in\mathbb{R}$$
 
-> [!important] 地位 此定理是概率论中**最常用、最重要**的定理之一，是证明中心极限定理（CLT）的关键工具。
+!!! important "地位 此定理是概率论中**最常用、最重要**的定理之一，是证明中心极限定理（CLT）的关键工具。"
+    
 
 ### 定理 3.7（多元收敛）
 

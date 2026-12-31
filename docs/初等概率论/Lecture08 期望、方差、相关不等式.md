@@ -48,15 +48,15 @@ $$100 \times \frac{3}{4} + 0 \times \frac{1}{4} = 75$$
 
 ### 2.1 正式定义
 
-> [!INFO] 定义 1.1（离散型随机变量的期望）
-> 
-> 设 $X$ 有概率分布 $\mathbb{P}(X = x_j)$，$j = 1, 2, \ldots$
-> 
-> 如果 $\displaystyle\sum_{j=1}^{\infty} |x_j| \mathbb{P}(X = x_j) < +\infty$，则称
-> 
-> $$E(X) = \sum_{j=1}^{\infty} x_j \mathbb{P}(X = x_j)$$
-> 
-> 为 $X$ 的**数学期望**（Mathematical Expectation）或**均值**（Mean）。
+!!! info "定义 1.1（离散型随机变量的期望）"
+
+    设 $X$ 有概率分布 $\mathbb{P}(X = x_j)$，$j = 1, 2, \ldots$
+
+    如果 $\displaystyle\sum_{j=1}^{\infty} |x_j| \mathbb{P}(X = x_j) < +\infty$，则称
+
+    $$E(X) = \sum_{j=1}^{\infty} x_j \mathbb{P}(X = x_j)$$
+
+    为 $X$ 的**数学期望**（Mathematical Expectation）或**均值**（Mean）。
 
 **几点说明：**
 
@@ -143,17 +143,17 @@ $$E(X) = \sum_{k=1}^{\infty} k \cdot p(1-p)^{k-1} = \frac{1}{p}$$
 
 ### 4.1 正式定义
 
-> [!INFO] 定义 1.2（连续型随机变量的期望）
-> 
-> 设 $X$ 有概率密度函数 $f(x)$，如果
-> 
-> $$\int_{-\infty}^{\infty} |x| f(x)dx < +\infty$$
-> 
-> 则称
-> 
-> $$E(X) = \int_{-\infty}^{\infty} x f(x)dx$$
-> 
-> 为 $X$ 的**数学期望**或**均值**。
+!!! info "定义 1.2（连续型随机变量的期望）"
+
+    设 $X$ 有概率密度函数 $f(x)$，如果
+
+    $$\int_{-\infty}^{\infty} |x| f(x)dx < +\infty$$
+
+    则称
+
+    $$E(X) = \int_{-\infty}^{\infty} x f(x)dx$$
+
+    为 $X$ 的**数学期望**或**均值**。
 
 **与离散情况的对比：**
 
@@ -253,11 +253,11 @@ $$E(X) = \int_{-\infty}^{\infty} x f_0(x)dx + \sum_{j=1}^{\infty} x_j \mathbb{P}
 
 在计算 $Y = g(X)$ 的期望时，有一个非常方便的定理，让我们**不需要先求 $Y$ 的分布**。
 
-> [!NOTE] 定理 2.1（LOTUS）
-> 
-> 设 $\boldsymbol{X} = (X_1, \ldots, X_n)$ 是随机向量，联合分布函数为 $F(\boldsymbol{x})$，$g$ 是实值函数，且 $\int_{\mathbb{R}^n} |g(\boldsymbol{x})|,dF(\boldsymbol{x}) < \infty$，则
-> 
-> $$E(g(\boldsymbol{X})) = \int_{\mathbb{R}^n} g(\boldsymbol{x}),dF(\boldsymbol{x})$$
+!!! note "定理 2.1（LOTUS）"
+
+    设 $\boldsymbol{X} = (X_1, \ldots, X_n)$ 是随机向量，联合分布函数为 $F(\boldsymbol{x})$，$g$ 是实值函数，且 $\int_{\mathbb{R}^n} |g(\boldsymbol{x})|,dF(\boldsymbol{x}) < \infty$，则
+
+    $$E(g(\boldsymbol{X})) = \int_{\mathbb{R}^n} g(\boldsymbol{x}),dF(\boldsymbol{x})$$
 
 **对一元情况**，这就变成了：
 
@@ -282,15 +282,15 @@ LOTUS 告诉我们可以跳过第一步，直接用 $X$ 的分布计算。
 
 ### 7.2 期望的重要性质
 
-> [!NOTE] 定理 2.2
-> 
-> 设 $E|X| < +\infty$，$E|Y| < +\infty$，$a, b, C$ 均为实数，则：
-> 
-> 1. $E(C) = C$（常数的期望是常数本身）
-> 2. $|EX| \leq E|X|$（期望的绝对值不超过绝对值的期望）
-> 3. $E(aX + bY) = aEX + bEY$（**线性性**，Linearity）
-> 4. 若 $X \leq Y$（几乎处处），则 $EX \leq EY$（**单调性**）
-> 5. 若 $X$ 和 $Y$ **独立**，则 $E(XY) = (EX)(EY)$（独立则乘积的期望等于期望的乘积）
+!!! note "定理 2.2"
+
+    设 $E|X| < +\infty$，$E|Y| < +\infty$，$a, b, C$ 均为实数，则：
+
+    1. $E(C) = C$（常数的期望是常数本身）
+    2. $|EX| \leq E|X|$（期望的绝对值不超过绝对值的期望）
+    3. $E(aX + bY) = aEX + bEY$（**线性性**，Linearity）
+    4. 若 $X \leq Y$（几乎处处），则 $EX \leq EY$（**单调性**）
+    5. 若 $X$ 和 $Y$ **独立**，则 $E(XY) = (EX)(EY)$（独立则乘积的期望等于期望的乘积）
 
 **性质 3（线性性）** 是最重要的，几乎用于每个期望计算。注意：这里 $X$ 和 $Y$ **不需要独立**，对任意两个期望存在的随机变量都成立。
 
@@ -302,11 +302,11 @@ LOTUS 告诉我们可以跳过第一步，直接用 $X$ 的分布计算。
 
 ### 7.3 期望的优化解释
 
-> [!NOTE] 定理 2.3
-> 
-> 设 $EX = \mu$，$E(X^2) < \infty$，则对所有 $c \in \mathbb{R}$，
-> 
-> $$E(X - \mu)^2 \leq E(X - c)^2$$
+!!! note "定理 2.3"
+
+    设 $EX = \mu$，$E(X^2) < \infty$，则对所有 $c \in \mathbb{R}$，
+
+    $$E(X - \mu)^2 \leq E(X - c)^2$$
 
 等价地（从最优化角度）：
 
@@ -328,11 +328,11 @@ $$E(X-c)^2 = E(X-\mu)^2 + (\mu-c)^2 \geq E(X-\mu)^2$$
 
 ### 7.4 中位数与期望的比较
 
-> [!NOTE] 定理 2.4
-> 
-> 设 $X$ 有概率密度 $f(x)$，$m$ 是其中位数，则
-> 
-> $$m = \underset{c \in \mathbb{R}}{\arg\min}; E|X - c|$$
+!!! note "定理 2.4"
+
+    设 $X$ 有概率密度 $f(x)$，$m$ 是其中位数，则
+
+    $$m = \underset{c \in \mathbb{R}}{\arg\min}; E|X - c|$$
 
 即**中位数**是在 $L^1$ 损失（绝对值损失）意义下的最优预测，而**期望**是在 $L^2$ 损失（均方损失）意义下的最优预测。
 
@@ -437,14 +437,14 @@ $$EY = 283 \times 0.66 + 242 \times 0.15 + 260 \times 0.19 = 271 \text{ 万元}$
 
 ### 9.1 定义
 
-> [!INFO] 定义 2.1（矩，Moment）
-> 
-> 设 $X$ 是随机变量，$m$ 是正整数。若 $E(|X|^m) < \infty$，则：
-> 
-> - 称 $E(X^m)$ 为 $X$ 的 **$m$ 阶原点矩**
-> - 称 $E(X - EX)^m$ 为 $X$ 的 **$m$ 阶中心矩**
-> 
-> 当 $m > 2$ 时，统称为**高阶矩**。
+!!! info "定义 2.1（矩，Moment）"
+
+    设 $X$ 是随机变量，$m$ 是正整数。若 $E(|X|^m) < \infty$，则：
+
+    - 称 $E(X^m)$ 为 $X$ 的 **$m$ 阶原点矩**
+    - 称 $E(X - EX)^m$ 为 $X$ 的 **$m$ 阶中心矩**
+
+    当 $m > 2$ 时，统称为**高阶矩**。
 
 **各阶矩的含义：**
 
@@ -561,7 +561,8 @@ $$E(X) = \frac{1}{\pi} \int_{-1}^{1} \left(\int_{-\sqrt{1-y^2}}^{\sqrt{1-y^2}} x
 ---
 
 
-> [!ABSTRACT] 方差、标准化与不等式
+!!! abstract "方差、标准化与不等式"
+    
 
 ---
 

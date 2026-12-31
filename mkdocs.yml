@@ -1,60 +1,74 @@
-site_name: Sonnette's Notes 
+site_name: 清华统计系学习笔记 · Stat Hub
 site_url: https://Sonnette51.github.io/stat_notes_sonnette/
-site_description: 清华统计课程笔记
+site_description: 清华大学统计与数据科学系综合学习网站：初等概率论、数据科学编程、统计推断、线性回归分析
+repo_url: https://github.com/Sonnette51/stat_notes_sonnette
+repo_name: Sonnette51/stat_notes_sonnette
 
 theme:
   name: material
   language: zh
+  icon:
+    logo: material/chart-bell-curve-cumulative
   palette:
-    # 浅色模式
-    - scheme: default
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: indigo
-      accent: indigo
+      accent: deep purple
       toggle:
         icon: material/brightness-7
         name: 切换到深色模式
-    # 深色模式
-    - scheme: slate
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: indigo
-      accent: indigo
+      accent: deep purple
       toggle:
         icon: material/brightness-4
         name: 切换到浅色模式
   features:
-    - navigation.tabs          # 顶部标签导航
-    - navigation.sections      # 侧边栏分组
-    - navigation.top           # 回到顶部按钮
-    - navigation.indexes       # 文件夹 index.md 作为章节首页
-    - toc.follow               # 目录跟随滚动高亮
-    - search.suggest           # 搜索建议
-    - search.highlight         # 搜索结果高亮
-    - content.code.copy        # 代码块一键复制
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.path
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
 
 plugins:
   - search:
       lang: zh
 
 markdown_extensions:
-  - admonition                 # 提示框
-  - pymdownx.details           # 可折叠块
-  - pymdownx.superfences:      # 代码块增强
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.highlight:        # 代码语法高亮
+  - pymdownx.highlight:
       anchor_linenums: true
-  - pymdownx.inlinehilite      # 行内代码高亮
-  - pymdownx.tabbed:           # 标签页
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.arithmatex:       # 数学公式 $...$ 和 $$...$$
+  - pymdownx.arithmatex:
       generic: true
-  - tables                     # Markdown 表格
-  - attr_list                  # 给元素加属性
-  - md_in_html                 # HTML 中写 Markdown
-  - footnotes                  # 脚注
+  - tables
+  - attr_list
+  - md_in_html
+  - footnotes
+  - def_list
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - toc:
-      permalink: true          # 标题加锚点链接
+      permalink: true
+
+extra_css:
+  - stylesheets/extra.css
 
 extra_javascript:
   - javascripts/mathjax.js
@@ -62,52 +76,94 @@ extra_javascript:
 
 nav:
   - 首页: index.md
-  - 数据科学编程:
-    - 数据科学编程/index.md
-    - NumPy 讲义: 数据科学编程/NumPy讲义.md
-    - Pandas 讲义: 数据科学编程/Pandas讲义.md
-    - Database 讲义: 数据科学编程/Database讲义.md
-    - LLM 讲义: 数据科学编程/LLM讲义.md
-    - Mining Web Data 讲义: 数据科学编程/MiningWebData讲义.md
-    - Text Processing 讲义: 数据科学编程/TextProcessing讲义.md
-    - Data Visualization 讲义: 数据科学编程/DataVisualization讲义.md
-    - Advanced Visualization 讲义: "数据科学编程/Advanced Visualization讲义.md"
   - 初等概率论:
     - 初等概率论/index.md
-    - Lecture01 概率模型与性质: "初等概率论/Lecture01 概率模型与性质.md"
-    - Lecture02 概率空间、条件概率: "初等概率论/Lecture02 概率空间、条件概率.md"
-    - Lecture03 独立性、随机变量: "初等概率论/Lecture03 独立性、随机变量.md"
-    - Lecture04 常见随机变量: "初等概率论/Lecture04 常见随机变量.md"
-    - "Lecture05 概率分布函数、随机变量函数的分布、随机向量的分布(I)": "初等概率论/Lecture05 概率分布函数、随机变量函数的分布、随机向量的分布(I).md"
-    - "Lecture06 随机向量的分布(II)": "初等概率论/Lecture06 随机向量的分布(II).md"
-    - Lecture07 随机向量函数的分布、次序统计量、p分位数: "初等概率论/Lecture07 随机向量函数的分布、次序统计量、p分位数.md"
-    - Lecture08 期望、方差、相关不等式: "初等概率论/Lecture08 期望、方差、相关不等式.md"
-    - Lecture09 条件期望、条件方差: "初等概率论/Lecture09 条件期望、条件方差.md"
-    - Lecture10 协方差、相关: "初等概率论/Lecture10 协方差、相关.md"
-    - Lecture11 概率母函数、矩母函数、特征函数: "初等概率论/Lecture11 概率母函数、矩母函数、特征函数.md"
-    - Lecture12 大数定律: "初等概率论/Lecture12 大数定律.md"
-    - Lecture13 中心极限定理、收敛性: "初等概率论/Lecture13 中心极限定理、收敛性.md"
-    - Lecture14 多元正态分布: "初等概率论/Lecture14 多元正态分布.md"
-    - 复习 期末记忆要点汇总: "初等概率论/期末记忆要点汇总.md"
-    - 复习 模块1 随机向量的函数: "初等概率论/模块1 随机向量的函数.md"
-    - 复习 模块2 次序统计量与p-分位数: "初等概率论/模块2 次序统计量与p-分位数.md"
-    - 复习 模块3 期望与方差: "初等概率论/模块3 期望与方差.md"
-    - 复习 模块4 条件期望、协方差与不等式: "初等概率论/模块4 条件期望、协方差与不等式.md"
-    - 复习 模块5 生成函数与特征函数: "初等概率论/模块5 生成函数与特征函数.md"
-    - 复习 模块6 收敛性、大数律与中心极限定理: "初等概率论/模块6 收敛性、大数律与中心极限定理.md"
-    - 复习 模块7 多元正态分布: "初等概率论/模块7 多元正态分布.md"
-  - 机器学习（lhy）-更新中:
-    - 机器学习（lhy）-更新中/index.md
-    - P1 机器学习基本概念简介: 机器学习（lhy）-更新中/P1_机器学习基本概念简介.md
-    - P2 深度学习基本概念简介: 机器学习（lhy）-更新中/P2_深度学习基本概念简介.md
-    - P3 机器学习任务攻略: 机器学习（lhy）-更新中/P3_机器学习任务攻略.md
-    - P4 局部最小值与鞍点: 机器学习（lhy）-更新中/P4_类神经网络训练不起来怎么办_局部最小值与鞍点.md
-    - P5 Batch 与 Momentum: 机器学习（lhy）-更新中/P5_类神经网络训练不起来怎么办_Batch与Momentum.md
-    - P6 自适应学习率: 机器学习（lhy）-更新中/P6_类神经网络训练不起来怎么办_自适应学习率.md
-    - P7 分类与损失函数: 机器学习（lhy）-更新中/P7_类神经网络训练不起来怎么办_分类与损失函数.md
-    - 4-7讲类神经网络训练方法总结: 机器学习（lhy）-更新中/类神经网络训练不起来怎么办_总结.md
-  - 自然语言&语音处理（lhy）-更新中:
-    - 自然语言&语音处理（lhy）-更新中/index.md
-    - P01 课程总览: 自然语言&语音处理（lhy）-更新中/P01_课程总览.md
-    - P02 语音识别：任务定义与输入输出表示: 自然语言&语音处理（lhy）-更新中/P02_语音识别一_任务定义与输入输出表示.md
-    - P03 语音识别：LAS 与 AttentionSeq2Seq: 自然语言&语音处理（lhy）-更新中/P03_语音识别二_LAS与AttentionSeq2Seq.md
+    - 课堂讲义:
+      - Lecture 01 概率模型与性质: "初等概率论/Lecture01 概率模型与性质.md"
+      - Lecture 02 概率空间、条件概率: "初等概率论/Lecture02 概率空间、条件概率.md"
+      - Lecture 03 独立性、随机变量: "初等概率论/Lecture03 独立性、随机变量.md"
+      - Lecture 04 常见随机变量: "初等概率论/Lecture04 常见随机变量.md"
+      - "Lecture 05 分布函数与随机向量(I)": "初等概率论/Lecture05 概率分布函数、随机变量函数的分布、随机向量的分布(I).md"
+      - "Lecture 06 随机向量的分布(II)": "初等概率论/Lecture06 随机向量的分布(II).md"
+      - Lecture 07 随机向量函数、次序统计量与分位数: "初等概率论/Lecture07 随机向量函数的分布、次序统计量、p分位数.md"
+      - Lecture 08 期望、方差、相关不等式: "初等概率论/Lecture08 期望、方差、相关不等式.md"
+      - Lecture 09 条件期望、条件方差: "初等概率论/Lecture09 条件期望、条件方差.md"
+      - Lecture 10 协方差与相关: "初等概率论/Lecture10 协方差、相关.md"
+      - Lecture 11 概率母函数、矩母函数与特征函数: "初等概率论/Lecture11 概率母函数、矩母函数、特征函数.md"
+      - Lecture 12 大数定律: "初等概率论/Lecture12 大数定律.md"
+      - Lecture 13 中心极限定理与收敛性: "初等概率论/Lecture13 中心极限定理、收敛性.md"
+      - Lecture 14 多元正态分布: "初等概率论/Lecture14 多元正态分布.md"
+    - 期末专题复习:
+      - 期末记忆要点汇总: "初等概率论/期末记忆要点汇总.md"
+      - 模块 1 随机向量的函数: "初等概率论/模块1 随机向量的函数.md"
+      - 模块 2 次序统计量与 p-分位数: "初等概率论/模块2 次序统计量与p-分位数.md"
+      - 模块 3 期望与方差: "初等概率论/模块3 期望与方差.md"
+      - 模块 4 条件期望、协方差与不等式: "初等概率论/模块4 条件期望、协方差与不等式.md"
+      - 模块 5 生成函数与特征函数: "初等概率论/模块5 生成函数与特征函数.md"
+      - 模块 6 收敛性、大数律与中心极限定理: "初等概率论/模块6 收敛性、大数律与中心极限定理.md"
+      - 模块 7 多元正态分布: "初等概率论/模块7 多元正态分布.md"
+  - 数据科学编程:
+    - 数据科学编程/index.md
+    - 01 NumPy 与线性代数: "数据科学编程/NumPy讲义.md"
+    - 02 Pandas 数据处理与分析: "数据科学编程/Pandas讲义.md"
+    - 03 Database 数据库与 SQL: "数据科学编程/Database讲义.md"
+    - 04 Mining Web Data 网页数据采集: "数据科学编程/MiningWebData讲义.md"
+    - 05 Text Processing 文本处理与正则: "数据科学编程/TextProcessing讲义.md"
+    - 06 Data Visualization 数据可视化基础: "数据科学编程/DataVisualization讲义.md"
+    - 07 Advanced Visualization 进阶可视化: "数据科学编程/Advanced Visualization讲义.md"
+    - 08 LLM 大语言模型与数据科学工作流: "数据科学编程/LLM讲义.md"
+  - 统计推断:
+    - 统计推断/index.md
+    - 核心讲义:
+      - Topic 1 统计学基本概念: "统计推断/Topic1-统计学基本概念.md"
+      - Topic 2 数理统计基础: "统计推断/Topic2-数理统计基础.md"
+      - Topic 3 点估计: "统计推断/Topic3-点估计.md"
+      - Topic 4 置信区间与置信域: "统计推断/Topic4-置信区间与置信域.md"
+      - Topic 5 参数假设检验: "统计推断/Topic5-参数假设检验.md"
+      - Topic 6 非参数假设检验: "统计推断/Topic6-非参数假设检验.md"
+      - Topic 7 贝叶斯推断: "统计推断/Topic7-贝叶斯推断.md"
+      - 补充 线性回归与方差分析: "统计推断/线性回归与方差分析补充.md"
+      - 选读 高维数据与 Lasso 稀疏回归: "统计推断/选读-高维数据与Lasso稀疏回归.md"
+    - 做题版与实战:
+      - 做题版使用说明: "统计推断/做题版/00-使用说明.md"
+      - Topic 1 做题版: "统计推断/做题版/Topic1-做题版.md"
+      - Topic 2 做题版: "统计推断/做题版/Topic2-做题版.md"
+      - Topic 3 做题版: "统计推断/做题版/Topic3-做题版.md"
+      - Topic 4 做题版: "统计推断/做题版/Topic4-做题版.md"
+      - Topic 5 做题版: "统计推断/做题版/Topic5-做题版.md"
+      - Topic 6 做题版: "统计推断/做题版/Topic6-做题版.md"
+      - Topic 7 做题版: "统计推断/做题版/Topic7-做题版.md"
+      - 线性回归做题版: "统计推断/做题版/线性回归-做题版.md"
+      - 期末做题版讲义（全课程速通）: "统计推断/做题版/统计推断-期末做题版讲义.md"
+  - 线性回归分析:
+    - 线性回归分析/index.md
+    - 核心讲义:
+      - P01 线性回归分析导论: "线性回归分析/P01_线性回归分析导论_新版.md"
+      - P02 简单线性回归: "线性回归分析/P02_简单线性回归_新版.md"
+      - P03 统计推断与检验功效: "线性回归分析/P03_统计推断与检验功效_新版.md"
+      - P04 预测与方差分析: "线性回归分析/P04_预测与方差分析_新版.md"
+      - P05 模型假设及其诊断: "线性回归分析/P05_模型假设及其诊断_新版.md"
+      - P06 模型的补救与补充议题: "线性回归分析/P06_模型的补救与补充议题_新版.md"
+      - P07 矩阵方法与多重回归: "线性回归分析/P07_矩阵方法与多重回归_新版.md"
+      - P08 多重回归举例与推断: "线性回归分析/P08_多重回归举例与推断_新版.md"
+      - P09 额外平方和与一般线性检验: "线性回归分析/P09_额外平方和与一般线性检验_新版.md"
+      - P10 多重共线性、多项式回归与交互效应: "线性回归分析/P10_多重共线性、多项式回归与交互效应_新版.md"
+      - P11 模型的选择与诊断: "线性回归分析/P11_模型的选择与诊断_新版.md"
+      - P12 补救措施与单因子方差分析: "线性回归分析/P12_补救措施与单因子方差分析_新版.md"
+      - P13 单因子方差分析推断: "线性回归分析/P13_单因子方差分析推断_新版.md"
+      - P14 双因子方差分析与 ANOVA 诊断补救: "线性回归分析/P14_双因子方差分析与ANOVA诊断补救_新版.md"
+    - 补充推导与查阅:
+      - P01 推导与查阅: "线性回归分析/补充推导/P01_推导与查阅.md"
+      - P02 推导与查阅: "线性回归分析/补充推导/P02_推导与查阅.md"
+      - P03 推导与查阅: "线性回归分析/补充推导/P03_推导与查阅.md"
+      - P04 推导与查阅: "线性回归分析/补充推导/P04_推导与查阅.md"
+      - P05 推导与查阅: "线性回归分析/补充推导/P05_推导与查阅.md"
+      - P06 推导与查阅: "线性回归分析/补充推导/P06_推导与查阅.md"
+      - P07 推导与查阅: "线性回归分析/补充推导/P07_推导与查阅.md"
+      - P08 推导与查阅: "线性回归分析/补充推导/P08_推导与查阅.md"
+      - P09 推导与查阅: "线性回归分析/补充推导/P09_推导与查阅.md"
+      - P10 推导与查阅: "线性回归分析/补充推导/P10_推导与查阅.md"
+      - P11 推导与查阅: "线性回归分析/补充推导/P11_推导与查阅.md"
+      - P12 推导与查阅: "线性回归分析/补充推导/P12_推导与查阅.md"
+      - P13 推导与查阅: "线性回归分析/补充推导/P13_推导与查阅.md"
+      - P14 推导与查阅: "线性回归分析/补充推导/P14_推导与查阅.md"

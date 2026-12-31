@@ -12,8 +12,8 @@ tags:
 
 ## 一、随机向量的期望与协方差矩阵
 
-> [!NOTE] 说明
-> 本节内容与 Lecture 8 期望 handout 最后部分一致，此处作为完整回顾收录。
+!!! note "说明"
+    本节内容与 Lecture 8 期望 handout 最后部分一致，此处作为完整回顾收录。
 
 ### 1.1 随机向量的期望
 
@@ -39,19 +39,19 @@ $$
 
 ### 1.2 期望的矩阵运算性质
 
-> [!IMPORTANT] 性质 2.1（期望性质）
-> 设 $\mathbf{X}, \mathbf{Y}$ 如上定义，且数学期望都存在。对任何常数向量 $\mathbf{a} = (a_1, \dots, a_n)^T$，常数矩阵 $\mathbf{A}_{k \times m}$，$\mathbf{B}_{n \times j}$，有
->
-> 1. $E(\mathbf{a}^T \mathbf{X}) = \mathbf{a}^T E\mathbf{X}$
-> 2. $(E\mathbf{Y})^T = E(\mathbf{Y}^T)$
-> 3. $E(\mathbf{A}\mathbf{Y}) = \mathbf{A} E(\mathbf{Y})$
-> 4. $E(\mathbf{Y}\mathbf{B}) = E(\mathbf{Y}) \mathbf{B}$
-> 5. $E(\mathbf{A}\mathbf{Y}\mathbf{B}) = \mathbf{A} E(\mathbf{Y}) \mathbf{B}$
+!!! important "性质 2.1（期望性质）"
+    设 $\mathbf{X}, \mathbf{Y}$ 如上定义，且数学期望都存在。对任何常数向量 $\mathbf{a} = (a_1, \dots, a_n)^T$，常数矩阵 $\mathbf{A}_{k \times m}$，$\mathbf{B}_{n \times j}$，有
+
+    1. $E(\mathbf{a}^T \mathbf{X}) = \mathbf{a}^T E\mathbf{X}$
+    2. $(E\mathbf{Y})^T = E(\mathbf{Y}^T)$
+    3. $E(\mathbf{A}\mathbf{Y}) = \mathbf{A} E(\mathbf{Y})$
+    4. $E(\mathbf{Y}\mathbf{B}) = E(\mathbf{Y}) \mathbf{B}$
+    5. $E(\mathbf{A}\mathbf{Y}\mathbf{B}) = \mathbf{A} E(\mathbf{Y}) \mathbf{B}$
 
 本质上都基于**期望的线性性质**：期望可以和常数矩阵的乘法交换顺序。
 
-> [!TIP] 约定
-> 常见的写法是把向量都写成**列向量**。
+!!! tip "约定"
+    常见的写法是把向量都写成**列向量**。
 
 ### 1.3 随机向量的方差——协方差矩阵
 
@@ -71,33 +71,33 @@ $$
 = E\begin{pmatrix} (X_1 - \mu_1)^2 & (X_1 - \mu_1)(X_2 - \mu_2) \\ (X_2 - \mu_2)(X_1 - \mu_1) & (X_2 - \mu_2)^2 \end{pmatrix} = \begin{pmatrix} \operatorname{var}(X_1) & \operatorname{cov}(X_1, X_2) \\ \operatorname{cov}(X_1, X_2) & \operatorname{var}(X_2) \end{pmatrix}
 $$
 
-> [!IMPORTANT] 定义 2.1（协方差矩阵 Covariance Matrix）
-> 如果随机向量 $\mathbf{X}$ 的数学期望 $\boldsymbol{\mu} = E\mathbf{X}$ 存在，对每个分量 $X_i$ 的方差有限，则称
->
-> $$\Sigma = E\left[(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^T\right] = (\sigma_{ij})$$
->
-> 为 $\mathbf{X}$ 的**协方差矩阵**，其中 $\sigma_{ij} = \operatorname{cov}(X_i, X_j)$。
+!!! important "定义 2.1（协方差矩阵 Covariance Matrix）"
+    如果随机向量 $\mathbf{X}$ 的数学期望 $\boldsymbol{\mu} = E\mathbf{X}$ 存在，对每个分量 $X_i$ 的方差有限，则称
+
+    $$\Sigma = E\left[(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^T\right] = (\sigma_{ij})$$
+
+    为 $\mathbf{X}$ 的**协方差矩阵**，其中 $\sigma_{ij} = \operatorname{cov}(X_i, X_j)$。
 
 协方差矩阵 $\Sigma$ 是**对称矩阵**（因为 $\operatorname{cov}(X_i, X_j) = \operatorname{cov}(X_j, X_i)$）。如果行列式 $\det(\Sigma) = 0$，就称 $\Sigma$ 是**退化的**。
 
 ### 1.4 协方差矩阵的线性变换
 
-> [!IMPORTANT] 常用性质
-> 若 $B$ 是常数矩阵，$\vec{X}$ 有协方差矩阵 $\Sigma$，则
->
-> $$\operatorname{var}(B\vec{X}) = E\left[B(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^T B^T\right] = B \Sigma B^T$$
+!!! important "常用性质"
+    若 $B$ 是常数矩阵，$\vec{X}$ 有协方差矩阵 $\Sigma$，则
+
+    $$\operatorname{var}(B\vec{X}) = E\left[B(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^T B^T\right] = B \Sigma B^T$$
 
 这个公式在后面 MVN 的线性组合、条件分布等多处都会反复使用。推导只需把常数矩阵 $B$ 提到期望外面。
 
 ### 1.5 协方差矩阵的基本定理
 
-> [!IMPORTANT] 定理 2.1
-> 设 $\Sigma$ 是 $\mathbf{X} = (X_1, \dots, X_n)$ 的协方差矩阵，则
->
-> 1. $\Sigma$ 是**非负定矩阵**；
-> 2. $\Sigma$ 退化的充要条件是存在不全为零的常数 $a_1, \dots, a_n$ 使得
->
-> $$\sum_{i=1}^{n} a_i(X_i - EX_i) = 0 \quad a.s.$$
+!!! important "定理 2.1"
+    设 $\Sigma$ 是 $\mathbf{X} = (X_1, \dots, X_n)$ 的协方差矩阵，则
+
+    1. $\Sigma$ 是**非负定矩阵**；
+    2. $\Sigma$ 退化的充要条件是存在不全为零的常数 $a_1, \dots, a_n$ 使得
+
+    $$\sum_{i=1}^{n} a_i(X_i - EX_i) = 0 \quad a.s.$$
 
 **证明.**
 
@@ -125,28 +125,28 @@ $$
 
 ## 二、多元正态分布（MVN）
 
-> [!NOTE] 考核说明
-> 本节内容中，**二元正态分布在考核范围内**。目标：**掌握结论**，**了解证明**（证明过程主要基于特征函数和矩阵运算）。
+!!! note "考核说明"
+    本节内容中，**二元正态分布在考核范围内**。目标：**掌握结论**，**了解证明**（证明过程主要基于特征函数和矩阵运算）。
 
 ### 2.1 MVN 的两种等价定义
 
 #### 定义方式一：联合密度函数（$\Sigma$ 正定时）
 
-> [!IMPORTANT] MVN 定义（密度函数形式）
-> 当 $\Sigma$ 正定时，$\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$ 有联合密度函数
->
-> $$f(\vec{x}) = \frac{1}{(\sqrt{2\pi})^n \sqrt{\det(\Sigma)}} \exp\left[-\frac{1}{2}(\vec{x} - \vec{\mu})^T \Sigma^{-1}(\vec{x} - \vec{\mu})\right]$$
+!!! important "MVN 定义（密度函数形式）"
+    当 $\Sigma$ 正定时，$\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$ 有联合密度函数
+
+    $$f(\vec{x}) = \frac{1}{(\sqrt{2\pi})^n \sqrt{\det(\Sigma)}} \exp\left[-\frac{1}{2}(\vec{x} - \vec{\mu})^T \Sigma^{-1}(\vec{x} - \vec{\mu})\right]$$
 
 其中 $\vec{\mu} \in \mathbb{R}^n$ 是均值向量，$\Sigma$ 是 $n \times n$ 正定协方差矩阵。
 
 #### 定义方式二：线性变换（等价定义）
 
-> [!IMPORTANT] 定义 1.1（multivariate normal distribution, MVN）
-> 设 $\vec{\mu} = (\mu_1, \mu_2, \dots, \mu_n)^T$ 是 $n$ 维常数列向量，$\mathbf{B}$ 是 $n \times m$ 常数矩阵，$\varepsilon_1, \varepsilon_2, \dots, \varepsilon_m$ 是相互独立且服从标准正态分布的随机变量。如果
->
-> $$\vec{X} = \vec{\mu} + \mathbf{B}\vec{\varepsilon}$$
->
-> 其中 $\vec{\varepsilon} = (\varepsilon_1, \varepsilon_2, \dots, \varepsilon_m)^T$，且矩阵 $\mathbf{B}\mathbf{B}^T$ 满秩，就称 $\vec{X} = (X_1, X_2, \dots, X_n)^T$ 服从 $n$ 维正态分布，记作 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \mathbf{B}\mathbf{B}^T)$。
+!!! important "定义 1.1（multivariate normal distribution, MVN）"
+    设 $\vec{\mu} = (\mu_1, \mu_2, \dots, \mu_n)^T$ 是 $n$ 维常数列向量，$\mathbf{B}$ 是 $n \times m$ 常数矩阵，$\varepsilon_1, \varepsilon_2, \dots, \varepsilon_m$ 是相互独立且服从标准正态分布的随机变量。如果
+
+    $$\vec{X} = \vec{\mu} + \mathbf{B}\vec{\varepsilon}$$
+
+    其中 $\vec{\varepsilon} = (\varepsilon_1, \varepsilon_2, \dots, \varepsilon_m)^T$，且矩阵 $\mathbf{B}\mathbf{B}^T$ 满秩，就称 $\vec{X} = (X_1, X_2, \dots, X_n)^T$ 服从 $n$ 维正态分布，记作 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \mathbf{B}\mathbf{B}^T)$。
 
 **核心思想：** 多元正态 = 均值平移 + 线性变换作用于独立标准正态。
 
@@ -160,19 +160,19 @@ $$
 \Sigma := E\left[(\vec{X} - \vec{\mu})(\vec{X} - \vec{\mu})^T\right] = E\left[(\mathbf{B}\vec{\varepsilon})(\mathbf{B}\vec{\varepsilon})^T\right] = \mathbf{B} E(\vec{\varepsilon}\vec{\varepsilon}^T) \mathbf{B}^T = \mathbf{B}\mathbf{I}\mathbf{B}^T = \mathbf{B}\mathbf{B}^T
 $$
 
-> [!EXAMPLE] 例子
-> 设 $\varepsilon_1 \sim \mathcal{N}(0,1)$，$\varepsilon_2 \sim \mathcal{N}(0,1)$，二者独立。令
->
-> $$\begin{pmatrix} X_1 \\ X_2 \end{pmatrix} = \begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix} + \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} \varepsilon_1 \\ \varepsilon_2 \end{pmatrix}$$
->
-> 则 $\vec{X} \sim \mathcal{N}\left(\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix},\ \begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}^T\right) = \mathcal{N}\left(\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix},\ \begin{pmatrix}2&0\\0&2\end{pmatrix}\right)$。
+!!! example "例子"
+    设 $\varepsilon_1 \sim \mathcal{N}(0,1)$，$\varepsilon_2 \sim \mathcal{N}(0,1)$，二者独立。令
+
+    $$\begin{pmatrix} X_1 \\ X_2 \end{pmatrix} = \begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix} + \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} \varepsilon_1 \\ \varepsilon_2 \end{pmatrix}$$
+
+    则 $\vec{X} \sim \mathcal{N}\left(\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix},\ \begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}^T\right) = \mathcal{N}\left(\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix},\ \begin{pmatrix}2&0\\0&2\end{pmatrix}\right)$。
 
 ### 2.2 由等价定义得到联合密度
 
-> [!IMPORTANT] 定理 1.1（密度函数）
-> 当 $\Sigma$ 正定时，$\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$ 有联合密度函数
->
-> $$f(\vec{x}) = \frac{1}{(\sqrt{2\pi})^n \sqrt{\det(\Sigma)}} \exp\left[-\frac{1}{2}(\vec{x} - \vec{\mu})^T \Sigma^{-1}(\vec{x} - \vec{\mu})\right]$$
+!!! important "定理 1.1（密度函数）"
+    当 $\Sigma$ 正定时，$\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$ 有联合密度函数
+
+    $$f(\vec{x}) = \frac{1}{(\sqrt{2\pi})^n \sqrt{\det(\Sigma)}} \exp\left[-\frac{1}{2}(\vec{x} - \vec{\mu})^T \Sigma^{-1}(\vec{x} - \vec{\mu})\right]$$
 
 **证明思路：**
 
@@ -200,10 +200,10 @@ $$
 
 ### 2.3 MVN 的特征函数
 
-> [!IMPORTANT] 特征函数
-> 若 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，则 $\vec{X}$ 的特征函数为
->
-> $$\phi_{\vec{X}}(\vec{t}) = E\exp(i\vec{t}^T\vec{X}) = \exp\left[i\vec{t}^T\vec{\mu} - \frac{1}{2}\vec{t}^T\Sigma\vec{t}\right]$$
+!!! important "特征函数"
+    若 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，则 $\vec{X}$ 的特征函数为
+
+    $$\phi_{\vec{X}}(\vec{t}) = E\exp(i\vec{t}^T\vec{X}) = \exp\left[i\vec{t}^T\vec{\mu} - \frac{1}{2}\vec{t}^T\Sigma\vec{t}\right]$$
 
 **推导：**
 
@@ -227,25 +227,25 @@ $$
 
 因为 $\mathbf{B}\mathbf{B}^T = \Sigma$，得到最终结果。
 
-> [!TIP] 重要推论
-> 从特征函数可以看出，$\vec{X}$ 的**期望和协方差矩阵唯一决定了特征函数**。由于随机向量的特征函数与分布函数相互唯一决定，所以 $\vec{X}$ 的分布由 $\vec{\mu}$ 和 $\Sigma$ **唯一决定**。
+!!! tip "重要推论"
+    从特征函数可以看出，$\vec{X}$ 的**期望和协方差矩阵唯一决定了特征函数**。由于随机向量的特征函数与分布函数相互唯一决定，所以 $\vec{X}$ 的分布由 $\vec{\mu}$ 和 $\Sigma$ **唯一决定**。
 
 ### 2.4 边缘分布
 
-> [!IMPORTANT] 边缘分布性质
-> 如果 $\vec{X}$ 服从多元正态分布，则 $\vec{X}$ 的**任何分量子向量** $(X_{j_1}, \dots, X_{j_k})^T$ 也服从（多元）正态分布。
+!!! important "边缘分布性质"
+    如果 $\vec{X}$ 服从多元正态分布，则 $\vec{X}$ 的**任何分量子向量** $(X_{j_1}, \dots, X_{j_k})^T$ 也服从（多元）正态分布。
 
 这可以直接从定义 1.1 看出：选取 $\vec{X}$ 的若干分量，相当于用一个选取矩阵左乘 $\vec{X}$，结果仍然是正态向量加上常数的形式。
 
-> [!EXAMPLE] 例子
-> 接上面的例子，$\vec{X} = \vec{\mu} + \mathbf{B}\vec{\varepsilon}$，其中 $X_1 = \mu_1 + \varepsilon_1 + \varepsilon_2$。由于 $\varepsilon_1 + \varepsilon_2$ 是独立标准正态的线性组合，$X_1$ 自然服从一元正态分布 $\mathcal{N}(\mu_1, 2)$。
+!!! example "例子"
+    接上面的例子，$\vec{X} = \vec{\mu} + \mathbf{B}\vec{\varepsilon}$，其中 $X_1 = \mu_1 + \varepsilon_1 + \varepsilon_2$。由于 $\varepsilon_1 + \varepsilon_2$ 是独立标准正态的线性组合，$X_1$ 自然服从一元正态分布 $\mathcal{N}(\mu_1, 2)$。
 
 ### 2.5 线性组合
 
-> [!IMPORTANT] 定理 1.2（线性组合）
-> 如果 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，则对任意常数矩阵 $\mathbf{A}$ 和常数向量 $\vec{b}$，只要 $\vec{b} + \mathbf{A}\vec{X}$ 有意义且 $\mathbf{A}\Sigma\mathbf{A}^T$ 满秩，则
->
-> $$\vec{Y} = \vec{b} + \mathbf{A}\vec{X} \sim \mathcal{N}\left(\vec{b} + \mathbf{A}\vec{\mu},\ \mathbf{A}\Sigma\mathbf{A}^T\right)$$
+!!! important "定理 1.2（线性组合）"
+    如果 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，则对任意常数矩阵 $\mathbf{A}$ 和常数向量 $\vec{b}$，只要 $\vec{b} + \mathbf{A}\vec{X}$ 有意义且 $\mathbf{A}\Sigma\mathbf{A}^T$ 满秩，则
+
+    $$\vec{Y} = \vec{b} + \mathbf{A}\vec{X} \sim \mathcal{N}\left(\vec{b} + \mathbf{A}\vec{\mu},\ \mathbf{A}\Sigma\mathbf{A}^T\right)$$
 
 **证明：**
 
@@ -257,21 +257,21 @@ $$
 
 这恰好是定义 1.1 的形式（新均值 $= \vec{b} + \mathbf{A}\vec{\mu}$，新矩阵 $= \mathbf{A}\mathbf{B}$），所以 $\vec{Y}$ 服从多元正态分布。其协方差矩阵为 $(\mathbf{A}\mathbf{B})(\mathbf{A}\mathbf{B})^T = \mathbf{A}\mathbf{B}\mathbf{B}^T\mathbf{A}^T = \mathbf{A}\Sigma\mathbf{A}^T$。$\blacksquare$
 
-> [!EXAMPLE] 例：线性变换计算
-> 设 $\begin{pmatrix}X_1\\X_2\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}1\\-5\end{pmatrix}, \begin{pmatrix}4&-2\\-2&9\end{pmatrix}\right)$，令
->
-> $$\begin{pmatrix}Y_1\\Y_2\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix} + \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}X_1\\X_2\end{pmatrix}$$
->
-> 则 $\vec{Y} \sim \mathcal{N}\left(\begin{pmatrix}1\\0\end{pmatrix} + \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1\\-5\end{pmatrix},\ \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}4&-2\\-2&9\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\right)$
->
-> 均值为 $\begin{pmatrix}2\\-4\end{pmatrix}$，协方差矩阵需要具体计算矩阵乘法。
+!!! example "例：线性变换计算"
+    设 $\begin{pmatrix}X_1\\X_2\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}1\\-5\end{pmatrix}, \begin{pmatrix}4&-2\\-2&9\end{pmatrix}\right)$，令
+
+    $$\begin{pmatrix}Y_1\\Y_2\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix} + \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}X_1\\X_2\end{pmatrix}$$
+
+    则 $\vec{Y} \sim \mathcal{N}\left(\begin{pmatrix}1\\0\end{pmatrix} + \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1\\-5\end{pmatrix},\ \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}4&-2\\-2&9\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\right)$
+
+    均值为 $\begin{pmatrix}2\\-4\end{pmatrix}$，协方差矩阵需要具体计算矩阵乘法。
 
 ### 2.6 判定法则（实用工具）
 
-> [!IMPORTANT] 定理 1.3（重要判定法则）
-> $\vec{X} = (X_1, X_2, \dots, X_n)^T \sim \mathcal{N}(\vec{\mu}, \Sigma)$ 的**充要条件**是：对任何 $\vec{a} = (a_1, a_2, \dots, a_n)^T \in \mathbb{R}^n$，
->
-> $$Y := \vec{a}^T\vec{X} \sim \mathcal{N}(\vec{a}^T\vec{\mu},\ \vec{a}^T\Sigma\vec{a})$$
+!!! important "定理 1.3（重要判定法则）"
+    $\vec{X} = (X_1, X_2, \dots, X_n)^T \sim \mathcal{N}(\vec{\mu}, \Sigma)$ 的**充要条件**是：对任何 $\vec{a} = (a_1, a_2, \dots, a_n)^T \in \mathbb{R}^n$，
+
+    $$Y := \vec{a}^T\vec{X} \sim \mathcal{N}(\vec{a}^T\vec{\mu},\ \vec{a}^T\Sigma\vec{a})$$
 
 **翻译成人话：** 一个随机向量是多元正态的，当且仅当它的**所有一维线性组合**都是一元正态的。
 
@@ -293,23 +293,23 @@ $$
 
 由于这对**所有** $\vec{a}$ 成立，而右端恰好是 $\mathcal{N}(\vec{\mu}, \Sigma)$ 的特征函数在 $\vec{t} = \vec{a}$ 处的值，由特征函数唯一确定分布，故 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$。$\blacksquare$
 
-> [!EXAMPLE] 例
-> $\begin{pmatrix}X_1\\X_2\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}1\\-5\end{pmatrix}, \begin{pmatrix}4&-2\\-2&9\end{pmatrix}\right)$ 等价于：对所有 $\vec{a} = \begin{pmatrix}a_1\\a_2\end{pmatrix}$，
->
-> $$a_1 X_1 + a_2 X_2 \sim \mathcal{N}\left((a_1\ a_2)\begin{pmatrix}1\\-5\end{pmatrix},\ (a_1\ a_2)\begin{pmatrix}4&-2\\-2&9\end{pmatrix}\begin{pmatrix}a_1\\a_2\end{pmatrix}\right)$$
+!!! example "例"
+    $\begin{pmatrix}X_1\\X_2\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}1\\-5\end{pmatrix}, \begin{pmatrix}4&-2\\-2&9\end{pmatrix}\right)$ 等价于：对所有 $\vec{a} = \begin{pmatrix}a_1\\a_2\end{pmatrix}$，
+
+    $$a_1 X_1 + a_2 X_2 \sim \mathcal{N}\left((a_1\ a_2)\begin{pmatrix}1\\-5\end{pmatrix},\ (a_1\ a_2)\begin{pmatrix}4&-2\\-2&9\end{pmatrix}\begin{pmatrix}a_1\\a_2\end{pmatrix}\right)$$
 
 ### 2.7 独立性判定
 
 #### 子向量间的独立性
 
-> [!IMPORTANT] 定理 1.4（独立性判定——子向量）
-> 设 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，如果将 $\vec{X}$、$\vec{\mu}$、$\Sigma$ 分块为
->
-> $$\vec{X} = \begin{pmatrix}\vec{X}_1\\\vec{X}_2\end{pmatrix},\quad \vec{\mu} = \begin{pmatrix}\vec{\mu}_1\\\vec{\mu}_2\end{pmatrix},\quad \Sigma = \begin{pmatrix}\Sigma_{11}&0\\0&\Sigma_{22}\end{pmatrix}$$
->
-> 其中 $\vec{X}_1$、$\vec{\mu}_1$ 和方阵 $\Sigma_{11}$ 的行数相同，则 $\vec{X}_1$ 和 $\vec{X}_2$ **独立**，而且
->
-> $$\vec{X}_1 \sim \mathcal{N}(\vec{\mu}_1, \Sigma_{11}), \quad \vec{X}_2 \sim \mathcal{N}(\vec{\mu}_2, \Sigma_{22})$$
+!!! important "定理 1.4（独立性判定——子向量）"
+    设 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，如果将 $\vec{X}$、$\vec{\mu}$、$\Sigma$ 分块为
+
+    $$\vec{X} = \begin{pmatrix}\vec{X}_1\\\vec{X}_2\end{pmatrix},\quad \vec{\mu} = \begin{pmatrix}\vec{\mu}_1\\\vec{\mu}_2\end{pmatrix},\quad \Sigma = \begin{pmatrix}\Sigma_{11}&0\\0&\Sigma_{22}\end{pmatrix}$$
+
+    其中 $\vec{X}_1$、$\vec{\mu}_1$ 和方阵 $\Sigma_{11}$ 的行数相同，则 $\vec{X}_1$ 和 $\vec{X}_2$ **独立**，而且
+
+    $$\vec{X}_1 \sim \mathcal{N}(\vec{\mu}_1, \Sigma_{11}), \quad \vec{X}_2 \sim \mathcal{N}(\vec{\mu}_2, \Sigma_{22})$$
 
 **证明：** 将 $\vec{X}$ 的特征函数按分块展开：
 
@@ -331,29 +331,29 @@ $$
 
 联合特征函数 = 边缘特征函数之积，故 $\vec{X}_1$ 和 $\vec{X}_2$ 独立。$\blacksquare$
 
-> [!EXAMPLE] 例
-> $$\begin{pmatrix}X_1\\X_2\\X_3\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}2\\7\\3\end{pmatrix}, \begin{pmatrix}4&0&0\\0&9&-3\\0&-3&8\end{pmatrix}\right)$$
->
-> 由于 $X_1$ 与 $(X_2, X_3)$ 之间的协方差块为零，所以 $X_1 \perp (X_2, X_3)$，且 $X_1 \sim \mathcal{N}(2, 4)$，$\begin{pmatrix}X_2\\X_3\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}7\\3\end{pmatrix}, \begin{pmatrix}9&-3\\-3&8\end{pmatrix}\right)$。
->
-> 注意 $X_2$ 和 $X_3$ 之间协方差为 $-3 \neq 0$，所以 $X_2$ 和 $X_3$ 并**不**独立。
+!!! example "例"
+    $$\begin{pmatrix}X_1\\X_2\\X_3\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}2\\7\\3\end{pmatrix}, \begin{pmatrix}4&0&0\\0&9&-3\\0&-3&8\end{pmatrix}\right)$$
+
+    由于 $X_1$ 与 $(X_2, X_3)$ 之间的协方差块为零，所以 $X_1 \perp (X_2, X_3)$，且 $X_1 \sim \mathcal{N}(2, 4)$，$\begin{pmatrix}X_2\\X_3\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}7\\3\end{pmatrix}, \begin{pmatrix}9&-3\\-3&8\end{pmatrix}\right)$。
+
+    注意 $X_2$ 和 $X_3$ 之间协方差为 $-3 \neq 0$，所以 $X_2$ 和 $X_3$ 并**不**独立。
 
 #### 各分量的相互独立性
 
-> [!IMPORTANT] 定理 1.5（独立性判定——各分量）
-> 如果 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，则 $(X_1, X_2, \dots, X_n)$ 相互独立的**充要条件**是
->
-> $$\Sigma = \operatorname{diag}(\sigma_1^2, \sigma_2^2, \dots, \sigma_n^2)$$
+!!! important "定理 1.5（独立性判定——各分量）"
+    如果 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，则 $(X_1, X_2, \dots, X_n)$ 相互独立的**充要条件**是
+
+    $$\Sigma = \operatorname{diag}(\sigma_1^2, \sigma_2^2, \dots, \sigma_n^2)$$
 
 即协方差矩阵是**对角矩阵**。
 
-> [!WARNING] 注意
-> 对于一般的随机变量，不相关（$\operatorname{cov} = 0$）**不等价于**独立。但在**联合正态**的前提下，不相关 $\Leftrightarrow$ 独立。这是多元正态分布的一个非常特殊且实用的性质。
+!!! warning "注意"
+    对于一般的随机变量，不相关（$\operatorname{cov} = 0$）**不等价于**独立。但在**联合正态**的前提下，不相关 $\Leftrightarrow$ 独立。这是多元正态分布的一个非常特殊且实用的性质。
 
 ### 2.8 常用应用（1）：判定线性组合的独立性
 
-> [!EXAMPLE] 例：$X+Y$ 与 $X-Y$ 何时独立？
-> 设 $\begin{pmatrix}X\\Y\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix}, \Sigma\right)$，其中 $\Sigma = \begin{pmatrix}\sigma_{11}&\sigma_{12}\\\sigma_{21}&\sigma_{22}\end{pmatrix}$ 正定。求 $X+Y$ 与 $X-Y$ 独立的充分必要条件。
+!!! example "例：$X+Y$ 与 $X-Y$ 何时独立？"
+    设 $\begin{pmatrix}X\\Y\end{pmatrix} \sim \mathcal{N}\left(\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix}, \Sigma\right)$，其中 $\Sigma = \begin{pmatrix}\sigma_{11}&\sigma_{12}\\\sigma_{21}&\sigma_{22}\end{pmatrix}$ 正定。求 $X+Y$ 与 $X-Y$ 独立的充分必要条件。
 
 **解题步骤：**
 
@@ -376,22 +376,22 @@ $$
 $$
 \boxed{\sigma_{11} - \sigma_{22} = 0 \quad \Longleftrightarrow \quad \operatorname{var}(X) = \operatorname{var}(Y)}$$
 
-> [!TIP] 解题模式
-> 遇到"判定某些线性组合独立"的题目，统一模式为：
-> 1. 把线性组合写成 $\mathbf{A}\vec{X}$ 的形式；
-> 2. 由定理 1.2 得到新向量的多元正态分布及其协方差 $\mathbf{A}\Sigma\mathbf{A}^T$；
-> 3. 检查对应的协方差块是否为零。
+!!! tip "解题模式"
+    遇到"判定某些线性组合独立"的题目，统一模式为：
+    1. 把线性组合写成 $\mathbf{A}\vec{X}$ 的形式；
+    2. 由定理 1.2 得到新向量的多元正态分布及其协方差 $\mathbf{A}\Sigma\mathbf{A}^T$；
+    3. 检查对应的协方差块是否为零。
 
 ### 2.9 条件分布
 
-> [!IMPORTANT] 定理 1.6（条件分布）
-> 设 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，$\det(\Sigma) > 0$，分块为
->
-> $$\vec{X} = \begin{pmatrix}\vec{X}_1\\\vec{X}_2\end{pmatrix},\quad \vec{\mu} = \begin{pmatrix}\vec{\mu}_1\\\vec{\mu}_2\end{pmatrix},\quad \Sigma = \begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{pmatrix}$$
->
-> 其中 $\vec{X}_1$、$\vec{\mu}_1$ 和方阵 $\Sigma_{11}$ 的行数相同。则在条件 $\vec{X}_1 = \vec{x}_1$ 下，$\vec{X}_2$ 服从多元正态分布：
->
-> $$\vec{X}_2 \mid \vec{X}_1 = \vec{x}_1 \sim \mathcal{N}\left(\vec{\mu}_2 + \Sigma_{21}\Sigma_{11}^{-1}(\vec{x}_1 - \vec{\mu}_1),\quad \Sigma_{22} - \Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\right)$$
+!!! important "定理 1.6（条件分布）"
+    设 $\vec{X} \sim \mathcal{N}(\vec{\mu}, \Sigma)$，$\det(\Sigma) > 0$，分块为
+
+    $$\vec{X} = \begin{pmatrix}\vec{X}_1\\\vec{X}_2\end{pmatrix},\quad \vec{\mu} = \begin{pmatrix}\vec{\mu}_1\\\vec{\mu}_2\end{pmatrix},\quad \Sigma = \begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{pmatrix}$$
+
+    其中 $\vec{X}_1$、$\vec{\mu}_1$ 和方阵 $\Sigma_{11}$ 的行数相同。则在条件 $\vec{X}_1 = \vec{x}_1$ 下，$\vec{X}_2$ 服从多元正态分布：
+
+    $$\vec{X}_2 \mid \vec{X}_1 = \vec{x}_1 \sim \mathcal{N}\left(\vec{\mu}_2 + \Sigma_{21}\Sigma_{11}^{-1}(\vec{x}_1 - \vec{\mu}_1),\quad \Sigma_{22} - \Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\right)$$
 
 条件分布的两个关键特征：
 
@@ -403,7 +403,9 @@ $$
 构造变换
 
 $$
+
 \begin{pmatrix}\vec{Y}_1\\\vec{Y}_2\end{pmatrix} = \begin{pmatrix}I_{11}&0\\-\Sigma_{21}\Sigma_{11}^{-1}&I_{22}\end{pmatrix}\begin{pmatrix}\vec{X}_1 - \vec{\mu}_1\\\vec{X}_2 - \vec{\mu}_2\end{pmatrix}
+
 $$
 
 可以验证 $\vec{Y}_1 = \vec{X}_1 - \vec{\mu}_1$，$\vec{Y}_2 = (\vec{X}_2 - \vec{\mu}_2) - \Sigma_{21}\Sigma_{11}^{-1}(\vec{X}_1 - \vec{\mu}_1)$。
@@ -411,7 +413,9 @@ $$
 由定理 1.2，$(\vec{Y}_1, \vec{Y}_2)^T$ 服从多元正态分布。经过矩阵计算，其协方差矩阵为
 
 $$
+
 \begin{pmatrix}\Sigma_{11}&0\\0&\Sigma_{22} - \Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\end{pmatrix}
+
 $$
 
 非对角块为零，所以由定理 1.4，$\vec{Y}_1$ 与 $\vec{Y}_2$ **独立**。
@@ -419,7 +423,9 @@ $$
 由 $\vec{X}_2 = \vec{Y}_2 + \vec{\mu}_2 + \Sigma_{21}\Sigma_{11}^{-1}(\vec{X}_1 - \vec{\mu}_1)$，以及 $\vec{Y}_1$ 与 $\vec{Y}_2$ 独立，得
 
 $$
+
 P(\vec{X}_2 \leq \vec{x}_2 \mid \vec{X}_1 = \vec{x}_1) = P(\vec{Y}_2 + \vec{\mu}_2 + \Sigma_{21}\Sigma_{11}^{-1}(\vec{x}_1 - \vec{\mu}_1) \leq \vec{x}_2 \mid \vec{Y}_1 = \vec{x}_1 - \vec{\mu}_1)
+
 $$
 
 由独立性，条件可以去掉：$= P(\vec{Y}_2 + \vec{\mu}_2 + \Sigma_{21}\Sigma_{11}^{-1}(\vec{x}_1 - \vec{\mu}_1) \leq \vec{x}_2)$。
@@ -428,23 +434,23 @@ $$
 
 #### 二元正态的条件分布（特化）
 
-> [!EXAMPLE] 例 2.2（二元正态的条件密度）
-> 设 $(X, Y) \sim \mathcal{N}(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, \rho)$，已知 $X = x$ 时，$Y$ 的条件分布为
->
-> $$Y \mid X = x \sim \mathcal{N}\left(\mu_2 + \rho\frac{\sigma_2}{\sigma_1}(x - \mu_1),\quad (1 - \rho^2)\sigma_2^2\right)$$
->
-> 同理，$X \mid Y = y \sim \mathcal{N}\left(\mu_1 + \rho\frac{\sigma_1}{\sigma_2}(y - \mu_2),\quad (1 - \rho^2)\sigma_1^2\right)$。
->
-> 当 $X$ 和 $Y$ 独立时，$\rho = 0$，于是 $f_{Y|X}(y|x) = f_Y(y)$，即条件分布退化为边缘分布。
+!!! example "例 2.2（二元正态的条件密度）"
+    设 $(X, Y) \sim \mathcal{N}(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, \rho)$，已知 $X = x$ 时，$Y$ 的条件分布为
+
+    $$Y \mid X = x \sim \mathcal{N}\left(\mu_2 + \rho\frac{\sigma_2}{\sigma_1}(x - \mu_1),\quad (1 - \rho^2)\sigma_2^2\right)$$
+
+    同理，$X \mid Y = y \sim \mathcal{N}\left(\mu_1 + \rho\frac{\sigma_1}{\sigma_2}(y - \mu_2),\quad (1 - \rho^2)\sigma_1^2\right)$。
+
+    当 $X$ 和 $Y$ 独立时，$\rho = 0$，于是 $f_{Y|X}(y|x) = f_Y(y)$，即条件分布退化为边缘分布。
 
 这是定理 1.6 在二维情形的直接应用。此时 $\Sigma_{11} = \sigma_1^2$，$\Sigma_{12} = \Sigma_{21} = \rho\sigma_1\sigma_2$，$\Sigma_{22} = \sigma_2^2$，代入即可得到上面的结果。
 
 ### 2.10 常用应用（2）：Mahalanobis 距离与 $\chi^2$ 分布
 
-> [!IMPORTANT] 马氏距离的卡方性质
-> 设 $\vec{X} = (X_1, X_2, \dots, X_n)^T \sim \mathcal{N}(\vec{\mu}, \Sigma)$，且 $\Sigma$ 正定，则
->
-> $$(\vec{X} - \vec{\mu})^T \Sigma^{-1}(\vec{X} - \vec{\mu}) \sim \chi^2(n)$$
+!!! important "马氏距离的卡方性质"
+    设 $\vec{X} = (X_1, X_2, \dots, X_n)^T \sim \mathcal{N}(\vec{\mu}, \Sigma)$，且 $\Sigma$ 正定，则
+
+    $$(\vec{X} - \vec{\mu})^T \Sigma^{-1}(\vec{X} - \vec{\mu}) \sim \chi^2(n)$$
 
 **证明：**
 
@@ -453,25 +459,29 @@ $$
 令 $\vec{Y} = \Sigma^{-1/2}(\vec{X} - \vec{\mu})$。由定理 1.2：
 
 $$
+
 \vec{Y} \sim \mathcal{N}\left(\vec{0},\ \Sigma^{-1/2}\Sigma(\Sigma^{-1/2})^T\right) = \mathcal{N}(\vec{0}, \mathbf{I}_{n \times n})
+
 $$
 
 所以 $Y_1, \dots, Y_n$ 是 i.i.d. $\mathcal{N}(0,1)$。
 
 $$
+
 (\vec{X} - \vec{\mu})^T\Sigma^{-1}(\vec{X} - \vec{\mu}) = \vec{Y}^T\vec{Y} = Y_1^2 + \dots + Y_n^2 \sim \chi^2(n) \quad \blacksquare
+
 $$
 
 ### 2.11 常用应用（3）：样本均值与样本方差
 
-> [!NOTE] 统计推断中的重要结论
-> 设 $X_1, \dots, X_n$ 相互独立，同服从 $N(\mu, \sigma^2)$ 分布。记样本均值 $\bar{X} = \frac{1}{n}\sum_{i=1}^{n}X_i$，样本方差 $S_n^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X})^2$，则有：
->
-> **(a)** $\bar{X}$ 与 $S_n^2$ **独立**；
->
-> **(b)** $\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$；
->
-> **(c)** $\frac{(n-1)S_n^2}{\sigma^2} \sim \chi^2_{n-1}$。
+!!! note "统计推断中的重要结论"
+    设 $X_1, \dots, X_n$ 相互独立，同服从 $N(\mu, \sigma^2)$ 分布。记样本均值 $\bar{X} = \frac{1}{n}\sum_{i=1}^{n}X_i$，样本方差 $S_n^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X})^2$，则有：
+
+    **(a)** $\bar{X}$ 与 $S_n^2$ **独立**；
+
+    **(b)** $\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$；
+
+    **(c)** $\frac{(n-1)S_n^2}{\sigma^2} \sim \chi^2_{n-1}$。
 
 高维情形同理。证明详见习题课（两种方法：母函数方法；MVN 性质方法）。
 
@@ -486,25 +496,27 @@ $$
 以 $k = 2$ 为例，设 $\vec{X}_i = \begin{pmatrix}X_{i1}\\X_{i2}\end{pmatrix}$，则
 
 $$
+
 \frac{\vec{X}_1 + \dots + \vec{X}_n}{n} = \begin{pmatrix}\frac{X_{11} + \dots + X_{n1}}{n} \\ \frac{X_{12} + \dots + X_{n2}}{n}\end{pmatrix} \xrightarrow{a.s./p} \begin{pmatrix}EX_{11}\\EX_{12}\end{pmatrix} = E\vec{X}_1
+
 $$
 
 每个分量的收敛由标量 LLN 保证。
 
 ### 3.2 向量收敛与一维化
 
-> [!IMPORTANT] 定理 2.8（向量依分布收敛的等价刻画）
-> 设随机向量序列 $\{\mathbf{X}_n\}$ 和随机向量 $\mathbf{X}$ 的维度一致，则 $\mathbf{X}_n \xrightarrow{d} \mathbf{X}$ 的**充分必要条件**是：对任何常数向量 $\mathbf{a}$，有
->
-> $$\mathbf{a}^T\mathbf{X}_n \xrightarrow{d} \mathbf{a}^T\mathbf{X}$$
+!!! important "定理 2.8（向量依分布收敛的等价刻画）"
+    设随机向量序列 $\{\mathbf{X}_n\}$ 和随机向量 $\mathbf{X}$ 的维度一致，则 $\mathbf{X}_n \xrightarrow{d} \mathbf{X}$ 的**充分必要条件**是：对任何常数向量 $\mathbf{a}$，有
 
-> [!IMPORTANT] 引理 2.1（Cramér–Wold 定理）
-> 设 $\mathbf{X}$、$\mathbf{Y}$ 都是 $p$ 维随机向量。则 $\mathbf{X}$、$\mathbf{Y}$ **同分布**的充分必要条件是：对任何常数向量 $\mathbf{a} \in \mathbb{R}^p$，$\mathbf{a}^T\mathbf{X}$ 与 $\mathbf{a}^T\mathbf{Y}$ 同分布。
->
-> 证明用特征函数即得。
+    $$\mathbf{a}^T\mathbf{X}_n \xrightarrow{d} \mathbf{a}^T\mathbf{X}$$
 
-> [!TIP] 核心思想
-> **向量问题都可转化为一维！** 想证明向量收敛，只需对所有方向 $\mathbf{a}$ 证明一维投影的收敛。
+!!! important "引理 2.1（Cramér–Wold 定理）"
+    设 $\mathbf{X}$、$\mathbf{Y}$ 都是 $p$ 维随机向量。则 $\mathbf{X}$、$\mathbf{Y}$ **同分布**的充分必要条件是：对任何常数向量 $\mathbf{a} \in \mathbb{R}^p$，$\mathbf{a}^T\mathbf{X}$ 与 $\mathbf{a}^T\mathbf{Y}$ 同分布。
+
+    证明用特征函数即得。
+
+!!! tip "核心思想"
+    **向量问题都可转化为一维！** 想证明向量收敛，只需对所有方向 $\mathbf{a}$ 证明一维投影的收敛。
 
 ### 3.3 随机向量的中心极限定理
 
@@ -517,23 +529,27 @@ $$
 这是 i.i.d. 一维随机变量之和。由一维 CLT：
 
 $$
+
 \frac{\mathbf{a}^T\vec{S}_n - E(\mathbf{a}^T\vec{S}_n)}{\sqrt{\operatorname{var}(\mathbf{a}^T\vec{S}_n)}} = \frac{\mathbf{a}^T\left\{\frac{\vec{S}_n - nE\vec{X}_1}{\sqrt{n}}\right\}}{\sqrt{\mathbf{a}^T\operatorname{var}(\vec{X}_1)\mathbf{a}}} \xrightarrow{d} \mathcal{N}(0,1)
+
 $$
 
 这意味着
 
 $$
+
 \mathbf{a}^T\left\{\frac{\vec{S}_n - nE\vec{X}_1}{\sqrt{n}}\right\} \xrightarrow{d} \mathcal{N}(0,\ \mathbf{a}^T\operatorname{var}(\vec{X}_1)\mathbf{a}) = \mathbf{a}^T Z, \quad Z \sim \mathcal{N}(\vec{0}, \operatorname{var}(\vec{X}_1))
+
 $$
 
 由 Cramér–Wold 定理（定理 2.8），得到
 
-> [!IMPORTANT] 向量版 CLT
-> $$\frac{\vec{S}_n - nE\vec{X}_1}{\sqrt{n}} \xrightarrow{d} \mathcal{N}(\vec{0},\ \operatorname{var}(\vec{X}_1))$$
->
-> 或等价地，标准化后
->
-> $$\operatorname{var}(\vec{X}_1)^{-1/2} \cdot \frac{\vec{S}_n - nE\vec{X}_1}{\sqrt{n}} \xrightarrow{d} \mathcal{N}(\vec{0},\ \mathbf{I}_{k \times k})$$
+!!! important "向量版 CLT"
+    $$\frac{\vec{S}_n - nE\vec{X}_1}{\sqrt{n}} \xrightarrow{d} \mathcal{N}(\vec{0},\ \operatorname{var}(\vec{X}_1))$$
+
+    或等价地，标准化后
+
+    $$\operatorname{var}(\vec{X}_1)^{-1/2} \cdot \frac{\vec{S}_n - nE\vec{X}_1}{\sqrt{n}} \xrightarrow{d} \mathcal{N}(\vec{0},\ \mathbf{I}_{k \times k})$$
 
 ### 3.4 统计推断中的重要应用
 
@@ -544,19 +560,21 @@ $$
 由 CLT + Continuous Mapping Theorem：
 
 $$
+
 \operatorname{var}(\tilde{X}_1)^{-1/2} \cdot \frac{S_n - nE\tilde{X}_1}{\sqrt{n}} = \frac{S_n - ES_n}{\sqrt{\operatorname{var}(S_n)}} \xrightarrow{d} \mathcal{N}(0,1)
+
 $$
 
 平方后：$\left(\frac{S_n - ES_n}{\sqrt{\operatorname{var}(S_n)}}\right)^2 \xrightarrow{d} \chi^2(1)$。
 
 #### 多元情形（卡方检验）
 
-> [!IMPORTANT] 卡方检验的向量推广
-> 记 $\vec{M}_n = \frac{1}{n}\vec{S}_n = \frac{1}{n}\sum_{i=1}^{n}\vec{X}_i$ 为样本均值向量。由向量 CLT 和 Continuous Mapping Theorem：
->
-> $$n(\vec{M}_n - E\vec{X}_1)^T \left[\operatorname{var}(\vec{X}_1)\right]^{-1}(\vec{M}_n - E\vec{X}_1) \xrightarrow{d} \chi^2(k)$$
->
-> 其中 $k$ 是随机向量的维度。
+!!! important "卡方检验的向量推广"
+    记 $\vec{M}_n = \frac{1}{n}\vec{S}_n = \frac{1}{n}\sum_{i=1}^{n}\vec{X}_i$ 为样本均值向量。由向量 CLT 和 Continuous Mapping Theorem：
+
+    $$n(\vec{M}_n - E\vec{X}_1)^T \left[\operatorname{var}(\vec{X}_1)\right]^{-1}(\vec{M}_n - E\vec{X}_1) \xrightarrow{d} \chi^2(k)$$
+
+    其中 $k$ 是随机向量的维度。
 
 这就是多元统计中**卡方检验**的理论基础：当样本量 $n$ 足够大时，样本均值向量与总体均值之间的 Mahalanobis 距离的 $n$ 倍近似服从 $\chi^2(k)$ 分布。
 
