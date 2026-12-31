@@ -422,7 +422,6 @@ def sync_stat_inference(src_dir: Path) -> dict:
     ]
 
     prob_files = [
-        "00-使用说明.md",
         "Topic1-做题版.md",
         "Topic2-做题版.md",
         "Topic3-做题版.md",
@@ -433,7 +432,7 @@ def sync_stat_inference(src_dir: Path) -> dict:
         "线性回归-做题版.md",
     ]
 
-    final_prob_file = "统计推断-期末做题版讲义.md"
+    final_prob_file = ""
 
     # Build WikiLink map
     link_map: Dict[str, str] = {}
@@ -443,7 +442,7 @@ def sync_stat_inference(src_dir: Path) -> dict:
     for fname in prob_files:
         stem = Path(fname).stem
         link_map[stem] = f"统计推断/做题版/{fname}"
-    if (src_dir / final_prob_file).exists():
+    if final_prob_file and (src_dir / final_prob_file).exists():
         link_map[Path(final_prob_file).stem] = f"统计推断/做题版/{final_prob_file}"
 
     copied_md = 0
@@ -463,7 +462,7 @@ def sync_stat_inference(src_dir: Path) -> dict:
             (target_prob_dir / fname).write_text(converted, encoding="utf-8")
             copied_md += 1
 
-    if (src_dir / final_prob_file).exists():
+    if final_prob_file and (src_dir / final_prob_file).exists():
         raw = (src_dir / final_prob_file).read_text(encoding="utf-8")
         converted = transform_markdown(raw, link_map=link_map, current_rel_dir="统计推断/做题版")
         (target_prob_dir / final_prob_file).write_text(converted, encoding="utf-8")

@@ -27,14 +27,14 @@ $$
     1. **随机的是区间，不是参数**：抽样前 $L(\boldsymbol X), U(\boldsymbol X)$ 随样本跳动，区间像一个会移动的“套圈”，真值 $\theta$ 像地上固定的柱子，覆盖概率 $1-\alpha$ 说的是“套圈套中柱子的概率”。一旦代入具体数据算出 $[67.4, 68.2]$，柱子要么在圈里、要么不在，不再谈概率。
     2. **永远从概率事件出发，不要死背区间端点**：做题时先写出一个概率等于 $1-\alpha$ 的不等式，再一步步把参数 $\theta$ 解到中间，上下限就会自动出现——这能彻底避免取倒数或乘负号时把上下限写反。
 
-!!! note "本章学习路线（按顺序往下读即可，无需提前背总表）"
+!!! abstract "本章学习路线（按顺序往下读即可，无需提前背总表）"
     本章所有题都围绕同一台发动机——**枢轴量法**——由浅入深分 4 步展开：
     1. **吃透核心方法与正态总体**：先学枢轴量法四步，再逐个推导单个正态总体的 4 种情形（题型 1）和两个正态总体的均值差、方差比（题型 2）。
     2. **跳出正态，掌握精确变形与反推**：学会对非正态分布从最大值、最小值、总和造枢轴量（题型 3），再学只卡一边的单侧置信限（题型 4）以及反推所需样本量 $n$（题型 5）。
     3. **分布未知或方差不等时怎么办**：借助中心极限定理与 Slutsky 定理构造不依赖正态假设的大样本近似区间（题型 6）。
     4. **进阶与综合**：把一维区间推广到同时估计两个参数的二维置信域（Šidák 与 Bonferroni，题型 7），再看一道与点估计联动的 UMVUE 综合题（题型 8）。
 
-    全章学完后，章末的**全章总复盘**汇总了考场选型决策树、8 大题型速认表、四大分布枢轴量总表、自测题与公式检查卡，帮你一次串通。原版 [Topic4-置信区间与置信域](../Topic4-置信区间与置信域.md) 可作完整理论拓展。
+    全章学完后，章末的**全章总复盘**汇总了考场选型决策树、8 大题型速认表与四大分布枢轴量总表，帮你一次串通。原版 [Topic4-置信区间与置信域](../Topic4-置信区间与置信域.md) 可作完整理论拓展。
 
 ### 全章唯一必备记号：上侧分位数 $q_\gamma$
 
@@ -847,7 +847,7 @@ $$
 
 ---
 
-# 全章总复盘：考场选型、题型总览与自测
+# 全章总复盘：考场选型与题型总览
 
 学完全部 8 个题型后，现在可以把整章串成一张考场速查地图。
 
@@ -887,50 +887,3 @@ $$
 | $t$ | $\mu$（$\sigma^2$ 未知） | $\dfrac{\bar X-\mu}{S/\sqrt{n}}$ | $t_{n-1}$ | $\pm t_{n-1,\alpha/2}$ |
 | $\chi^2$ | $\sigma^2$（$\mu$ 未知） | $\dfrac{(n-1)S^2}{\sigma^2}$ | $\chi^2_{n-1}$ | $\chi^2_{n-1,1-\alpha/2}$ 和 $\chi^2_{n-1,\alpha/2}$ |
 | $F$ | $\sigma_1^2/\sigma_2^2$（$\mu_1,\mu_2$ 未知） | $\dfrac{S_X^2/S_Y^2}{\sigma_1^2/\sigma_2^2}$ | $F_{m-1,n-1}$ | $F_{m-1,n-1,1-\alpha/2}$ 和 $F_{m-1,n-1,\alpha/2}$ |
-
-## 4. 合上讲义试一试：5 道高频自测
-
-1. 为什么正态方差 $\sigma^2$ 的双侧置信区间里，较大的分位数 $\chi^2_{n-1,\alpha/2}$ 出现在**左端点**分母？如果改求 $\sigma^2$ 的 $1-\alpha$ **置信上限**，分母应该放 $\chi^2_{n-1,\alpha}$ 还是 $\chi^2_{n-1,1-\alpha}$？
-2. 若 $X_i \overset{\text{i.i.d.}}{\sim} \mathrm{Exp}(\lambda)$，怎样用 $2\lambda\sum X_i \sim \chi^2_{2n}$ 推出 $\lambda$ 的双侧区间？平均寿命 $1/\lambda$ 的区间怎么变？
-3. 给两个独立参数各造一个 $95\%$ 置信区间，拼成的矩形还是 $95\%$ 置信域吗？如果两个参数来自同一批人的身高和体重（相关），应该用 Šidák 还是 Bonferroni？
-4. 为什么单个正态总体 $(\mu,\sigma^2)$ 的联合置信域不是矩形，而且其中 $\mu$ 的不等式用 $z_\gamma$ 而不是 $t_{n-1,\gamma}$？
-5. 用大样本近似构造 Bernoulli 比例 $p$ 的区间时，只写 CLT 一步为什么不够？$\hat p = 0$ 时 Wald 区间会出现什么问题？
-
-??? tip "推导提示与核对"
-    1. 设 $a=\chi^2_{n-1,1-\alpha/2} < b=\chi^2_{n-1,\alpha/2}$，由 $a\le (n-1)S^2/\sigma^2 \le b$ 取倒数后不等号反向，得 $(n-1)S^2/b \le \sigma^2 \le (n-1)S^2/a$，所以大分位数 $b$ 在左端点分母。求置信上限要 $P(\sigma^2 \le (n-1)S^2/a)=1-\alpha \iff P((n-1)S^2/\sigma^2 \ge a)=1-\alpha$，故 $a=\chi^2_{n-1,1-\alpha}$（小分位数）。
-    2. $a \le 2\lambda\sum X_i \le b \implies \lambda \in \left[\frac{a}{2\sum X_i},\ \frac{b}{2\sum X_i}\right]$（其中 $a=\chi^2_{2n,1-\alpha/2},\ b=\chi^2_{2n,\alpha/2}$）。平均寿命 $1/\lambda$ 为正数取倒数，上下限交换得 $\left[\frac{2\sum X_i}{b},\ \frac{2\sum X_i}{a}\right]$。
-    3. 不是，独立时同时覆盖率降为 $0.95^2 = 0.9025$；要达到精确 $95\%$ 需用 Šidák（每个区间取 $\sqrt{0.95}$）。身高和体重不独立，不能乘概率，必须用 Bonferroni（每个区间取 $1-\alpha/2 = 0.975$，保证至少 $95\%$）。
-    4. 因为构造时使用了相互独立的两个枢轴量 $Z=\sqrt{n}(\bar X-\mu)/\sigma$（服从 $N(0,1)$）和 $(n-1)S^2/\sigma^2$；如果改用 $T=\sqrt{n}(\bar X-\mu)/S$，它和 $S^2$ 不独立，无法直接乘概率。而 $|Z|\le z_\gamma$ 化简为 $(\mu-\bar X)^2 \le \frac{z_\gamma^2}{n}\sigma^2$，边界是抛物线而非竖直线，因此不是矩形。
-    5. CLT 给出的是分母含未知真值 $\sqrt{p(1-p)}$ 的渐近正态，必须补上弱大数定律（$\hat p\xrightarrow{P} p$）与 Slutsky 定理才能合法把分母换成 $\sqrt{\hat p(1-\hat p)}$。当 $\hat p=0$ 时，Wald 区间退化为 $[0,0]$，覆盖率彻底崩塌，此时应解二次不等式（Wilson 区间）或用精确二项区间。
-
-## 5. 概念题速记
-
-- **随机区间 vs 观测区间**：抽样前 $[L(\boldsymbol X),U(\boldsymbol X)]$ 是随机区间，覆盖真值概率 $\ge 1-\alpha$；代入数据算出具体数值区间（如 $[2.05,3.07]$）后，$\mu$ 在里面要么对要么错，不能说“$\mu$ 落在这个数区间里的概率是 $95\%$”。
-- **频率解释**：反复独立抽样并用同一规则构造区间，长期来看约有 $95\%$ 的区间会盖住真值 $\theta$。
-- **置信水平 vs 置信系数**：若 $\inf_\theta P_\theta(\theta\in [L,U]) \ge 1-\alpha$，称 $1-\alpha$ 为置信水平；下确界本身称为置信系数。连续枢轴量法得到的区间两者相等。
-- **Neyman 原则**：可靠度（覆盖概率）和精度（期望长度）相互冲突；先保证可靠度 $\ge 1-\alpha$，再在其中追求长度最短。
-- **枢轴量不唯一**：同一参数可构造不同枢轴量，所得区间长度可能不同（如 $\sigma^2$ 已知时仍可用 $t$ 枢轴量，但比 $z$ 区间平均更长）。
-- **最短区间与单调性**：对位置枢轴量 $T-\theta$，反解不改变长度，单峰对称取对称、严格递减取从 $0$ 开始；对尺度枢轴量 $T/\theta$，反解涉及倒数，必须直接对**反解后的参数区间长度**求极值。
-- **样本量与置信水平对长度的影响**：长度 $\propto 1/\sqrt{n}$（样本量增至 $4$ 倍，长度减半）；提高置信水平（$\alpha$ 变小），分位数变大，区间变长。
-- **Šidák vs Bonferroni**：Šidák 需要事件独立，覆盖率精确等于 $1-\alpha$；Bonferroni 不需要独立，覆盖率至少为 $1-\alpha$，更保守。
-
----
-
-## 6. 推导后的全章公式检查卡
-
-| 情形 | $1-\alpha$ 置信区间 / 关键公式 |
-|---|---|
-| $\mu$（正态，$\sigma$ 已知） | $\bar X \pm z_{\alpha/2}\dfrac{\sigma}{\sqrt{n}}$ |
-| $\mu$（正态，$\sigma$ 未知） | $\bar X \pm t_{n-1,\alpha/2}\dfrac{S}{\sqrt{n}}$ |
-| $\sigma^2$（正态，$\mu$ 未知） | $\left[\dfrac{(n-1)S^2}{\chi^2_{n-1,\alpha/2}},\ \dfrac{(n-1)S^2}{\chi^2_{n-1,1-\alpha/2}}\right]$ |
-| $\sigma^2$（正态，$\mu$ 已知） | $\left[\dfrac{\sum(X_i-\mu)^2}{\chi^2_{n,\alpha/2}},\ \dfrac{\sum(X_i-\mu)^2}{\chi^2_{n,1-\alpha/2}}\right]$ |
-| $\mu_1-\mu_2$（方差已知） | $(\bar X-\bar Y) \pm z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{m}+\dfrac{\sigma_2^2}{n}}$ |
-| $\mu_1-\mu_2$（方差相等未知） | $(\bar X-\bar Y) \pm t_{m+n-2,\alpha/2}\,S_w\sqrt{\dfrac{1}{m}+\dfrac{1}{n}}$，$S_w^2=\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$ |
-| $\mu_1-\mu_2$（方差不等大样本） | $(\bar X-\bar Y) \pm z_{\alpha/2}\sqrt{\dfrac{S_X^2}{m}+\dfrac{S_Y^2}{n}}$（小样本用 Welch $t_\nu$） |
-| $\sigma_1^2/\sigma_2^2$（正态） | $\left[\dfrac{S_X^2/S_Y^2}{F_{m-1,n-1,\alpha/2}},\ \dfrac{S_X^2/S_Y^2}{F_{m-1,n-1,1-\alpha/2}}\right]$ |
-| 移位指数 $e^{-(x-\theta)}$ | $X_{(1)}-\theta\sim\mathrm{Exp}(n)$；最短双侧 $\left[X_{(1)}-\dfrac{\ln(1/\alpha)}{n},\ X_{(1)}\right]$ |
-| $U(0,\theta)$ | $X_{(n)}/\theta$ 密度 $ny^{n-1}$；最短双侧 $\left[X_{(n)},\ \dfrac{X_{(n)}}{\alpha^{1/n}}\right]$ |
-| 指数分布 $\lambda e^{-\lambda x}$ | $2\lambda\sum X_i\sim\chi^2_{2n}$；$\lambda\in\left[\dfrac{\chi^2_{2n,1-\alpha/2}}{2\sum X_i},\ \dfrac{\chi^2_{2n,\alpha/2}}{2\sum X_i}\right]$ |
-| 大样本比例 $p$ / Poisson $\lambda$ | $\hat p \pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}{n}}$；$\bar X \pm z_{\alpha/2}\sqrt{\dfrac{\bar X}{n}}$ |
-| Šidák / Bonferroni 每侧尾巴 | Šidák（独立）：$\gamma=\dfrac{1-\sqrt{1-\alpha}}{2}$；Bonferroni（一般）：$\dfrac{\alpha}{4}$ |
-| $F$ 分位数互换 | $F_{k_1,k_2,1-\alpha} = \dfrac{1}{F_{k_2,k_1,\alpha}}$ |

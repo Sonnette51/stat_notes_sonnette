@@ -22,13 +22,13 @@ aliases:
 - **频率学派**：把未知参数 $\theta$ 当作一个**固定常数**，只靠当前这批数据说话（因此小样本时容易出现 $\hat p=1$ 这类极端结论，且置信区间不能说“$\theta$ 落在这个数区间里的概率是 $95\%$”）。
 - **贝叶斯学派**：把未知参数 $\theta$ 也当作**随机变量**。在看数据之前，先用一个**先验分布（prior）** $\pi(\theta)$ 表达你对 $\theta$ 的初始判断；拿到数据 $\boldsymbol x$ 后，用贝叶斯公式把先验更新成**后验分布（posterior）** $\pi(\theta\mid\boldsymbol x)$，之后所有的估计、区间、检验和预测，**全部直接从后验分布里读出来**！
 
-!!! note "本章学习路线（按顺序往下读即可，无需提前背总表）"
+!!! abstract "本章学习路线（按顺序往下读即可，无需提前背总表）"
     本章所有计算题几乎都沿着同一条流水线推进——**先算后验，再用后验做决策**，分 3 步学完：
     1. **核心算子（题型 1）**：学会用“核技巧”不求积分就认出共轭后验分布（Beta–二项、正态–正态、Gamma–Poisson、正态–Gamma）。
     2. **用后验做四大统计任务（题型 2–6）**：从后验直接推出点估计与 PMSE 最优性（题型 2–3）、可信区间（题型 4）、贝叶斯假设检验（题型 5）和后验预测新数据（题型 6）。
     3. **追问先验从哪来（题型 7）**：了解没有主观信息时怎么造无信息先验（均匀、Jeffreys）、最大熵先验与层次模型。
 
-    全章学完后，章末的**全章总复盘**汇总了 7 大题型速认表、贝叶斯 vs 频率学派核心对照、自测题与公式检查卡，帮你一次串通。原版 [Topic7-贝叶斯推断](../Topic7-贝叶斯推断.md) 可作完整理论拓展。
+    全章学完后，章末的**全章总复盘**汇总了 7 大题型速认表与贝叶斯 vs 频率学派核心对照，帮你一次串通。原版 [Topic7-贝叶斯推断](../Topic7-贝叶斯推断.md) 可作完整理论拓展。
 
 ### 动手前先分清三个分布（以及积分到底对谁做）
 
@@ -469,7 +469,7 @@ $$
 
 ---
 
-# 全章总复盘：题型总览、两派对比与自测
+# 全章总复盘：题型总览与两派对比
 
 学完全部 7 个题型后，现在可以把整章串成一张考场速查地图。
 
@@ -495,44 +495,3 @@ $$
 | 假设检验 | 控制第一类错误 $\le\alpha$，算拒绝域 / $p$ 值 | 比较各假设后验期望损失（等损失时比后验概率） |
 | 是否满足似然原则 | $p$ 值不满足（取决于抽样停止规则） | **满足**（只依赖似然函数本身） |
 | 大样本时的关系 | 两者殊途同归：样本量 $n\to\infty$ 时数据压倒先验，贝叶斯估计与可信区间渐近趋近于 MLE 与频率区间 |
-
-## 3. 合上讲义试一试：5 道高频自测
-
-1. 已知后验 $\theta\mid x \sim \mathrm{Beta}(A,B)$，在平方损失（最小化 PMSE）下要估计 $\theta^2$，最优估计是 $[A/(A+B)]^2$ 吗？
-2. 已知后验 $\theta\mid\boldsymbol x \sim N(m,v)$，新观测 $Z\mid\theta \sim N(\theta,\sigma^2)$。同为 $95\%$ 水平，$\theta$ 的可信区间与 $Z$ 的预测区间哪一个更宽？为什么？
-3. 在正态–Gamma 共轭后验的联合核 $\tau^{\alpha+n/2-1/2}\exp\{\cdots\}$ 里，为什么 $\tau\mid\boldsymbol x$ 的形状参数是 $\alpha + n/2$ 而不是 $\alpha + n/2 + 1/2$？
-4. 为什么均匀先验不具有参数变换不变性，而 Jeffreys 先验 $\pi(\theta)\propto\sqrt{I(\theta)}$ 具有变换不变性？
-5. 用连续先验能直接检验精确点假设 $H_0:\theta=\theta_0$ 吗？
-
-??? tip "推导提示与核对"
-    1. **不是**！平方损失下估计 $g(\theta)$ 的最优解是后验期望 $E(\theta^2\mid x) = \frac{A(A+1)}{(A+B)(A+B+1)}$。直接用 $[A/(A+B)]^2$ 漏掉了后验方差 $\mathrm{Var}(\theta\mid x)$。
-    2. **$Z$ 的预测区间更宽**。$\theta$ 的可信区间半宽为 $z_{0.025}\sqrt{v}$；新观测 $Z$ 的预测分布为 $N(m, v+\sigma^2)$，半宽为 $z_{0.025}\sqrt{v+\sigma^2}$，因为它叠加了参数不确定性 $v$ 和新数据自身噪声 $\sigma^2$ 两层波动。
-    3. 因为联合密度拆成 $\pi(\tau\mid\boldsymbol x)\cdot\pi(\mu\mid\tau,\boldsymbol x)$ 时，条件正态密度 $N(\nu', 1/(k'\tau))$ 的归一化因子自带一个 $\tau^{1/2}$，必须先从联合核里拨出 $\tau^{1/2}$ 给它，剩下的 $\tau^{\alpha+n/2-1}$ 才是边缘 Gamma 核，故形状参数 $\alpha' = \alpha + n/2$。
-    4. 换元 $\eta=g(\theta)$ 时概率密度需乘 Jacobian $|d\theta/d\eta|$，常数密度乘完一般不再是常数；而 Fisher 信息变换满足 $I_\eta(\eta)=I_\theta(\theta)(d\theta/d\eta)^2$，开根号恰好自动吐出 $|d\theta/d\eta|$，完美匹配密度变换法则。
-    5. 不能直接用纯连续先验，因为单个点在连续密度下的概率恒为 $0$，更新后后验概率仍为 $0$；必须给 $\theta_0$ 赋予一个正的点先验质量。
-
-## 4. 概念题速记
-
-- **核技巧**：后验 $\propto$ 似然 $\times$ 先验；扔掉不含 $\theta$ 的因子，但**绝不扔掉含 $\theta$ 的支撑集范围**。
-- **似然原则**：若两个实验产生正比相同的似然函数，统计结论应完全一致。贝叶斯推断与 MLE 满足；频率学派的 $p$ 值不满足（如二项停时 vs 负二项停时给出相同似然却算出不同 $p$ 值）。
-- **均匀先验与 MAP**：均匀先验下 MAP $=$ MLE；但广义先验必须检查后验积分是否收敛。
-- **常见共轭先验家族**：Beta–二项、Gamma–Poisson、正态–正态（方差已知）、正态–Gamma（均值方差都未知）；所有指数族都有共轭先验。
-- **主观先验的稳健性**：实际应用需做**敏感性分析**（换几个合理先验看后验结论是否稳定）。
-- **计算工具**：共轭先验有解析闭式解；一般非共轭复杂模型靠数值积分或 MCMC 模拟抽样。
-
----
-
-## 5. 推导后的全章公式检查卡
-
-| 用途 | 核心公式 |
-|---|---|
-| 贝叶斯公式 | $\pi(\theta\mid\boldsymbol x) \propto f(\boldsymbol x\mid\theta)\,\pi(\theta)$ |
-| Beta–二项共轭 | $\mathrm{Beta}(a,b) \longrightarrow \mathrm{Beta}(a+x,\ b+n-x)$ |
-| Gamma–Poisson 共轭 | $\Gamma(\alpha,\beta) \longrightarrow \Gamma(\alpha+\sum x_i,\ \beta+n)$ |
-| 正态–正态共轭（$\sigma^2$ 已知） | $\dfrac{1}{\eta_n^2}=\dfrac{n}{\sigma^2}+\dfrac{1}{\tau^2}$，$\ \mu_n=\dfrac{\frac{n}{\sigma^2}\bar x+\frac{1}{\tau^2}\mu}{\frac{n}{\sigma^2}+\frac{1}{\tau^2}}$ |
-| Beta 分布数字特征 | 均值 $\dfrac{a}{a+b}$，方差 $\dfrac{ab}{(a+b)^2(a+b+1)}$，众数 $\dfrac{a-1}{a+b-2}$（$a,b>1$） |
-| Beta 函数 | $B(p,q)=\displaystyle\int_0^1 \theta^{p-1}(1-\theta)^{q-1}d\theta = \dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ |
-| 后验均方误差 PMSE | $\mathrm{PMSE}(\delta)=\mathrm{Var}(\theta\mid\boldsymbol x) + \big(E(\theta\mid\boldsymbol x)-\delta\big)^2$ |
-| 正态后验可信区间 | $\mu_n \pm z_{\alpha/2}\eta_n$ |
-| 后验预测分布 | $p(z\mid\boldsymbol x)=\displaystyle\int g(z\mid\theta)\,\pi(\theta\mid\boldsymbol x)\,d\theta$（正态：$N(m,\sigma^2+v)$） |
-| Jeffreys 无信息先验 | $\pi_J(\theta) \propto \sqrt{I(\theta)}$（Bernoulli $\to \mathrm{Beta}(\frac{1}{2},\frac{1}{2})$） |
