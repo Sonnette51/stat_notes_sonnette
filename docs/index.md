@@ -190,8 +190,8 @@ hide:
 </div>
 
 <div class="home-sec-head">
-  <h2>建站初衷 · 为什么要整理这个网站</h2>
-  <span class="home-sec-sub">让每一门好课都更容易被读懂、补上和带走</span>
+  <h2>建站初衷 (完全没实现版）</h2>
+  <span class="home-sec-sub">其实是因为我经常课上学不会</span>
 </div>
 
 <div class="thu-why-grid">
