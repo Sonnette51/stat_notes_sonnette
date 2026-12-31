@@ -190,6 +190,34 @@ hide:
 </div>
 
 <div class="home-sec-head">
+  <h2>建站初衷 · 为什么要整理这个网站</h2>
+  <span class="home-sec-sub">让每一门好课都更容易被读懂、补上和带走</span>
+</div>
+
+<div class="thu-why-grid">
+  <div class="thu-why-card">
+    <span class="thu-why-num">01</span>
+    <h3>解决英文 PPT 复习不便</h3>
+    <p>许多核心课采用全英文 PPT 授课，考前翻页查概念比较费劲；整理成脉络清晰的中文讲义与推导，读起来更顺畅。</p>
+  </div>
+  <div class="thu-why-card">
+    <span class="thu-why-num">02</span>
+    <h3>方便补上没上的课</h3>
+    <p>万一有事缺课或课堂上没完全听懂，跟着分讲正文、图表解析和补充推导，也能顺着老师思路自己补齐。</p>
+  </div>
+  <div class="thu-why-card">
+    <span class="thu-why-num">03</span>
+    <h3>方便大家高效复习</h3>
+    <p>把零散课件、课上口述重点、做题版套路和选型决策树集中到一处，期中期末检索公式与题型一目了然。</p>
+  </div>
+  <div class="thu-why-card thu-why-highlight">
+    <span class="thu-why-num">✦</span>
+    <h3>好课大家都来学</h3>
+    <p>统计系的课程真的太棒了！希望把这些优质课程的精华分享给更多同学——无论本系外系，好课大家都来学！</p>
+  </div>
+</div>
+
+<div class="home-sec-head">
   <h2>推荐学习与查阅路线</h2>
   <span class="home-sec-sub">理论主线与编程计算底座并进</span>
 </div>
